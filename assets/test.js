@@ -125,7 +125,13 @@ function mailToast(r) { if (r && r.mail && r.mail.ok === false) toast(t('mailFai
 /* ---------------- header / taal ---------------- */
 var NAV = { home: { tr: '/', en: '/en', de: '/de' }, about: { tr: '/hakkimizda', en: '/en/about', de: '/de/ueber-uns' }, sofas: { tr: '/koltuk-takimlari', en: '/en/sofa-sets', de: '/de/sofagarnituren' }, corner: { tr: '/kose-takimlari', en: '/en/corner-sofas', de: '/de/ecksofas' }, chairs: { tr: '/sandalyeler', en: '/en/chairs', de: '/de/stuehle' }, contact: { tr: '/iletisim', en: '/en/contact', de: '/de/kontakt' } };
 var NAVT = { de: ['Startseite', 'Über uns', 'Sofagarnituren', 'Ecksofas', 'Stühle', 'Kontakt', 'Kundenportal'], tr: ['Anasayfa', 'Hakkımızda', 'Koltuk Takımları', 'Köşe Takımları', 'Sandalyeler', 'İletişim', 'Müşteri Portalı'], en: ['Home', 'About us', 'Sofa Sets', 'Corner Sofas', 'Chairs', 'Contact', 'Customer Portal'] };
+var FT = {
+  de: { tag: 'Sofagarnituren, Ecksofas und Stühle – hergestellt in Kayseri.', coll: 'Kollektion', corp: 'Unternehmen', proto: 'Kundenportal: Prototyp (Praktikumsprojekt)' },
+  tr: { tag: "Kayseri'de üretilen koltuk takımları, köşe takımları ve sandalyeler.", coll: 'Koleksiyon', corp: 'Kurumsal', proto: 'Müşteri portalı: prototip (staj projesi)' },
+  en: { tag: 'Sofa sets, corner sofas and chairs made in Kayseri, Türkiye.', coll: 'Collection', corp: 'Company', proto: 'Customer portal: prototype (internship project)' }
+};
 function applyStatic() {
+  document.querySelectorAll('[data-ft]').forEach(function (el) { el.textContent = FT[lang][el.dataset.ft]; });
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-nav]').forEach(function (el) { el.setAttribute('href', NAV[el.dataset.nav][lang]); });
   document.querySelectorAll('[data-navt]').forEach(function (el) { el.textContent = NAVT[lang][+el.dataset.navt]; });
