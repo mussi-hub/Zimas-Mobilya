@@ -541,3 +541,8 @@
 .g-rev{display:inline-flex;align-items:center;gap:8px}
 .g-rev::before{content:"G";font-weight:700;color:#4285f4;font-family:Arial,sans-serif}
 .dv-ico svg{stroke:#fff!important;color:#fff}
+.cu-list{display:grid;gap:2px}
+.cu-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid #eee7dc}
+.cu-row strong{font-size:16px}
+.cu-row span{color:#6d6158;font-size:14px;flex:1}
+.t-app p{margin:6px 0}

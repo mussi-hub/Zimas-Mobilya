@@ -24,7 +24,7 @@ module.exports = C.guard(async (req, res) => {
 
   if (req.method === 'GET') {
     let orders = await C.listOrders();
-    if (s.role !== 'zimas') orders = orders.filter((o) => s.role === 'klant' || o.customer === s.email);
+    if (s.role !== 'zimas') orders = orders.filter((o) => C.canSee(s, o));
     const out = { orders };
     if (s.role === 'zimas') out.maillog = ((await C.db().lrange('maillog', 0, 49)) || []).map((x) => (typeof x === 'string' ? JSON.parse(x) : x));
     return C.send(res, 200, out);
@@ -37,10 +37,14 @@ module.exports = C.guard(async (req, res) => {
   const total = items.reduce((n, i) => n + i.lineTotal, 0);
   const isCustomer = s.role !== 'zimas';
   let customerName = str(b.customerName, 80);
+  /* wie is de klant: zelf ingelogd, of door Zimas gekozen goedgekeurde klant */
+  const custEmail = isCustomer ? s.email : String(b.customer || '').toLowerCase().trim();
+  const cust = custEmail && custEmail !== C.KLANT() ? await C.customerOf(custEmail) : null;
+  if (!isCustomer && custEmail && custEmail !== C.KLANT() && !cust) return C.send(res, 400, { error: 'customer' });
   if (isCustomer) {
-    /* klant bestelt zelf: bedrijfsnaam van eerdere bestellingen overnemen */
-    const prev = (await C.listOrders()).find((o) => o.customerName);
-    customerName = customerName || (prev && prev.customerName) || 'Kunde';
+    /* klant bestelt zelf: bedrijfsnaam uit aanvraag of eerdere bestellingen */
+    const prev = (await C.listOrders()).find((o) => C.canSee(s, o) && o.customerName);
+    customerName = customerName || (cust && cust.company) || (prev && prev.customerName) || 'Kunde';
     if (!b.confirm) return C.send(res, 400, { error: 'confirm' });
     if (!METHODS.includes(b.method)) return C.send(res, 400, { error: 'method' });
   }
@@ -50,9 +54,9 @@ module.exports = C.guard(async (req, res) => {
   const dates = PLAN.map((d) => C.addDays(t, d));
   const o = {
     id: 'ZT-' + String(1000 + n),
-    customer: isCustomer ? s.email : C.KLANT(),
-    customerName: customerName || 'Testkunde GmbH',
-    lang: ['de', 'tr', 'en'].includes(b.lang) ? b.lang : 'de',
+    customer: cust ? cust.email : C.KLANT(), own: !!cust,
+    customerName: customerName || (cust && cust.company) || 'Testkunde GmbH',
+    lang: ['de', 'tr', 'en'].includes(b.lang) ? b.lang : (cust && cust.lang) || 'de',
     source: isCustomer ? 'portal' : 'zimas',
     items,
     model: items.map((i) => i.model + (i.type === 'corner' ? ' (L)' : i.type === 'chair' ? ' (S)' : '')).join(' + ').slice(0, 120),

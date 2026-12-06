@@ -25,7 +25,7 @@ de: {
   email: 'E-Mail-Adresse', sendCode: 'Code per E-Mail senden', code: 'Code aus der E-Mail', verify: 'Anmelden', codeSent: 'Wenn diese Adresse ein Testkonto ist, wurde ein Code gesendet. Prüfen Sie Ihr Postfach (auch Spam).',
   wrong: 'Code ist falsch oder abgelaufen.', wait: 'Bitte warten Sie kurz, bevor Sie einen neuen Code anfordern.', other: 'Andere E-Mail-Adresse', logout: 'Abmelden',
   roleK: 'Kunde', roleZ: 'ZİMAS (Verwaltung)', orders: 'Ihre Bestellungen', none: 'Noch keine Bestellungen. Sobald ZİMAS eine Bestellung anlegt, erhalten Sie eine E-Mail.',
-  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert', delivOn: 'Geliefert am', delivX: 'Wir hoffen, Sie haben viel Freude an Ihren Möbeln.', revT: 'Wie zufrieden sind Sie?', revPh: 'Erzählen Sie uns mehr (optional)', revB: 'Bewertung senden', revThanks: 'Vielen Dank für Ihre Bewertung!', revEdit: 'Bewertung ändern', revPick: 'Bitte wählen Sie 1 bis 5 Sterne.', revNone: 'Noch keine Bewertung', revL: 'Bewertung', revG: 'Auf Google bewerten', revGx: 'Würden Sie das auch auf Google teilen? Das hilft uns sehr.',
+  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert', rqLink: 'Neuer Kunde? Zugang anfragen', rqT: 'Kundenkonto anfragen', rqX: 'Füllen Sie das Formular aus. ZİMAS prüft Ihre Anfrage und schickt Ihnen eine E-Mail, sobald Ihr Konto freigeschaltet ist.', rqCo: 'Firmenname', rqName: 'Ihr Name', rqCountry: 'Land', rqPhone: 'Telefon (optional)', rqMsg: 'Nachricht (optional)', rqSend: 'Anfrage senden', rqDone: 'Vielen Dank! Ihre Anfrage ist eingegangen. Sie erhalten eine E-Mail, sobald ZİMAS Ihr Konto freigeschaltet hat.', rqExists: 'Für diese Adresse gibt es bereits ein Konto. Melden Sie sich mit einem Code an.', rqBack: '← Zurück zur Anmeldung', rqFields: 'Bitte füllen Sie Firma, Name und E-Mail aus.', delivOn: 'Geliefert am', delivX: 'Wir hoffen, Sie haben viel Freude an Ihren Möbeln.', revT: 'Wie zufrieden sind Sie?', revPh: 'Erzählen Sie uns mehr (optional)', revB: 'Bewertung senden', revThanks: 'Vielen Dank für Ihre Bewertung!', revEdit: 'Bewertung ändern', revPick: 'Bitte wählen Sie 1 bis 5 Sterne.', revNone: 'Noch keine Bewertung', revL: 'Bewertung', revG: 'Auf Google bewerten', revGx: 'Würden Sie das auch auf Google teilen? Das hilft uns sehr.',
   apT: 'Bitte geben Sie Ihre Bestellung frei', apX: 'Prüfen Sie Maße, Stoff und Farbe. Erst nach Ihrer Freigabe beginnt die Produktion.', apC: 'Ich habe alles geprüft und gebe die Bestellung für die Produktion frei.', apB: 'Freigeben', apDone: 'Freigegeben am',
   model: 'Modell', fabric: 'Stoffcode', color: 'Farbe', legs: 'Füße', extra: 'Sonderwunsch', piece: 'Teil', qty: 'Anzahl', size: 'Maße (cm)', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel', corner: 'Ecksofa' }, item: 'Betrifft Modell', allItems: 'Ganze Bestellung',
   chT: 'Änderung anfragen', chField: 'Was möchten Sie ändern?', chText: 'Beschreibung', chB: 'Anfrage senden', chNone: 'Keine Änderungen mehr möglich.', lockFrom: 'Ab hier nicht mehr änderbar:',
@@ -47,7 +47,7 @@ tr: {
   email: 'E-posta adresi', sendCode: 'Kodu e-postayla gönder', code: 'E-postadaki kod', verify: 'Giriş yap', codeSent: 'Bu adres bir test hesabıysa kod gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edin.',
   wrong: 'Kod hatalı veya süresi dolmuş.', wait: 'Yeni kod istemeden önce biraz bekleyin.', other: 'Başka e-posta adresi', logout: 'Çıkış',
   roleK: 'Müşteri', roleZ: 'ZİMAS (yönetim)', orders: 'Siparişleriniz', none: 'Henüz sipariş yok. ZİMAS bir sipariş oluşturduğunda e-posta alırsınız.',
-  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi', delivOn: 'Teslim tarihi', delivX: 'Mobilyalarınızı keyifle kullanmanızı dileriz.', revT: 'Memnun kaldınız mı?', revPh: 'Biraz daha anlatın (isteğe bağlı)', revB: 'Değerlendirmeyi gönder', revThanks: 'Değerlendirmeniz için teşekkürler!', revEdit: 'Değerlendirmeyi düzenle', revPick: 'Lütfen 1 ile 5 arasında yıldız seçin.', revNone: 'Henüz değerlendirme yok', revL: 'Değerlendirme', revG: 'Google’da değerlendir', revGx: 'Bunu Google’da da paylaşır mısınız? Bize çok yardımcı olur.',
+  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi', rqLink: 'Yeni müşteri misiniz? Erişim isteyin', rqT: 'Müşteri hesabı isteyin', rqX: 'Formu doldurun. ZİMAS talebinizi inceler ve hesabınız açıldığında size e-posta gönderir.', rqCo: 'Firma adı', rqName: 'Adınız', rqCountry: 'Ülke', rqPhone: 'Telefon (isteğe bağlı)', rqMsg: 'Mesaj (isteğe bağlı)', rqSend: 'Talebi gönder', rqDone: 'Teşekkürler! Talebiniz alındı. ZİMAS hesabınızı açtığında e-posta alacaksınız.', rqExists: 'Bu adres için zaten bir hesap var. Kodla giriş yapın.', rqBack: '← Girişe dön', rqFields: 'Lütfen firma, ad ve e-posta alanlarını doldurun.', delivOn: 'Teslim tarihi', delivX: 'Mobilyalarınızı keyifle kullanmanızı dileriz.', revT: 'Memnun kaldınız mı?', revPh: 'Biraz daha anlatın (isteğe bağlı)', revB: 'Değerlendirmeyi gönder', revThanks: 'Değerlendirmeniz için teşekkürler!', revEdit: 'Değerlendirmeyi düzenle', revPick: 'Lütfen 1 ile 5 arasında yıldız seçin.', revNone: 'Henüz değerlendirme yok', revL: 'Değerlendirme', revG: 'Google’da değerlendir', revGx: 'Bunu Google’da da paylaşır mısınız? Bize çok yardımcı olur.',
   apT: 'Lütfen siparişinizi onaylayın', apX: 'Ölçü, kumaş ve rengi kontrol edin. Üretim ancak onayınızdan sonra başlar.', apC: 'Her şeyi kontrol ettim ve siparişi üretim için onaylıyorum.', apB: 'Onayla', apDone: 'Onay tarihi',
   model: 'Model', fabric: 'Kumaş kodu', color: 'Renk', legs: 'Ayaklar', extra: 'Özel istek', piece: 'Parça', qty: 'Adet', size: 'Ölçü (cm)', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer', corner: 'Köşe takımı' }, item: 'İlgili model', allItems: 'Tüm sipariş',
   chT: 'Değişiklik talep et', chField: 'Neyi değiştirmek istiyorsunuz?', chText: 'Açıklama', chB: 'Talebi gönder', chNone: 'Artık değişiklik yapılamaz.', lockFrom: 'Bu adımdan itibaren değiştirilemez:',
@@ -69,7 +69,7 @@ en: {
   email: 'Email address', sendCode: 'Email me a code', code: 'Code from the email', verify: 'Sign in', codeSent: 'If this address is a test account, a code has been sent. Check your inbox (and spam).',
   wrong: 'Code is wrong or expired.', wait: 'Please wait a moment before requesting a new code.', other: 'Use another email address', logout: 'Sign out',
   roleK: 'Customer', roleZ: 'ZİMAS (admin)', orders: 'Your orders', none: 'No orders yet. You will get an email as soon as ZİMAS creates one.',
-  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered', delivOn: 'Delivered on', delivX: 'We hope you enjoy your new furniture.', revT: 'How did we do?', revPh: 'Tell us more (optional)', revB: 'Send review', revThanks: 'Thank you for your review!', revEdit: 'Edit review', revPick: 'Please choose 1 to 5 stars.', revNone: 'No review yet', revL: 'Review', revG: 'Review us on Google', revGx: 'Would you share this on Google too? It helps us a lot.',
+  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered', rqLink: 'New customer? Request access', rqT: 'Request a customer account', rqX: 'Fill in the form. ZİMAS will review your request and email you as soon as your account is approved.', rqCo: 'Company name', rqName: 'Your name', rqCountry: 'Country', rqPhone: 'Phone (optional)', rqMsg: 'Message (optional)', rqSend: 'Send request', rqDone: 'Thank you! Your request has been received. You will get an email as soon as ZİMAS approves your account.', rqExists: 'There is already an account for this address. Sign in with a code.', rqBack: '← Back to sign in', rqFields: 'Please fill in company, name and email.', delivOn: 'Delivered on', delivX: 'We hope you enjoy your new furniture.', revT: 'How did we do?', revPh: 'Tell us more (optional)', revB: 'Send review', revThanks: 'Thank you for your review!', revEdit: 'Edit review', revPick: 'Please choose 1 to 5 stars.', revNone: 'No review yet', revL: 'Review', revG: 'Review us on Google', revGx: 'Would you share this on Google too? It helps us a lot.',
   apT: 'Please approve your order', apX: 'Check dimensions, fabric and colour. Production only starts after your approval.', apC: 'I have checked everything and approve the order for production.', apB: 'Approve', apDone: 'Approved on',
   model: 'Model', fabric: 'Fabric code', color: 'Colour', legs: 'Legs', extra: 'Custom request', piece: 'Piece', qty: 'Qty', size: 'Size (cm)', pieces: { triple: '3-seater', double: '2-seater', arm: 'Armchair', corner: 'Corner sofa' }, item: 'Concerns model', allItems: 'Whole order',
   chT: 'Request a change', chField: 'What would you like to change?', chText: 'Description', chB: 'Send request', chNone: 'No more changes possible.', lockFrom: 'From here on no longer changeable:',
@@ -92,11 +92,11 @@ var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Sonraki adım', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamlandı & müşteriye bildir', back: 'Adımı geri al',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Kabul et', ansNo: 'Reddet', ansText: 'Müşteriye yanıt', ansCost: 'Ek ücret, örn. €120 (isteğe bağlı)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', unpaid: 'Ödenmedi', sendReq: 'Ödeme talebi gönder', remind: 'Hatırlatma gönder', lastReq: 'Talep gönderildi', noReq: 'Henüz ödeme talebi gönderilmedi', reqSent1: 'Ödeme talebi gönderildi', reqSentN: '{n}× gönderildi (talep + hatırlatmalar)', last: 'son', sending: 'Gönderiliyor…', sentOk: 'Gönderildi', sentAgain: 'Tekrar gönderildi', sentFail: 'Gönderilemedi', sentToast: 'Müşteriye e-posta gönderildi.', paidShort: 'Ödendi', waitShort: 'Onay bekleniyor', notePh: 'Müşteriye not (isteğe bağlı)', doneTo: 'Tamam →', samplesShort: 'Örnek fotoğraf', tSteps: 'Adımlar', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Fotoğraf veya not ekle (isteğe bağlı)', photos: 'Bu adımın fotoğrafları', addPhotos: 'Galeriden ekle', takePhoto: 'Fotoğraf', uploading: 'Yükleniyor…', samples: 'Veya örnek fotoğraf kullanın (demo):', upFail: 'Fotoğraf yüklenemedi.', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', unpaid: 'Ödenmedi', sendReq: 'Ödeme talebi gönder', remind: 'Hatırlatma gönder', lastReq: 'Talep gönderildi', noReq: 'Henüz ödeme talebi gönderilmedi', reqSent1: 'Ödeme talebi gönderildi', reqSentN: '{n}× gönderildi (talep + hatırlatmalar)', last: 'son', sending: 'Gönderiliyor…', sentOk: 'Gönderildi', sentAgain: 'Tekrar gönderildi', sentFail: 'Gönderilemedi', sentToast: 'Müşteriye e-posta gönderildi.', paidShort: 'Ödendi', waitShort: 'Onay bekleniyor', notePh: 'Müşteriye not (isteğe bağlı)', doneTo: 'Tamam →', samplesShort: 'Örnek fotoğraf', tSteps: 'Adımlar', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Fotoğraf veya not ekle (isteğe bağlı)', photos: 'Bu adımın fotoğrafları', addPhotos: 'Galeriden ekle', takePhoto: 'Fotoğraf', uploading: 'Yükleniyor…', samples: 'Veya örnek fotoğraf kullanın (demo):', upFail: 'Fotoğraf yüklenemedi.', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.', custs: 'Müşteriler', reqs: 'Yeni talepler', noReqs: 'Bekleyen talep yok.', approved: 'Onaylı müşteriler', approve: 'Onayla', decline: 'Reddet', declined: 'Reddedildi', notePh2: 'Müşteriye not (isteğe bağlı)', mainCust: 'Test müşterisi (KLANT_EMAIL)', forCust: 'Müşteri hesabı', remove: 'Kaldır', since: 'tarihinden beri' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
   nextT: 'Next step', nextNote: 'Note for the customer (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Mark as done & notify customer', back: 'Undo step',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Accept', ansNo: 'Decline', ansText: 'Reply to customer', ansCost: 'Extra cost, e.g. €120 (optional)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', unpaid: 'Unpaid', sendReq: 'Send payment request', remind: 'Send reminder', lastReq: 'Request sent', noReq: 'No payment request sent yet', reqSent1: 'Payment request sent', reqSentN: 'Sent {n}× (request + reminders)', last: 'last', sending: 'Sending…', sentOk: 'Sent', sentAgain: 'Sent again', sentFail: 'Not sent', sentToast: 'Email sent to the customer.', paidShort: 'Paid', waitShort: 'Awaiting approval', notePh: 'Note for the customer (optional)', doneTo: 'Done →', samplesShort: 'Sample photo', tSteps: 'Steps', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add photos or a note (optional)', photos: 'Photos of this step', addPhotos: 'Add from gallery', takePhoto: 'Photo', uploading: 'Uploading…', samples: 'Or use a sample photo (demo):', upFail: 'Photo could not be uploaded.', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', unpaid: 'Unpaid', sendReq: 'Send payment request', remind: 'Send reminder', lastReq: 'Request sent', noReq: 'No payment request sent yet', reqSent1: 'Payment request sent', reqSentN: 'Sent {n}× (request + reminders)', last: 'last', sending: 'Sending…', sentOk: 'Sent', sentAgain: 'Sent again', sentFail: 'Not sent', sentToast: 'Email sent to the customer.', paidShort: 'Paid', waitShort: 'Awaiting approval', notePh: 'Note for the customer (optional)', doneTo: 'Done →', samplesShort: 'Sample photo', tSteps: 'Steps', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add photos or a note (optional)', photos: 'Photos of this step', addPhotos: 'Add from gallery', takePhoto: 'Photo', uploading: 'Uploading…', samples: 'Or use a sample photo (demo):', upFail: 'Photo could not be uploaded.', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.', custs: 'Customers', reqs: 'New requests', noReqs: 'No open requests.', approved: 'Approved customers', approve: 'Approve', decline: 'Decline', declined: 'Declined', notePh2: 'Note for the customer (optional)', mainCust: 'Test customer (KLANT_EMAIL)', forCust: 'Customer account', remove: 'Remove', since: 'since' }
 };
 
 /* ---------------- state ---------------- */
@@ -110,6 +110,7 @@ var qSend = /[?&]send=1/.test(location.search);
 var qPay = (location.search.match(/[?&]pay=([\w-]+)/) || [])[1];
 var qRev = (location.search.match(/[?&]review=([\w-]+)/) || [])[1];
 var qStars = parseInt((location.search.match(/[?&]stars=([1-5])/) || [])[1], 10) || 0;
+if (/[?&]view=customers/.test(location.search)) S.view = 'cust';
 if (qRev) { S.sel = qRev; S.revStars = qStars; S.revOpen = true; }
 if (/[?&]expired=1/.test(location.search)) S.note = { de: 'Der Link ist abgelaufen – bitte melden Sie sich mit einem Code an.', tr: 'Bağlantının süresi doldu – lütfen kodla giriş yapın.', en: 'This link has expired – please sign in with a code.' }[lang];
 function t(k) { return T[lang][k]; }
@@ -155,12 +156,24 @@ function setupNote() {
   if (c.mail === false) miss.push(t('setupMail')); if (c.db === false) miss.push(t('setupDb')); if (c.accounts === false) miss.push(t('setupAcc'));
   return miss.length ? '<div class="ap-banner" style="margin-bottom:20px"><div><strong>' + t('setup') + '</strong><p>' + miss.join(' · ') + '</p></div></div>' : '';
 }
+function viewApply() {
+  var body = S.applied ? '<p>' + (S.applied === 'exists' ? t('rqExists') : t('rqDone')) + '</p><p class="p-hint"><button type="button" class="linkbtn" data-act="restart">' + t('rqBack') + '</button></p>'
+    : '<p class="p-hint" style="margin:0 0 14px">' + t('rqX') + '</p>' +
+      '<label>' + t('rqCo') + '<input name="company" required maxlength="80"></label><label>' + t('rqName') + '<input name="name" required maxlength="80" autocomplete="name"></label>' +
+      '<label>' + t('email') + '<input type="email" name="email" required autocomplete="email" value="' + esc(S.email) + '"></label>' +
+      '<div class="t-row"><label>' + t('rqCountry') + '<input name="country" maxlength="40" placeholder="Deutschland"></label><label>' + t('rqPhone') + '<input name="phone" maxlength="30" autocomplete="tel"></label></div>' +
+      '<label>' + t('rqMsg') + '<textarea name="msg" rows="3" maxlength="600"></textarea></label><button class="btn fill" type="submit">' + t('rqSend') + '</button>' +
+      (S.note ? '<p class="p-err" role="alert">' + S.note + '</p>' : '') + '<p class="p-hint"><button type="button" class="linkbtn" data-act="restart">' + t('rqBack') + '</button></p>';
+  return head() + '<section class="wrap"><div class="inner p-entry" style="grid-template-columns:minmax(0,560px)"><form class="p-card p-login t-form" id="applyForm" novalidate><h2>' + t('rqT') + '</h2>' + body + '</form></div></section>';
+}
 function viewLogin() {
+  if (S.stage === 'apply') return viewApply();
   var form = S.stage === 'email'
     ? '<label>' + t('email') + '<input type="email" name="email" autocomplete="email" required value="' + esc(S.email) + '"></label><button class="btn fill" type="submit">' + t('sendCode') + '</button>'
     : '<p class="p-hint" style="margin:0 0 14px">' + t('codeSent') + '</p><label>' + t('code') + '<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn fill" type="submit">' + t('verify') + '</button><p class="p-hint"><button type="button" class="linkbtn" data-act="restart">' + t('other') + '</button></p>';
   return head() + '<section class="wrap"><div class="inner p-entry" style="grid-template-columns:minmax(0,520px)">' + setupNote() +
     '<form class="p-card p-login" id="loginForm" novalidate><h2>' + t('verify') + '</h2>' + form + (S.note ? '<p class="p-err" role="alert">' + S.note + '</p>' : '') +
+    (S.stage === 'email' ? '<p class="p-hint"><button type="button" class="linkbtn" data-act="apply">' + t('rqLink') + '</button></p>' : '') +
     '<p class="p-hint"><a class="arrow-link" href="/portal?lang=' + lang + '">' + t('demo') + ' →</a></p></form></div></section>';
 }
 
@@ -249,9 +262,11 @@ function viewCustomer() {
 function viewZimas() {
   var nav = '<section class="wrap"><div class="inner z-bar"><button type="button" class="btn' + (S.view === 'orders' ? ' fill' : '') + '" data-act="zorders">' + a('all') + '</button>' +
     '<button type="button" class="btn' + (S.view === 'new' ? ' fill' : '') + '" data-act="znew">+ ' + a('newT') + '</button>' +
+    '<button type="button" class="btn' + (S.view === 'cust' ? ' fill' : '') + '" data-act="zcust">' + a('custs') + (pendingApps().length ? ' <span class="badge warn">' + pendingApps().length + '</span>' : '') + '</button>' +
     '<button type="button" class="btn' + (S.view === 'log' ? ' fill' : '') + '" data-act="zlog">' + a('log') + ' (' + (S.log || []).length + ')</button></div></section>';
   if (S.view === 'new') return head(t('roleZ')) + nav + zNew();
   if (S.view === 'log') return head(t('roleZ')) + nav + zLog();
+  if (S.view === 'cust') return head(t('roleZ')) + nav + zCust();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
   if (!o) return head(t('roleZ')) + nav + '<section class="wrap"><div class="inner"><div class="p-card">' + a('empty') + '</div></div></section>';
   S.sel = o.id;
@@ -314,9 +329,23 @@ function zNew() {
       '<label class="c-f c-wide2"><span>' + t('extra') + '</span><input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div></div></div>';
   }).join('');
   return '<section class="wrap"><div class="inner"><form class="p-card t-form z-new" id="createForm"><h3>' + a('newT') + '</h3>' +
+    ((S.apps || []).some(function (x) { return x.status === 'approved'; }) ? '<label>' + a('forCust') + '<select name="customer" data-act-change="pickcust"><option value="">' + a('mainCust') + '</option>' + S.apps.filter(function (x) { return x.status === 'approved'; }).map(function (x) { return '<option value="' + esc(x.email) + '"' + (S.newCust === x.email ? ' selected' : '') + '>' + esc(x.company) + ' · ' + esc(x.email) + '</option>'; }).join('') + '</select></label>' : '') +
     '<div class="t-row"><label>' + a('cust') + '<input name="customerName" value="' + esc(S.custName || 'Testkunde Möbel GmbH') + '" required></label><label>' + a('lang') + '<select name="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="tr">Türkçe</option></select></label></div>' +
     '<p class="t-lbl">' + a('models') + '</p>' + lines + '<p><button type="button" class="btn" data-act="addline">+ ' + a('add') + '</button></p>' +
     '<button class="btn fill" type="submit">' + a('create') + '</button><p class="p-hint">' + a('newHint') + '</p></form></div></section>';
+}
+function pendingApps() { return (S.apps || []).filter(function (x) { return x.status === 'pending'; }); }
+function zCust() {
+  var pend = pendingApps(), ok = (S.apps || []).filter(function (x) { return x.status === 'approved'; });
+  var info = function (x) { return '<p class="z-req"><strong>' + esc(x.name) + '</strong> · ' + esc(x.email) + (x.country ? ' · ' + esc(x.country) : '') + (x.phone ? ' · ' + esc(x.phone) : '') + '</p>' + (x.msg ? '<p>“' + esc(x.msg) + '”</p>' : ''); };
+  var reqs = pend.length ? pend.map(function (x) {
+    return '<form class="z-todo t-app" data-email="' + esc(x.email) + '"><div class="z-todo-h"><span class="z-tag">' + a('reqs').replace(/s$/, '') + '</span><strong>' + esc(x.company) + '</strong><span class="m-date">' + fmtT(x.at) + '</span></div>' + info(x) +
+      '<div class="z-ans"><input name="note" placeholder="' + a('notePh2') + '"></div><div class="z-btns"><button class="btn z-ok" type="submit" name="decision" value="approve">✓ ' + a('approve') + '</button><button class="btn z-no" type="submit" name="decision" value="decline">✕ ' + a('decline') + '</button></div></form>';
+  }).join('') : '<p class="p-hint">' + a('noReqs') + '</p>';
+  var list = '<div class="cu-list"><div class="cu-row"><strong>' + a('mainCust') + '</strong><span>' + esc(S.mainCust || '') + '</span></div>' + ok.map(function (x) {
+    return '<div class="cu-row"><strong>' + esc(x.company) + '</strong><span>' + esc(x.name) + ' · ' + esc(x.email) + (x.country ? ' · ' + esc(x.country) : '') + ' · ' + a('since') + ' ' + fmt(x.decidedAt) + '</span><button type="button" class="linkbtn" data-act="rmcust" data-email="' + esc(x.email) + '">' + a('remove') + '</button></div>';
+  }).join('') + '</div>';
+  return '<section class="wrap"><div class="inner"><div class="p-card" style="margin-bottom:22px"><h3>' + a('reqs') + '</h3>' + reqs + '</div><div class="p-card" style="margin-bottom:80px"><h3>' + a('approved') + '</h3>' + list + '</div></div></section>';
 }
 function zLog() {
   return '<section class="wrap"><div class="inner"><div class="p-card" style="margin-bottom:80px"><h3 class="dl-h">' + a('log') + '</h3><div style="overflow-x:auto"><table class="sp-table t-log"><thead><tr><th>' + a('logAt') + '</th><th>' + a('logTo') + '</th><th>' + a('logSub') + '</th><th></th></tr></thead><tbody>' +
@@ -387,6 +416,7 @@ function payLine(o) { return o.payment ? '<p class="pay-line">✓ ' + t('paidL')
 function render() {
   applyStatic();
   if (!S.user) { app.innerHTML = viewLogin(); return; }
+  if (S.user.role !== 'zimas' && S.view === 'cust') S.view = 'orders';
   if (S.user.role !== 'zimas' && S.view !== 'orders' && S.view !== 'new' && S.view !== 'log') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : S.view === 'payorder' ? viewPayOrder() : viewDone(); return; }
   app.innerHTML = S.user.role === 'zimas' ? viewZimas() : viewCustomer();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0];
@@ -399,6 +429,7 @@ function load() {
   return api('/api/orders').then(function (r) {
     if (r._status === 401) { S.user = null; return; }
     S.orders = r.orders || []; S.log = r.maillog || [];
+    if (S.user && S.user.role === 'zimas') return api('/api/customers').then(function (c) { S.apps = c.apps || []; S.mainCust = c.main; });
   });
 }
 function act(body) {
@@ -437,6 +468,9 @@ document.addEventListener('click', function (e) {
   else if (x === 'zorders') { S.view = 'orders'; render(); }
   else if (x === 'znew') { S.view = 'new'; render(); }
   else if (x === 'zlog') { S.view = 'log'; render(); }
+  else if (x === 'zcust') { S.view = 'cust'; render(); }
+  else if (x === 'apply') { S.stage = 'apply'; S.note = ''; S.applied = null; render(); }
+  else if (x === 'rmcust') { if (confirm(el.dataset.email)) api('/api/customers', { action: 'remove', email: el.dataset.email }).then(function () { load().then(render); }); }
   else if (x === 'atab') { S.atab = el.dataset.t; render(); }
   else if (x === 'vshop') { S.view = 'shop'; render(); scrollTo(0, 0); }
   else if (x === 'vorders') { S.view = 'orders'; render(); scrollTo(0, 0); }
@@ -485,6 +519,19 @@ function confirmDelete() { return window.confirm(a('delQ')); }
 document.addEventListener('change', function (e) { if (e.target.name === 'method') { S.pay = e.target.value; document.querySelectorAll('.pay-opt').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); } var f = e.target.closest('#approveForm'); if (f) f.querySelector('button').disabled = !f.querySelector('input').checked; });
 document.addEventListener('submit', function (e) {
   var f = e.target; e.preventDefault();
+  if (f.id === 'applyForm') {
+    if (S.busy) return;
+    var ap = { action: 'apply', lang: lang, company: f.company.value, name: f.name.value, email: f.email.value.trim(), country: f.country.value, phone: f.phone.value, msg: f.msg.value };
+    if (!ap.company.trim() || !ap.name.trim() || !ap.email) { S.note = t('rqFields'); render(); return; }
+    S.busy = true; S.email = ap.email;
+    api('/api/auth', ap).then(function (r) { S.busy = false; if (r.error) { S.note = t('rqFields'); } else { S.note = ''; S.applied = r.exists ? 'exists' : 'ok'; } render(); });
+    return;
+  }
+  if (f.classList.contains('t-app')) {
+    var dec = (e.submitter && e.submitter.value) || 'approve';
+    api('/api/customers', { action: dec, email: f.dataset.email, note: f.note.value }).then(function (r) { mailToast(r); load().then(render); });
+    return;
+  }
   if (f.id === 'loginForm') {
     if (S.stage === 'email') {
       S.email = f.email.value.trim();
@@ -521,13 +568,20 @@ document.addEventListener('submit', function (e) {
   else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (e.submitter && e.submitter.value) || 'ok', text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
     if (S.busy) return; S.busy = true;
-    api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, extra: d.extra }; }) }).then(function (r) {
+    api('/api/orders', { customerName: f.customerName.value, customer: f.customer ? f.customer.value : '', lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, extra: d.extra }; }) }).then(function (r) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
       S.sel = r.order.id; S.view = 'orders'; S.atab = 'steps'; S.draft = [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
     });
   }
 });
 
+document.addEventListener('change', function (e) {
+  if (e.target.name === 'customer' && e.target.closest('#createForm')) {
+    S.newCust = e.target.value; var c = (S.apps || []).filter(function (x) { return x.email === S.newCust; })[0];
+    var inp = document.querySelector('#createForm [name=customerName]'); if (inp) inp.value = c ? c.company : 'Testkunde Möbel GmbH';
+    var lg = document.querySelector('#createForm [name=lang]'); if (lg && c && c.lang) lg.value = c.lang;
+  }
+});
 /* ---------------- start ---------------- */
 render();
 api('/api/catalog').then(function (r) { CAT = r.catalog || []; render(); });

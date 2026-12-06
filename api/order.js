@@ -22,7 +22,7 @@ module.exports = C.guard(async (req, res) => {
   const o = await C.getOrder(clean(b.id, 20));
   if (!o) return C.send(res, 404, { error: 'order' });
   const zimas = s.role === 'zimas';
-  if (!zimas && s.role !== 'klant' && o.customer !== s.email) return C.send(res, 403, { error: 'role' });
+  if (!C.canSee(s, o)) return C.send(res, 403, { error: 'role' });
   const now = new Date().toISOString(), t = C.today();
   let mail = null;
 

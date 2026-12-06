@@ -3,7 +3,7 @@ const C = require('../lib/core');
 
 module.exports = C.guard(async (req, res) => {
   if (req.method === 'GET' && req.query && req.query.magic) {
-    const email = C.readMagic(req.query.magic), role = C.roleFor(email);
+    const email = C.readMagic(req.query.magic), role = email ? await C.roleOf(email) : null;
     const to = /^\/test(\?[\w=&%-]*)?(#[\w-]*)?$/.test(String(req.query.to || '')) ? String(req.query.to) : '/test';
     if (!role) { res.setHeader('Location', '/test?expired=1'); return res.status(302).end(); }
     res.setHeader('Set-Cookie', `zt=${C.makeSession(email, role)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 86400}`);
@@ -23,7 +23,21 @@ module.exports = C.guard(async (req, res) => {
     return C.send(res, 200, { ok: true });
   }
 
-  const role = C.roleFor(email);
+  if (b.action === 'apply') {
+    const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+    const a = { email, company: str(b.company, 80), name: str(b.name, 80), country: str(b.country, 40), phone: str(b.phone, 30), msg: str(b.msg, 600), lang: ['de', 'tr', 'en'].includes(b.lang) ? b.lang : 'en' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !a.company || !a.name) return C.send(res, 400, { error: 'fields' });
+    if (await C.roleOf(email)) return C.send(res, 200, { ok: true, exists: true });
+    const r = C.db();
+    if (await r.get('arate:' + email)) return C.send(res, 200, { ok: true });
+    await r.set('arate:' + email, 1, { ex: 120 });
+    a.status = 'pending'; a.at = new Date().toISOString();
+    await r.set('app:' + email, JSON.stringify(a)); await r.sadd('apps', email);
+    const m = await require('../lib/mails').applyMails(req, a);
+    return C.send(res, 200, { ok: true, mail: m });
+  }
+
+  const role = await C.roleOf(email);
   if (b.action === 'request') {
     /* onbekende adressen krijgen hetzelfde antwoord, zodat niet te raden is welke adressen bestaan */
     if (!role) return C.send(res, 200, { ok: true });
