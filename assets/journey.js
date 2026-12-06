@@ -116,7 +116,7 @@ var ILL = {
   qc: function (x, y) {
     var p = P(x + 0.3, y, 1.25);
     return sofa(x - 0.1, y, FAB) + person(x + 0.95, y + 0.5, NAVY) +
-      '<g transform="translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')"><circle r="13" fill="#1f8f55"/><path d="M-6 0l4 4 8-9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      '<g transform="translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')"><circle r="15" fill="#ffffff" stroke="' + NAVY + '" stroke-width="1.5"/><circle cx="-2" cy="-2" r="6" fill="none" stroke="' + NAVY + '" stroke-width="2.2"/><path d="M2.5 2.5l5 5" stroke="' + NAVY + '" stroke-width="2.6" stroke-linecap="round"/></g>';
   },
   ready: function (x, y) {
     var s = box(x - 0.7, y - 0.45, 0, 1.4, 0.9, 0.1, '#b08a5f');
