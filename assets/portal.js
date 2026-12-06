@@ -340,7 +340,7 @@ function orderCard(o, i) {
 
 function photoHTML(p) {
   if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'frame' ? 'frame' : p.ph === 'foam' ? 'foam' : 'truck') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
-  return '<button type="button" class="ph-img" data-photo="' + IMG + p.src + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + IMG + p.src + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
+  return '<button type="button" class="ph-img' + (/^c-/.test(p.src) ? ' fit' : '') + '" data-photo="' + IMG + p.src + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + IMG + p.src + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
 }
 
 function tabProgress(o) {
