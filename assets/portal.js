@@ -20,9 +20,9 @@ de: {
   foot_tag: 'Sofagarnituren, Ecksofas und Stühle – hergestellt in Kayseri.', foot_coll: 'Kollektion', foot_corp: 'Unternehmen', foot_proto: 'Kundenportal: Prototyp (Praktikumsprojekt)',
   eyebrow: 'Kundenportal', h1: 'Ihre Bestellung, <em>Schritt für Schritt</em> sichtbar.',
   lead: 'Vom Entwurf bis zur Verladung in den LKW: Sie sehen, wo Ihre Möbel in unserer Fabrik in Kayseri gerade sind – mit Fotos, Terminen und der Möglichkeit, rechtzeitig Änderungen mitzuteilen.',
-  l_title: 'Anmelden', l_email: 'E-Mail-Adresse', l_code: 'Zugangscode', l_submit: 'Anmelden',
-  l_hint: 'Echtes Konto? Geben Sie nur Ihre E-Mail-Adresse ein – Sie erhalten einen Code per E-Mail.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
-  l_demo: 'Demo-Zugang', l_demoBtn: 'Mit Demo-Konto ansehen',
+  l_title: 'Anmelden', l_email: 'E-Mail-Adresse', l_code: 'Zugangscode', l_submit: 'Code per E-Mail senden',
+  l_hint: 'Sie erhalten einen 6-stelligen Code per E-Mail. Kein Passwort nötig.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
+  l_demo: 'Nur anschauen?', l_demoBtn: 'Mit Demo-Konto ansehen',
   n_title: 'Noch kein Kunde?', n_text: 'So begleitet Sie ZİMAS bei Ihrer ersten Bestellung:',
   n_b: ['Sie geben Maße, Stoff und Farbe vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen anfragen, solange es noch möglich ist.'],
   n_btn: 'So funktioniert es',
@@ -80,9 +80,9 @@ tr: {
   foot_tag: "Kayseri'de üretilen koltuk takımları, köşe takımları ve sandalyeler.", foot_coll: 'Koleksiyon', foot_corp: 'Kurumsal', foot_proto: 'Müşteri portalı: prototip (staj projesi)',
   eyebrow: 'Müşteri Portalı', h1: 'Siparişiniz, <em>adım adım</em> görünür.',
   lead: "Tasarımdan tıra yüklemeye kadar: mobilyalarınızın Kayseri'deki fabrikamızda hangi aşamada olduğunu fotoğraflar ve tarihlerle görün, değişiklikleri zamanında bildirin.",
-  l_title: 'Giriş yap', l_email: 'E-posta adresi', l_code: 'Erişim kodu', l_submit: 'Giriş yap',
-  l_hint: 'Gerçek hesap mı? Sadece e-posta adresinizi girin – kod e-postayla gelir.', l_err: 'E-posta veya erişim kodu hatalı.',
-  l_demo: 'Demo erişimi', l_demoBtn: 'Demo hesabıyla incele',
+  l_title: 'Giriş yap', l_email: 'E-posta adresi', l_code: 'Erişim kodu', l_submit: 'Kodu e-postayla gönder',
+  l_hint: '6 haneli kod e-postanıza gelir. Şifre gerekmez.', l_err: 'E-posta veya erişim kodu hatalı.',
+  l_demo: 'Sadece bakmak mı?', l_demoBtn: 'Demo hesabıyla incele',
   n_title: 'Henüz müşterimiz değil misiniz?', n_text: 'ZİMAS ilk siparişinizde size şöyle eşlik eder:',
   n_b: ['Üretimden önce ölçü, kumaş ve rengi yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Mümkün olduğu sürece değişiklik talep edebilirsiniz.'],
   n_btn: 'Nasıl çalışır?',
@@ -140,9 +140,9 @@ en: {
   foot_tag: 'Sofa sets, corner sofas and chairs – made in Kayseri.', foot_coll: 'Collection', foot_corp: 'Company', foot_proto: 'Customer portal: prototype (internship project)',
   eyebrow: 'Customer portal', h1: 'Your order, visible <em>step by step</em>.',
   lead: 'From design to loading onto the truck: see where your furniture is in our Kayseri factory, with photos, dates and the option to request changes in time.',
-  l_title: 'Sign in', l_email: 'Email address', l_code: 'Access code', l_submit: 'Sign in',
-  l_hint: 'Real account? Just enter your email address – you will receive a code by email.', l_err: 'Email or access code is incorrect.',
-  l_demo: 'Demo access', l_demoBtn: 'View with demo account',
+  l_title: 'Sign in', l_email: 'Email address', l_code: 'Access code', l_submit: 'Email me a code',
+  l_hint: 'You will receive a 6-digit code by email. No password needed.', l_err: 'Email or access code is incorrect.',
+  l_demo: 'Just looking?', l_demoBtn: 'View with demo account',
   n_title: 'Not a customer yet?', n_text: 'This is how ZİMAS supports your first order:',
   n_b: ['You approve dimensions, fabric and colour in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Request changes while they are still possible.'],
   n_btn: 'How it works',
@@ -316,10 +316,10 @@ function viewPublic() {
   '<section class="wrap"><div class="inner p-entry">' +
     '<form class="p-card p-login" id="loginForm" novalidate><h2>' + t('l_title') + '</h2>' +
       '<label>' + t('l_email') + '<input type="email" name="email" autocomplete="username" required></label>' +
-      '<label>' + t('l_code') + '<input type="password" name="code" autocomplete="current-password"></label>' +
+
       (loginErr ? '<p class="p-err" role="alert">' + t('l_err') + '</p>' : '') +
       '<button class="btn fill" type="submit">' + t('l_submit') + '</button><p class="p-hint">' + t('l_hint') + '</p>' +
-      '<div class="p-demo"><span class="tracked">' + t('l_demo') + '</span><code>' + DEMO.email + ' · ' + DEMO.code + '</code><button type="button" class="btn" data-act="demo">' + t('l_demoBtn') + '</button></div>' +
+      '<div class="p-demo"><span class="tracked">' + t('l_demo') + '</span><button type="button" class="btn" data-act="demo">' + t('l_demoBtn') + '</button></div>' +
     '</form>' +
     '<div class="p-card p-new"><img src="' + IMG + 'about-armada.webp" alt="" loading="lazy"><div><h2>' + t('n_title') + '</h2><p>' + t('n_text') + '</p><ul class="p-ticks">' +
       T[lang].n_b.map(function (b) { return '<li>' + ico('check') + b + '</li>'; }).join('') + '</ul><a class="arrow-link" href="#nasil">' + t('n_btn') + ' →</a></div></div>' +
@@ -522,9 +522,9 @@ document.addEventListener('submit', function (e) {
   var f = e.target; e.preventDefault();
   var o = data.orders[sel];
   if (f.id === 'loginForm') {
-    var em = (f.email.value || '').trim().toLowerCase(), cd = (f.code.value || '').trim();
-    if (em === DEMO.email && cd === DEMO.code) { authed = true; loginErr = false; ssSet('zimasPortal.auth', '1'); render(); scrollTo(0, 0); }
-    else if (/@/.test(em) && em !== DEMO.email) { location.href = '/test?lang=' + lang + '&email=' + encodeURIComponent(em); }
+    var em = (f.email.value || '').trim().toLowerCase();
+    if (em === DEMO.email) { authed = true; loginErr = false; ssSet('zimasPortal.auth', '1'); render(); scrollTo(0, 0); }
+    else if (/@/.test(em) && em !== DEMO.email) { location.href = '/test?lang=' + lang + '&send=1&email=' + encodeURIComponent(em); }
     else { loginErr = true; render(); }
   } else if (f.id === 'approveForm') {
     o.needsApproval = false; o.approvedOn = today(); o.cur = 1;

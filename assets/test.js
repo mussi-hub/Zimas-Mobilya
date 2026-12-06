@@ -106,6 +106,7 @@ var lang = q || ls('zimasPortal.lang') || 'de'; if (q) ls('zimasPortal.lang', q)
 var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
+var qSend = /[?&]send=1/.test(location.search);
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -399,6 +400,10 @@ render();
 api('/api/catalog').then(function (r) { CAT = r.catalog || []; render(); });
 api('/api/auth').then(function (r) {
   S.cfg = r.configured || null; S.user = r.user || null;
+  if (!S.user && qSend && S.email) {
+    try { history.replaceState(null, '', '/test?lang=' + lang); } catch (e) {}
+    api('/api/auth', { action: 'request', email: S.email }).then(function (x) { S.stage = 'code'; S.note = x._status === 429 ? t('wait') : ''; render(); });
+  }
   return S.user ? load() : null;
 }).then(render, function () { S.cfg = { db: false, mail: false }; render(); });
 /* elke 20 s verversen, zodat wijzigingen van de andere kant zichtbaar worden */
