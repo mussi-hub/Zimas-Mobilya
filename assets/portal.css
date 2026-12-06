@@ -516,3 +516,6 @@
 .is-portal #app .o-co{font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--navy)}
 .is-portal #app .o-id{letter-spacing:0}
 .badge.bad{background:#fbe4df;color:#a1361f}
+.b-sent{font-size:13px;font-weight:600;color:#17703f;margin-left:auto}
+.b-sent.err{color:#a1361f}
+.b-pay .btn[disabled]{opacity:.6}
