@@ -440,3 +440,7 @@
 .up-plus{font-size:26px;line-height:1}
 .z-extra .t-picks .t-pick{width:74px}
 .z-extra .t-picks .t-pick img{height:48px}
+.is-portal #app .up-add.up-cam{background:var(--navy);color:#fff;border-style:solid}
+.up-add.up-cam:hover{background:var(--walnut)}
+.up-add svg{width:26px;height:26px}
+@media (max-width:620px){.up-th,.is-portal #app .up-add{width:calc(50% - 5px);height:96px}}
