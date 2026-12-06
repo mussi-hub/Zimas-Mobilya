@@ -263,3 +263,24 @@
 .portal-teaser .jr-card{background:var(--paper)}
 .pt-grid{grid-template-columns:.85fr 1.15fr}
 @media (max-width:1000px){.pt-grid{grid-template-columns:1fr}}
+
+/* ---------- testportaal ---------- */
+.t-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;align-items:start}
+@media (max-width:900px){.t-cols{grid-template-columns:1fr}}
+.t-form h3{font-size:24px;margin-bottom:12px}
+.t-form label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe);margin-bottom:12px}
+.t-form input:not([type=radio]):not([type=checkbox]),.t-form select,.t-form textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14.5px;text-transform:none;letter-spacing:0;color:var(--walnut)}
+.t-form textarea{margin-bottom:12px}
+.t-form .ap-check{text-transform:none;letter-spacing:0;font-size:14px;color:var(--walnut);font-weight:500}
+.t-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d-side .t-form{margin-top:14px}
+.t-picks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.t-pick{width:92px;padding:0;border:2px solid transparent;border-radius:10px;background:var(--paper);cursor:pointer;overflow:hidden;text-align:left}
+.t-pick.on{border-color:var(--navy)}
+.t-pick img{width:100%;height:60px;object-fit:cover}
+.t-pick span{display:block;font-size:10.5px;padding:3px 6px;color:var(--body)}
+.t-answer{padding:14px 0;border-top:1px solid var(--line)}
+.t-answer:first-of-type{border-top:0;padding-top:0}
+.t-log td{font-family:var(--f-body);font-size:12.5px;vertical-align:top}
+.tl-dot{font-size:14px;font-weight:600}
+.msgs{margin-top:18px}

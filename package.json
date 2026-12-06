@@ -1,0 +1,11 @@
+{
+  "name": "zimas-mobilya-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Kopie zimasmobilya.com + klantportaal en testportaal (stageproject)",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3",
+    "nodemailer": "^6.9.16"
+  }
+}
