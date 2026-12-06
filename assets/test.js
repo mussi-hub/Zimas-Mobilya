@@ -342,7 +342,7 @@ document.addEventListener('click', function (e) {
   else if (x === 'shoptype') { S.shopType = el.dataset.ty; render(); }
   else if (x === 'addcart') { var ex = S.cart.filter(function (l) { return l.id === el.dataset.id; })[0]; if (ex) ex.qty += 1; else S.cart.push({ id: el.dataset.id, qty: 1, color: '', extra: '' }); render(); }
   else if (x === 'rmcart') { S.cart.splice(+el.dataset.i, 1); render(); }
-  else if (x === 'reorder') { var ro = S.orders.filter(function (y) { return y.id === S.sel; })[0]; S.cart = ((ro && ro.items) || []).map(function (i) { return { id: i.id || 'sofa-rolex', qty: i.qty, color: i.color || '', extra: i.extra || '' }; }); S.view = 'shop'; render(); scrollTo(0, 0); }
+  else if (x === 'reorder') { var ro = S.orders.filter(function (y) { return y.id === S.sel; })[0]; S.cart = ((ro && ro.items) || []).map(function (i) { var m = i.id ? null : CAT.filter(function (c) { return c.name === i.model && c.type === (i.type || 'sofa'); })[0]; return { id: i.id || (m ? m.id : 'sofa-rolex'), qty: i.qty, color: i.color || '', extra: i.extra || '' }; }); S.view = 'shop'; render(); scrollTo(0, 0); }
   else if (x === 'vorder') { S.sel = el.dataset.id; S.view = 'orders'; S.cart = []; render(); scrollTo(0, 0); }
   else if (x === 'addline') { keepCust(); S.draft.push({ id: 'sofa-rolex', qty: 1, color: '', extra: '' }); render(); }
   else if (x === 'rmline') { keepCust(); S.draft.splice(+el.dataset.i, 1); render(); }
