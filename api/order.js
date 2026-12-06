@@ -30,8 +30,11 @@ module.exports = C.guard(async (req, res) => {
       if (zimas) return C.send(res, 403, { error: 'role' });
       const field = clean(b.field, 20), text = clean(b.text, 1000);
       if (!(field in C.FIELDS) || o.cur >= C.FIELDS[field] || !text) return C.send(res, 400, { error: 'locked' });
-      o.msgs.push({ id: 'c' + Date.now(), from: 'klant', at: now, kind: 'change', field, text, status: 'pending' });
-      await C.saveOrder(o); mail = await M.toZimas(req, o, 'change', { field, text });
+      const item = (o.items || [])[parseInt(b.item, 10)] ? parseInt(b.item, 10) : null;
+      const TY = { corner: ' (Köşe)', chair: ' (Sandalye)' };
+      const itemName = item != null ? o.items[item].model + (TY[o.items[item].type] || '') + ' ×' + o.items[item].qty : '';
+      o.msgs.push({ id: 'c' + Date.now(), from: 'klant', at: now, kind: 'change', field, text, item, itemName, status: 'pending' });
+      await C.saveOrder(o); mail = await M.toZimas(req, o, 'change', { field, text, itemName });
       break;
     }
     case 'message': {
@@ -86,7 +89,7 @@ module.exports = C.guard(async (req, res) => {
       m.status = 'answered'; m.decision = b.decision === 'ok' ? 'ok' : 'no';
       const text = clean(b.text, 800), cost = clean(b.cost, 60);
       o.msgs.push({ from: 'zimas', at: now, kind: 'answer', ref: m.id, decision: m.decision, text, cost });
-      await C.saveOrder(o); mail = await M.toCustomer(req, o, 'answer', { request: C.FIELD_NAMES[o.lang || 'de'][m.field] + ': ' + m.text, decision: m.decision, text, cost });
+      await C.saveOrder(o); mail = await M.toCustomer(req, o, 'answer', { request: (m.itemName ? m.itemName + ' – ' : '') + C.FIELD_NAMES[o.lang || 'de'][m.field] + ': ' + m.text, decision: m.decision, text, cost });
       break;
     }
     case 'delete': {

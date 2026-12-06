@@ -3,14 +3,28 @@
 'use strict';
 var IMG = 'https://www.zimasmobilya.com/img/';
 var N = 9;
-var CAT = [ /* naam, slug, stofcode, [drie, twee, berjer] */
-  ['Rolex', 'rolex', 'SKY 20', ['260 × 95 × 90', '200 × 95 × 90', '80 × 90 × 85']], ['Oslo', 'oslo', 'ORCIA 22853', ['235 × 95 × 85', '175 × 95 × 85', '85 × 85 × 85']],
-  ['Nova', 'nova', 'POİNT 807-802', ['245 × 95 × 75', '185 × 95 × 75', '85 × 85 × 85']], ['Icon', 'icon', 'SKY 18', ['235 × 105 × 85', '175 × 105 × 85', '90 × 85 × 80']],
-  ['Armada', 'armada', 'AGORA V05', ['245 × 95 × 85', '185 × 95 × 85', '85 × 90 × 80']], ['Alaçatı', 'alacati', 'İPEK 04', ['235 × 95 × 85', '175 × 95 × 85', '90 × 95 × 75']],
-  ['Carmen', 'carmen', 'İPEK 30', ['225 × 100 × 85', '165 × 100 × 85', '90 × 85 × 80']], ['Mina', 'mina', 'COMO 28', ['240 × 95 × 85', '180 × 95 × 85', '85 × 85 × 70']],
-  ['Petra', 'petra', 'İPEK 05', ['225 × 95 × 85', '165 × 95 × 85', '90 × 95 × 80']], ['Otto', 'otto', 'İPEK 27', ['235 × 95 × 85', '175 × 95 × 85', '100 × 95 × 85']],
-  ['Vesta', 'vesta', 'SKY 07', ['235 × 95 × 85', '175 × 95 × 85', '80 × 95 × 100']], ['Zürih', 'zurih', 'COMO 28', ['235 × 95 × 95', '175 × 95 × 95', '— × 80 × 85']]
+var CAT = [ /* naam, slug, stofcode, maten, type */
+  ['Rolex', 'rolex', 'SKY 20', ['260 × 95 × 90', '200 × 95 × 90', '80 × 90 × 85'], 'sofa'], ['Oslo', 'oslo', 'ORCIA 22853', ['235 × 95 × 85', '175 × 95 × 85', '85 × 85 × 85'], 'sofa'],
+  ['Nova', 'nova', 'POİNT 807-802', ['245 × 95 × 75', '185 × 95 × 75', '85 × 85 × 85'], 'sofa'], ['Icon', 'icon', 'SKY 18', ['235 × 105 × 85', '175 × 105 × 85', '90 × 85 × 80'], 'sofa'],
+  ['Armada', 'armada', 'AGORA V05', ['245 × 95 × 85', '185 × 95 × 85', '85 × 90 × 80'], 'sofa'], ['Alaçatı', 'alacati', 'İPEK 04', ['235 × 95 × 85', '175 × 95 × 85', '90 × 95 × 75'], 'sofa'],
+  ['Carmen', 'carmen', 'İPEK 30', ['225 × 100 × 85', '165 × 100 × 85', '90 × 85 × 80'], 'sofa'], ['Mina', 'mina', 'COMO 28', ['240 × 95 × 85', '180 × 95 × 85', '85 × 85 × 70'], 'sofa'],
+  ['Petra', 'petra', 'İPEK 05', ['225 × 95 × 85', '165 × 95 × 85', '90 × 95 × 80'], 'sofa'], ['Otto', 'otto', 'İPEK 27', ['235 × 95 × 85', '175 × 95 × 85', '100 × 95 × 85'], 'sofa'],
+  ['Vesta', 'vesta', 'SKY 07', ['235 × 95 × 85', '175 × 95 × 85', '80 × 95 × 100'], 'sofa'], ['Zürih', 'zurih', 'COMO 28', ['235 × 95 × 95', '175 × 95 × 95', '— × 80 × 85'], 'sofa'],
+  ['Armada', 'armada', 'SKY 03', '275 × 335', 'corner'], ['Girne', 'girne', 'GİRNE 10', '245 × 300', 'corner'], ['Rolex', 'rolex', 'SKY 01', '270 × 330', 'corner'],
+  ['Alaçatı', 'alacati', 'ZMS 31', '255 × 315', 'corner'], ['Icon', 'icon', 'SKY 14', '260 × 320', 'corner'], ['Dior', 'dior', 'GİRNE 04', '240 × 300', 'corner'],
+  ['Oslo', 'oslo', 'ORCIA 23555', '260 × 320', 'corner'], ['Nova', 'nova', 'AGORA V05', '260', 'corner'], ['Carmen', 'carmen', 'İPEK 05', '250 × 310', 'corner'],
+  ['Golf', 'golf', 'ZMS 01', '250 × 310', 'corner'], ['Otto', 'otto', 'SAFARİ 08', '255', 'corner'], ['Zürih', 'zurih', 'ORCIA 23552', '255 × 315', 'corner'],
+  ['Nova', 'nova', 'GİRNE 04', '', 'chair'], ['Yağmur', 'yagmur', 'SKY 20', '', 'chair'], ['Zürih', 'zurih', 'GİRNE 03', '', 'chair']
 ];
+var TYPE = { sofa: { tr: 'Koltuk takımı', en: 'Sofa set', de: 'Sofagarnitur' }, corner: { tr: 'Köşe takımı', en: 'Corner sofa', de: 'Ecksofa' }, chair: { tr: 'Sandalye', en: 'Chair', de: 'Stuhl' } };
+function itemName(i) { return esc(i.model) + (i.type && i.type !== 'sofa' ? ' <span class="t-type">' + TYPE[i.type][lang] + '</span>' : ''); }
+function catImg(c) { return IMG + (c[4] === 'sofa' ? 'k-' : c[4] === 'corner' ? 'q-' : 'g/s-') + c[1] + (c[4] === 'chair' ? '-2' : '') + '.webp'; }
+function catItem(d) {
+  var c = CAT[d.cat] || CAT[0];
+  var pieces = c[4] === 'sofa' ? [['triple', c[3][0]], ['double', c[3][1]], ['arm', c[3][2]]] : c[4] === 'corner' ? [['corner', c[3] + ' cm']] : [];
+  return { model: c[0], type: c[4], img: catImg(c), drawing: c[4] === 'sofa' ? IMG + 'c-' + c[1] + '.webp' : '', qty: +d.qty || 1, fabric: c[2], color: d.color || '', extra: d.extra || '', pieces: pieces };
+}
+
 /* voorbeeldfoto's die Zimas in de test per stap kan kiezen */
 var PICKS = [['detail-arm.webp', 'Stof / kumaş'], ['about-armada.webp', 'Salon'], ['cover.webp', 'Koleksiyon']];
 var FIELDS = { qty: 1, dims: 1, fabric: 3, color: 3, legs: 4, delivery: 8, other: 8 };
@@ -23,7 +37,7 @@ de: {
   roleK: 'Kunde', roleZ: 'ZİMAS (Verwaltung)', orders: 'Ihre Bestellungen', none: 'Noch keine Bestellungen. Sobald ZİMAS eine Bestellung anlegt, erhalten Sie eine E-Mail.',
   sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert',
   apT: 'Bitte geben Sie Ihre Bestellung frei', apX: 'Prüfen Sie Maße, Stoff und Farbe. Erst nach Ihrer Freigabe beginnt die Produktion.', apC: 'Ich habe alles geprüft und gebe die Bestellung für die Produktion frei.', apB: 'Freigeben', apDone: 'Freigegeben am',
-  model: 'Modell', fabric: 'Stoffcode', color: 'Farbe', legs: 'Füße', extra: 'Sonderwunsch', piece: 'Teil', qty: 'Anzahl', size: 'Maße (cm)', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel' },
+  model: 'Modell', fabric: 'Stoffcode', color: 'Farbe', legs: 'Füße', extra: 'Sonderwunsch', piece: 'Teil', qty: 'Anzahl', size: 'Maße (cm)', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel', corner: 'Ecksofa' }, item: 'Betrifft Modell', allItems: 'Ganze Bestellung',
   chT: 'Änderung anfragen', chField: 'Was möchten Sie ändern?', chText: 'Beschreibung', chB: 'Anfrage senden', chNone: 'Keine Änderungen mehr möglich.', lockFrom: 'Ab hier nicht mehr änderbar:',
   msgs: 'Nachrichten', msgPh: 'Nachricht an ZİMAS …', send: 'Senden', you: 'Sie', zimas: 'ZİMAS', pending: 'In Prüfung', answered: 'Beantwortet', change: 'Änderungsanfrage',
   ok: 'Änderung möglich', no: 'Nicht möglich', cost: 'Mehrkosten', autoApproved: 'Freigabe erhalten – die Produktion wird eingeplant.',
@@ -39,7 +53,7 @@ tr: {
   roleK: 'Müşteri', roleZ: 'ZİMAS (yönetim)', orders: 'Siparişleriniz', none: 'Henüz sipariş yok. ZİMAS bir sipariş oluşturduğunda e-posta alırsınız.',
   sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi',
   apT: 'Lütfen siparişinizi onaylayın', apX: 'Ölçü, kumaş ve rengi kontrol edin. Üretim ancak onayınızdan sonra başlar.', apC: 'Her şeyi kontrol ettim ve siparişi üretim için onaylıyorum.', apB: 'Onayla', apDone: 'Onay tarihi',
-  model: 'Model', fabric: 'Kumaş kodu', color: 'Renk', legs: 'Ayaklar', extra: 'Özel istek', piece: 'Parça', qty: 'Adet', size: 'Ölçü (cm)', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer' },
+  model: 'Model', fabric: 'Kumaş kodu', color: 'Renk', legs: 'Ayaklar', extra: 'Özel istek', piece: 'Parça', qty: 'Adet', size: 'Ölçü (cm)', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer', corner: 'Köşe takımı' }, item: 'İlgili model', allItems: 'Tüm sipariş',
   chT: 'Değişiklik talep et', chField: 'Neyi değiştirmek istiyorsunuz?', chText: 'Açıklama', chB: 'Talebi gönder', chNone: 'Artık değişiklik yapılamaz.', lockFrom: 'Bu adımdan itibaren değiştirilemez:',
   msgs: 'Mesajlar', msgPh: 'Mesaj …', send: 'Gönder', you: 'Siz', zimas: 'ZİMAS', pending: 'İnceleniyor', answered: 'Yanıtlandı', change: 'Değişiklik talebi',
   ok: 'Değişiklik mümkün', no: 'Mümkün değil', cost: 'Ek ücret', autoApproved: 'Onay alındı – üretim planlanıyor.',
@@ -55,7 +69,7 @@ en: {
   roleK: 'Customer', roleZ: 'ZİMAS (admin)', orders: 'Your orders', none: 'No orders yet. You will get an email as soon as ZİMAS creates one.',
   sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered',
   apT: 'Please approve your order', apX: 'Check dimensions, fabric and colour. Production only starts after your approval.', apC: 'I have checked everything and approve the order for production.', apB: 'Approve', apDone: 'Approved on',
-  model: 'Model', fabric: 'Fabric code', color: 'Colour', legs: 'Legs', extra: 'Custom request', piece: 'Piece', qty: 'Qty', size: 'Size (cm)', pieces: { triple: '3-seater', double: '2-seater', arm: 'Armchair' },
+  model: 'Model', fabric: 'Fabric code', color: 'Colour', legs: 'Legs', extra: 'Custom request', piece: 'Piece', qty: 'Qty', size: 'Size (cm)', pieces: { triple: '3-seater', double: '2-seater', arm: 'Armchair', corner: 'Corner sofa' }, item: 'Concerns model', allItems: 'Whole order',
   chT: 'Request a change', chField: 'What would you like to change?', chText: 'Description', chB: 'Send request', chNone: 'No more changes possible.', lockFrom: 'From here on no longer changeable:',
   msgs: 'Messages', msgPh: 'Message …', send: 'Send', you: 'You', zimas: 'ZİMAS', pending: 'Under review', answered: 'Answered', change: 'Change request',
   ok: 'Change possible', no: 'Not possible', cost: 'Extra cost', autoApproved: 'Approval received – production is being scheduled.',
@@ -67,11 +81,11 @@ en: {
 };
 /* beheer (Zimas): Turks of Engels */
 var A = {
-tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Takım adedi', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
+tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Adımı tamamla', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamla ve müşteriye e-posta gönder', back: '← Bir adım geri (e-posta yok)',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Mümkün', ansNo: 'Mümkün değil', ansText: 'Yanıt', ansCost: 'Ek ücret (örn. €120)', ansB: 'Yanıtla ve e-posta gönder',
   del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü' },
-en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Number of sets', create: 'Create and email the customer', all: 'All orders',
+en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
   nextT: 'Complete this step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Complete and email the customer', back: '← One step back (no email)',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Possible', ansNo: 'Not possible', ansText: 'Reply', ansCost: 'Extra cost (e.g. €120)', ansB: 'Reply and send email',
   del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view' }
@@ -81,7 +95,7 @@ en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer langua
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
 var lang = q || ls('zimasPortal.lang') || 'de'; if (q) ls('zimasPortal.lang', q);
-var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false };
+var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ cat: 0, qty: 4, color: '', extra: '' }] };
 var app = document.getElementById('app');
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
@@ -140,17 +154,20 @@ function stepBlock(o, i) {
     (locks.length && st !== 'done' ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</div></li></ol>';
 }
 function specHTML(o) {
-  var rows = (o.pieces || []).map(function (p) { return '<tr><td>' + (t('pieces')[p[0]] || esc(p[0])) + '</td><td>' + p[1] + '</td><td>' + esc(p[2]) + '</td></tr>'; }).join('');
-  return '<dl class="sp-dl"><dt>' + t('model') + '</dt><dd>' + esc(o.model) + ' · ' + o.sets + ' ' + t('sets') + '</dd><dt>' + t('fabric') + '</dt><dd>' + esc(o.fabric || '–') + '</dd>' +
-    (o.color ? '<dt>' + t('color') + '</dt><dd>' + esc(o.color) + '</dd>' : '') + (o.legs ? '<dt>' + t('legs') + '</dt><dd>' + esc(o.legs) + '</dd>' : '') + (o.extra ? '<dt>' + t('extra') + '</dt><dd>' + esc(o.extra) + '</dd>' : '') + '</dl>' +
-    (rows ? '<table class="sp-table"><thead><tr><th>' + t('piece') + '</th><th>' + t('qty') + '</th><th>' + t('size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' : '');
+  var items = o.items && o.items.length ? o.items : [{ model: o.model, qty: o.sets, fabric: o.fabric, color: o.color, extra: o.extra, img: o.img, pieces: (o.pieces || []).map(function (p) { return [p[0], p[2]]; }) }];
+  return '<div class="t-items">' + items.map(function (i) {
+    var rows = (i.pieces || []).map(function (p) { return '<tr><td>' + (t('pieces')[p[0]] || esc(p[0])) + '</td><td>' + esc(p[1]) + '</td></tr>'; }).join('');
+    return '<div class="t-item"><img src="' + esc(i.img || IMG + 'cover.webp') + '" alt=""><div><h4>' + itemName(i) + ' <em>×' + i.qty + '</em></h4><dl class="sp-dl"><dt>' + t('fabric') + '</dt><dd>' + esc(i.fabric || '–') + '</dd>' +
+      (i.color ? '<dt>' + t('color') + '</dt><dd>' + esc(i.color) + '</dd>' : '') + (i.extra ? '<dt>' + t('extra') + '</dt><dd>' + esc(i.extra) + '</dd>' : '') + '</dl>' +
+      (rows ? '<table class="sp-table"><thead><tr><th>' + t('piece') + '</th><th>' + t('size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' : '') + '</div></div>';
+  }).join('') + '</div>';
 }
 function msgsHTML(o) {
   return '<ul class="msgs">' + o.msgs.slice().reverse().map(function (m) {
     var me = (S.user.role === 'zimas') === (m.from === 'zimas');
     var who = m.from === 'zimas' ? t('zimas') : (S.user.role === 'zimas' ? esc(o.customerName) : t('you'));
     var body = m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
-    var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
+    var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + (m.itemName ? esc(m.itemName) + ' – ' : '') + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
     return '<li class="msg ' + (me ? 'me' : 'them') + '"><div class="m-head"><span class="m-from">' + who + '</span><span class="m-date">' + fmtT(m.at) + '</span>' + tag + '</div><p>' + body + '</p></li>';
   }).join('') + '</ul>';
 }
@@ -180,7 +197,7 @@ function viewCustomer() {
     ? '<form class="ap-box" id="approveForm"><h3>' + t('apT') + '</h3><p>' + t('apX') + '</p>' + specHTML(o) + '<label class="ap-check"><input type="checkbox" required> <span>' + t('apC') + '</span></label><button class="btn fill" type="submit" disabled>' + t('apB') + '</button></form>'
     : '<details class="jr-all"><summary>' + t('model') + ' / ' + t('fabric') + '</summary>' + specHTML(o) + '<p class="ap-ok">✓ ' + t('apDone') + ' ' + fmt(o.approvedOn) + '</p></details>';
   var change = open.length
-    ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3><label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
+    ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3>' + ((o.items || []).length > 1 ? '<label>' + t('item') + '<select name="item"><option value="">' + t('allItems') + '</option>' + o.items.map(function (it, n) { return '<option value="' + n + '">' + esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty + '</option>'; }).join('') + '</select></label>' : '') + '<label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
   return head(t('roleK')) + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) +
     (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') +
@@ -192,11 +209,21 @@ function viewCustomer() {
 function viewZimas() {
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
   if (o) S.sel = o.id;
+  var opts = function (sel) {
+    return ['sofa', 'corner', 'chair'].map(function (ty) {
+      return '<optgroup label="' + TYPE[ty][lang === 'tr' ? 'tr' : 'en'] + '">' + CAT.map(function (c, i) { return c[4] === ty ? '<option value="' + i + '"' + (i === +sel ? ' selected' : '') + '>' + c[0] + ' · ' + c[2] + '</option>' : ''; }).join('') + '</optgroup>';
+    }).join('');
+  };
+  var lines = S.draft.map(function (d, i) {
+    return '<div class="t-line"><div class="t-line-h"><b>' + (i + 1) + '.</b>' + (S.draft.length > 1 ? '<button type="button" class="linkbtn" data-act="rmline" data-i="' + i + '">' + a('rm') + '</button>' : '') + '</div>' +
+      '<label>' + a('mdl') + '<select data-di="' + i + '" data-k="cat">' + opts(d.cat) + '</select></label>' +
+      '<div class="t-row"><label>' + a('setsN') + '<input type="number" min="1" max="999" data-di="' + i + '" data-k="qty" value="' + d.qty + '"></label><label>' + t('color') + '<input data-di="' + i + '" data-k="color" value="' + esc(d.color) + '" placeholder="Sand"></label></div>' +
+      '<label>' + t('extra') + '<input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div>';
+  }).join('');
   var create = '<form class="p-card t-form" id="createForm"><h3>' + a('newT') + '</h3>' +
-    '<label>' + a('cust') + '<input name="customerName" value="Testkunde Möbel GmbH" required></label>' +
-    '<label>' + a('mdl') + '<select name="model">' + CAT.map(function (c, i) { return '<option value="' + i + '">' + c[0] + ' · ' + c[2] + '</option>'; }).join('') + '</select></label>' +
-    '<div class="t-row"><label>' + a('setsN') + '<input name="sets" type="number" min="1" max="99" value="4"></label><label>' + a('lang') + '<select name="lang"><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="en">English</option></select></label></div>' +
-    '<label>' + t('color') + '<input name="color" placeholder="Sand / Beige"></label><label>' + t('extra') + '<input name="extra" placeholder="+20 cm …"></label>' +
+    '<label>' + a('cust') + '<input name="customerName" value="' + esc(S.custName || 'Testkunde Möbel GmbH') + '" required></label>' +
+    '<label>' + a('lang') + '<select name="lang"><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="en">English</option></select></label>' +
+    lines + '<p><button type="button" class="btn" data-act="addline">+ ' + a('add') + '</button></p>' +
     '<button class="btn fill" type="submit">' + a('create') + '</button></form>';
   var side = '<aside class="d-side"><span class="tracked">' + a('all') + '</span>' + orderCards(S.orders) + create + '</aside>';
   var main = '';
@@ -209,7 +236,7 @@ function viewZimas() {
       '<button class="btn fill" type="submit">' + a('nextB') + '</button> <button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></form>';
     var plan = '<form class="p-card t-form" id="planForm"><h3>' + a('planT') + '</h3><div class="t-row"><label>' + t('load') + '<input type="date" name="load" value="' + o.load + '"></label><label>' + t('deliver') + '<input type="date" name="deliver" value="' + o.deliver + '"></label></div><button class="btn" type="submit">' + a('planB') + '</button></form>';
     var ch = '<div class="p-card t-form"><h3>' + a('chT') + '</h3>' + (pend.length ? pend.map(function (m) {
-      return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
+      return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + (m.itemName ? esc(m.itemName) + ' – ' : '') + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
         '<label>' + a('ansText') + '<input name="text"></label><label>' + a('ansCost') + '<input name="cost"></label><button class="btn fill" type="submit">' + a('ansB') + '</button></form>';
     }).join('') : '<p class="p-hint">' + a('noCh') + '</p>') + '</div>';
     main = '<div class="d-main">' + orderHead(o) + '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div>' +
@@ -257,8 +284,13 @@ document.addEventListener('click', function (e) {
   else if (x === 'restart') { S.stage = 'email'; S.note = ''; render(); }
   else if (x === 'close') closeLb();
   else if (x === 'back') act({ id: S.sel, action: 'back' });
+  else if (x === 'addline') { keepCust(); S.draft.push({ cat: 0, qty: 1, color: '', extra: '' }); render(); }
+  else if (x === 'rmline') { keepCust(); S.draft.splice(+el.dataset.i, 1); render(); }
   else if (x === 'delete') { if (confirmDelete()) act({ id: S.sel, action: 'delete' }).then(function () { S.sel = null; }); }
 });
+function keepCust() { var c = document.querySelector('#createForm [name=customerName]'); if (c) S.custName = c.value; }
+document.addEventListener('input', function (e) { var d = e.target.dataset; if (d && d.di != null) S.draft[+d.di][d.k] = d.k === 'qty' || d.k === 'cat' ? +e.target.value : e.target.value; });
+document.addEventListener('change', function (e) { var d = e.target.dataset; if (d && d.di != null) S.draft[+d.di][d.k] = d.k === 'qty' || d.k === 'cat' ? +e.target.value : e.target.value; });
 function closeLb() { var lb = document.getElementById('lightbox'); lb.hidden = true; lb.innerHTML = ''; }
 function confirmDelete() { return window.confirm(a('delQ')); }
 document.addEventListener('change', function (e) { var f = e.target.closest('#approveForm'); if (f) f.querySelector('button').disabled = !f.querySelector('input').checked; });
@@ -279,18 +311,16 @@ document.addEventListener('submit', function (e) {
       });
     }
   } else if (f.id === 'approveForm') act({ id: S.sel, action: 'approve' });
-  else if (f.id === 'changeForm') act({ id: S.sel, action: 'change', field: f.field.value, text: f.text.value });
+  else if (f.id === 'changeForm') act({ id: S.sel, action: 'change', field: f.field.value, text: f.text.value, item: f.item ? f.item.value : '' });
   else if (f.id === 'msgForm') act({ id: S.sel, action: 'message', text: f.text.value });
   else if (f.id === 'advanceForm') act({ id: S.sel, action: 'advance', note: f.note.value, photo: f.photo.value });
   else if (f.id === 'planForm') act({ id: S.sel, action: 'plan', load: f.load.value, deliver: f.deliver.value });
   else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (f.querySelector('[name=decision]:checked') || {}).value, text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
-    var c = CAT[+f.model.value], sets = +f.sets.value || 1;
     if (S.busy) return; S.busy = true;
-    api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, model: c[0], img: IMG + 'k-' + c[1] + '.webp', drawing: IMG + 'c-' + c[1] + '.webp', sets: sets, fabric: c[2], color: f.color.value, extra: f.extra.value,
-      pieces: [['triple', sets, c[3][0]], ['double', sets, c[3][1]], ['arm', sets, c[3][2]]] }).then(function (r) {
+    api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, items: S.draft.map(catItem) }).then(function (r) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
-      S.sel = r.order.id; mailToast(r); load().then(render);
+      S.sel = r.order.id; S.draft = [{ cat: 0, qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
     });
   }
 });

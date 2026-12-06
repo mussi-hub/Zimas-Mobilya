@@ -18,6 +18,14 @@ module.exports = C.guard(async (req, res) => {
   if (req.method === 'POST') {
     if (s.role !== 'zimas') return C.send(res, 403, { error: 'role' });
     const b = req.body || {};
+    const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+    const items = (Array.isArray(b.items) ? b.items : []).slice(0, 12).map((i) => ({
+      model: str(i.model, 40), type: ['sofa', 'corner', 'chair'].includes(i.type) ? i.type : 'sofa',
+      img: /^https:\/\//.test(i.img || '') ? str(i.img, 300) : '', drawing: /^https:\/\//.test(i.drawing || '') ? str(i.drawing, 300) : '',
+      qty: Math.max(1, Math.min(999, parseInt(i.qty, 10) || 1)), fabric: str(i.fabric, 40), color: str(i.color, 60), extra: str(i.extra, 200),
+      pieces: Array.isArray(i.pieces) ? i.pieces.slice(0, 4).map((p) => [str(p[0], 20), str(p[1], 30)]) : []
+    })).filter((i) => i.model);
+    if (!items.length) return C.send(res, 400, { error: 'items', message: 'Geen modellen in de bestelling.' });
     const n = await C.db().incr('orderseq');
     const t = C.today();
     const dates = PLAN.map((d) => C.addDays(t, d));
@@ -26,15 +34,11 @@ module.exports = C.guard(async (req, res) => {
       customer: C.KLANT(),
       customerName: String(b.customerName || 'Testkunde GmbH').slice(0, 80),
       lang: ['de', 'tr', 'en'].includes(b.lang) ? b.lang : 'de',
-      model: String(b.model || 'Rolex').slice(0, 40),
-      img: String(b.img || '').slice(0, 300),
-      drawing: String(b.drawing || '').slice(0, 300),
-      sets: Math.max(1, Math.min(999, parseInt(b.sets, 10) || 1)),
-      fabric: String(b.fabric || '').slice(0, 40),
-      color: String(b.color || '').slice(0, 60),
-      legs: String(b.legs || '').slice(0, 60),
-      extra: String(b.extra || '').slice(0, 200),
-      pieces: Array.isArray(b.pieces) ? b.pieces.slice(0, 6).map((p) => [String(p[0]).slice(0, 20), parseInt(p[1], 10) || 0, String(p[2]).slice(0, 30)]) : [],
+      items,
+      model: items.map((i) => i.model + (i.type === 'corner' ? ' (L)' : i.type === 'chair' ? ' (S)' : '')).join(' + ').slice(0, 120),
+      img: items[0].img,
+      sets: items.reduce((n, i) => n + i.qty, 0),
+      fabric: [...new Set(items.map((i) => i.fabric).filter(Boolean))].join(', ').slice(0, 120),
       cur: 0, needsApproval: true, approvedOn: null,
       dates, load: b.load || dates[7], deliver: b.deliver || C.addDays(dates[7], 6),
       photos: {}, notes: {}, msgs: [], createdAt: new Date().toISOString()
