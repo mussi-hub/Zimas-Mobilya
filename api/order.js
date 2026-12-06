@@ -3,7 +3,8 @@ const M = require('../lib/mails');
 
 const N = C.KEYS.length; /* 9 stappen; cur === 9 betekent: geleverd */
 const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 1000);
-const okUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
+const okUrl = (u) => /^https:\/\/[^\s"'<>]+$/i.test(u) || /^\/api\/photo\?id=[a-f0-9]{16}$/.test(u) ? u : '';
+const photoList = (b) => [].concat(Array.isArray(b.photos) ? b.photos : [], b.photo ? [b.photo] : []).slice(0, 8).map((u) => okUrl(clean(u, 400))).filter(Boolean);
 
 module.exports = C.guard(async (req, res) => {
   if (req.method !== 'POST') return C.send(res, 405, { error: 'method' });
@@ -50,9 +51,9 @@ module.exports = C.guard(async (req, res) => {
       if (o.cur >= N) return C.send(res, 400, { error: 'done' });
       /* notitie en foto horen bij de stap die nu wordt afgerond */
       const done = Math.min(o.cur, N - 1);
-      const note = clean(b.note, 500), photo = okUrl(clean(b.photo, 400));
+      const note = clean(b.note, 500), photos = photoList(b);
       if (note) o.notes[done] = note;
-      if (photo) (o.photos[done] = o.photos[done] || []).push(photo);
+      if (photos.length) o.photos[done] = (o.photos[done] || []).concat(photos);
       o.dates[done] = t;
       o.cur += 1; o.needsApproval = false; if (!o.approvedOn) o.approvedOn = t;
       await C.saveOrder(o); mail = await M.toCustomer(req, o, 'step', { note });
@@ -68,9 +69,9 @@ module.exports = C.guard(async (req, res) => {
     case 'update': {
       if (!zimas) return C.send(res, 403, { error: 'role' });
       const step = Math.max(0, Math.min(N - 1, parseInt(b.step, 10) || 0));
-      const note = clean(b.note, 500), photo = okUrl(clean(b.photo, 400));
+      const note = clean(b.note, 500), photos = photoList(b);
       if (note) o.notes[step] = note;
-      if (photo) (o.photos[step] = o.photos[step] || []).push(photo);
+      if (photos.length) o.photos[step] = (o.photos[step] || []).concat(photos);
       await C.saveOrder(o);
       break;
     }

@@ -92,18 +92,18 @@ var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Sonraki adım', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamlandı & müşteriye bildir', back: '← Bir adım geri (e-posta yok)',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Kabul et', ansNo: 'Reddet', ansText: 'Müşteriye yanıt', ansCost: 'Ek ücret, örn. €120 (isteğe bağlı)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Not veya fotoğraf ekle (isteğe bağlı)', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Fotoğraf veya not ekle (isteğe bağlı)', photos: 'Bu adımın fotoğrafları', addPhotos: 'Fotoğraf ekle', uploading: 'Yükleniyor…', samples: 'Veya örnek fotoğraf kullanın (demo):', upFail: 'Fotoğraf yüklenemedi.', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
-  nextT: 'Next step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Mark as done & notify customer', back: '← One step back (no email)',
+  nextT: 'Next step', nextNote: 'Note for the customer (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Mark as done & notify customer', back: '← One step back (no email)',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Accept', ansNo: 'Decline', ansText: 'Reply to customer', ansCost: 'Extra cost, e.g. €120 (optional)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add a note or photo (optional)', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add photos or a note (optional)', photos: 'Photos of this step', addPhotos: 'Add photos', uploading: 'Uploading…', samples: 'Or use a sample photo (demo):', upFail: 'Photo could not be uploaded.', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
 };
 
 /* ---------------- state ---------------- */
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
 var lang = q || ls('zimasTest.lang') || 'en'; if (q) ls('zimasTest.lang', q);
-var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', atab: 'prod', cart: [], shopType: 'sofa', pay: 'card', done: null };
+var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', atab: 'prod', upl: [], uploading: false, cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
 var qSend = /[?&]send=1/.test(location.search);
@@ -266,7 +266,10 @@ function zOrder(o) {
     var picks = PICKS.concat([[(o.img || '').replace(IMG, ''), o.items && o.items[0] ? o.items[0].model : '']]).filter(function (p) { return p[0]; }).map(function (p) { return '<button type="button" class="t-pick" data-pick="' + IMG + p[0] + '"><img src="' + IMG + p[0] + '" alt=""><span>' + esc(p[1]) + '</span></button>'; }).join('');
     var next = o.cur >= N ? '<p class="ap-ok">✓ ' + a('finished') + '</p>' :
       '<form class="z-next t-form" id="advanceForm"><div><p class="z-kick">' + a('nextT') + '</p><p class="z-step"><span>✓ ' + (o.cur + 1) + '. ' + stepName(o.cur) + '</span><span class="z-arrow">→</span><span>' + (o.cur + 1 < N ? (o.cur + 2) + '. ' + stepName(o.cur + 1) : a('finished')) + '</span></p></div>' +
-      '<details class="z-extra"><summary>' + a('addInfo') + '</summary><label>' + a('nextNote') + '<input name="note" maxlength="500"></label><label>' + a('nextPhoto') + '<input name="photo" type="url" placeholder="https://…"></label><div class="t-picks">' + picks + '</div></details>' +
+      '<details class="z-extra"' + (S.upl.length ? ' open' : '') + '><summary>' + a('addInfo') + '</summary><label>' + a('nextNote') + '<input name="note" maxlength="500" value="' + esc(S.noteDraft || '') + '"></label>' +
+      '<p class="t-lbl">' + a('photos') + '</p><div class="up-row">' + S.upl.map(function (u, i) { return '<div class="up-th"><img src="' + esc(u) + '" alt=""><button type="button" class="up-x" data-act="rmupl" data-i="' + i + '" aria-label="' + a('rm') + '">×</button></div>'; }).join('') +
+      '<label class="up-add' + (S.uploading ? ' busy' : '') + '"><input type="file" accept="image/*" multiple hidden id="upFile"><span class="up-plus">+</span><span>' + (S.uploading ? a('uploading') : a('addPhotos')) + '</span></label></div>' +
+      '<p class="p-hint">' + a('samples') + '</p><div class="t-picks">' + picks + '</div></details>' +
       '<div class="z-btns"><button class="btn fill" type="submit">' + a('nextB') + '</button><button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></div></form>';
     body = next + '<div class="jr-wrap" style="margin-top:18px"><div class="jr" id="jrLive"></div></div>';
   }
@@ -366,12 +369,13 @@ document.addEventListener('click', function (e) {
   if (el.dataset.lang) { lang = el.dataset.lang; ls('zimasTest.lang', lang); render(); return; }
   if (el.dataset.order) { S.sel = el.dataset.order; S.selStep = null; S.atab = 'prod'; history.replaceState(null, '', '#' + S.sel); render(); return; }
   if (el.dataset.photo) { var lb = document.getElementById('lightbox'); lb.innerHTML = '<figure><img src="' + esc(el.dataset.photo) + '" alt=""></figure><button type="button" class="lb-x" data-act="close">×</button>'; lb.hidden = false; return; }
-  if (el.dataset.pick) { var f = document.querySelector('#advanceForm [name=photo]'); if (f) f.value = el.dataset.pick; document.querySelectorAll('.t-pick').forEach(function (b) { b.classList.toggle('on', b === el); }); return; }
+  if (el.dataset.pick) { keepNote(); if (S.upl.indexOf(el.dataset.pick) < 0 && S.upl.length < 8) S.upl.push(el.dataset.pick); render(); return; }
   var x = el.dataset.act;
   if (x === 'logout') api('/api/auth', { action: 'logout' }).then(function () { S.user = null; S.stage = 'email'; S.note = ''; render(); });
   else if (x === 'restart') { S.stage = 'email'; S.note = ''; render(); }
   else if (x === 'close') closeLb();
   else if (x === 'back') act({ id: S.sel, action: 'back' });
+  else if (x === 'rmupl') { keepNote(); S.upl.splice(+el.dataset.i, 1); render(); }
   else if (x === 'zorders') { S.view = 'orders'; render(); }
   else if (x === 'znew') { S.view = 'new'; render(); }
   else if (x === 'zlog') { S.view = 'log'; render(); }
@@ -393,6 +397,31 @@ function setDraft(e) { var d = e.target.dataset; if (d && d.di != null) { S.draf
 function setCart(e) { var d = e.target.dataset; if (d && d.ci != null && S.cart[+d.ci]) { S.cart[+d.ci][d.k] = d.k === 'qty' ? Math.max(1, +e.target.value || 1) : e.target.value; if (d.k === 'qty' && e.type === 'change') render(); } }
 document.addEventListener('input', function (e) { setDraft(e); setCart(e); });
 document.addEventListener('change', function (e) { setDraft(e); setCart(e); });
+function keepNote() { var n = document.querySelector('#advanceForm [name=note]'); S.noteDraft = n ? n.value : S.noteDraft; }
+/* foto verkleinen in de browser (max 1400 px, JPEG) en uploaden */
+function shrink(file) {
+  return new Promise(function (ok, fail) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1400, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      var q = 0.82, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 1150000 && q > 0.4) { q -= 0.12; d = c.toDataURL('image/jpeg', q); }
+      ok(d);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); fail(); };
+    img.src = url;
+  });
+}
+document.addEventListener('change', function (e) {
+  if (e.target.id !== 'upFile' || !e.target.files.length) return;
+  keepNote(); var files = [].slice.call(e.target.files, 0, 8 - S.upl.length);
+  S.uploading = true; render();
+  files.reduce(function (p, f) {
+    return p.then(function () { return shrink(f).then(function (d) { return api('/api/photo', { data: d }); }).then(function (r) { if (r.url) S.upl.push(r.url); else toast(r.message || r.error); }, function () { toast(a('upFail')); }); });
+  }, Promise.resolve()).then(function () { S.uploading = false; render(); });
+});
 function closeLb() { var lb = document.getElementById('lightbox'); lb.hidden = true; lb.innerHTML = ''; }
 function confirmDelete() { return window.confirm(a('delQ')); }
 document.addEventListener('change', function (e) { if (e.target.name === 'method') { S.pay = e.target.value; document.querySelectorAll('.pay-opt').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); } var f = e.target.closest('#approveForm'); if (f) f.querySelector('button').disabled = !f.querySelector('input').checked; });
@@ -421,7 +450,7 @@ document.addEventListener('submit', function (e) {
   } else if (f.id === 'approveForm') act({ id: S.sel, action: 'approve' });
   else if (f.id === 'changeForm') act({ id: S.sel, action: 'change', field: f.field.value, text: f.text.value, item: f.item ? f.item.value : '' });
   else if (f.id === 'msgForm') act({ id: S.sel, action: 'message', text: f.text.value });
-  else if (f.id === 'advanceForm') act({ id: S.sel, action: 'advance', note: f.note.value, photo: f.photo.value });
+  else if (f.id === 'advanceForm') act({ id: S.sel, action: 'advance', note: f.note.value, photos: S.upl }).then(function () { S.upl = []; S.noteDraft = ''; });
   else if (f.id === 'planForm') act({ id: S.sel, action: 'plan', load: f.load.value, deliver: f.deliver.value });
   else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (e.submitter && e.submitter.value) || 'ok', text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
