@@ -7,9 +7,10 @@ var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '903525031905';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
 var KEY = 'zimasPortal.v1';
-var STEPS = ['order', 'confirm', 'material', 'frame', 'foam', 'upholstery', 'qc', 'truck'];
+var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
-var FIELDS = { fabric: 3, color: 3, qty: 3, dims: 3, legs: 6, delivery: 7, other: 7 };
+var FIELDS = { qty: 1, dims: 1, fabric: 3, color: 3, legs: 4, delivery: 8, other: 8 };
+var NSTEP = 9;
 
 /* ---------------- teksten ---------------- */
 var T = {
@@ -71,7 +72,7 @@ de: {
   md_reply: 'Wir haben Ihre Anfrage erhalten. Die Änderung ist möglich – eventuelle Mehrkosten erhalten Sie vor der Umsetzung zur Freigabe.',
   fields: { fabric: 'Stoff', color: 'Farbe', qty: 'Anzahl', dims: 'Maße', legs: 'Füße', delivery: 'Lieferung / Adresse', other: 'Sonstiges' },
   ex_photo: 'Beispielfoto (Demo)', ph_t: 'Foto folgt', ph_d: 'Bei echten Bestellungen lädt das Werk hier das Foto hoch.',
-  close: 'Schließen'
+  close: 'Schließen', allSteps: 'Alle Schritte als Liste', play: 'Ablauf abspielen'
 },
 tr: {
   ribbon: 'Prototip – tüm siparişler demo verisidir',
@@ -131,7 +132,7 @@ tr: {
   md_reply: 'Talebinizi aldık. Değişiklik mümkün – olası ek maliyeti uygulamadan önce onayınıza sunacağız.',
   fields: { fabric: 'Kumaş', color: 'Renk', qty: 'Adet', dims: 'Ölçüler', legs: 'Ayaklar', delivery: 'Teslimat / adres', other: 'Diğer' },
   ex_photo: 'Örnek fotoğraf (demo)', ph_t: 'Fotoğraf gelecek', ph_d: 'Gerçek siparişlerde fabrika fotoğrafı buraya yükler.',
-  close: 'Kapat'
+  close: 'Kapat', allSteps: 'Tüm adımlar liste halinde', play: 'Süreci oynat'
 },
 en: {
   ribbon: 'Prototype – all orders are demo data',
@@ -191,9 +192,11 @@ en: {
   md_reply: 'We have received your request. The change is possible – any extra cost will be sent to you for approval before we make it.',
   fields: { fabric: 'Fabric', color: 'Colour', qty: 'Quantity', dims: 'Dimensions', legs: 'Legs', delivery: 'Delivery / address', other: 'Other' },
   ex_photo: 'Sample photo (demo)', ph_t: 'Photo to follow', ph_d: 'For real orders the factory uploads the photo here.',
-  close: 'Close'
+  close: 'Close', allSteps: 'All steps as a list', play: 'Play the process'
 }
 };
+
+['de','tr','en'].forEach(function (l) { T[l].s = window.ZJ.TXT[l]; });
 
 /* ---------------- demo-orders ---------------- */
 function tx(de, tr, en) { return { de: de, tr: tr, en: en }; }
@@ -206,10 +209,10 @@ function seed() {
         fabric: 'İPEK 27', color: tx('Sand / Beige', 'Kum / Bej', 'Sand / beige'), swatch: '#c3b39c',
         legs: tx('Holz, Nussbaum', 'Ahşap, ceviz', 'Wood, walnut'), extra: null,
         pieces: [['triple', 6, '235 × 95 × 85'], ['double', 6, '175 × 95 × 85'], ['arm', 6, '100 × 95 × 85']],
-        cur: 1, needsApproval: true, approvedOn: null,
-        dates: ['2026-12-03', '2026-12-09', '2026-12-15', '2026-12-22', '2026-12-29', '2027-01-06', '2027-01-12', '2027-01-15'],
+        cur: 0, needsApproval: true, approvedOn: null,
+        dates: ['2026-12-09', '2026-12-15', '2026-12-21', '2026-12-29', '2027-01-05', '2027-01-08', '2027-01-12', '2027-01-14', '2027-01-21'],
         load: '2027-01-15', deliver: '2027-01-21', transit: 0, carrier: null, packages: null, volume: null,
-        photos: { 1: [{ src: 'c-otto.webp', cap: tx('Zeichnung Otto', 'Otto çizimi', 'Otto drawing') }] },
+        photos: { 0: [{ src: 'c-otto.webp', cap: tx('Zeichnung Otto', 'Otto çizimi', 'Otto drawing') }] },
         notes: { 0: tx('Auftragsbestätigung per E-Mail gesendet.', 'Sipariş onayı e-postayla gönderildi.', 'Order confirmation sent by email.') },
         msgs: [{ from: 'zimas', date: '2026-12-04', text: tx('Guten Tag Herr Demir, Ihre Spezifikation für Otto steht bereit. Bitte prüfen und freigeben.', 'Merhaba Ahmet Bey, Otto spesifikasyonunuz hazır. Lütfen kontrol edip onaylayın.', 'Hello Mr Demir, your Otto specification is ready. Please check and approve.') }]
       },
@@ -219,18 +222,17 @@ function seed() {
         legs: tx('Metall, Gold', 'Metal, altın', 'Metal, gold'),
         extra: tx('Dreisitzer 20 cm verlängert (280 cm) – Aufpreis bestätigt', 'Üçlü koltuk 20 cm uzatıldı (280 cm) – ek ücret onaylandı', 'Three-seater extended by 20 cm (280 cm) – surcharge approved'),
         pieces: [['triple', 4, '280 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
-        cur: 5, needsApproval: false, approvedOn: '2026-11-18',
-        dates: ['2026-11-14', '2026-11-18', '2026-11-22', '2026-11-27', '2026-12-02', '2026-12-09', '2026-12-15', '2026-12-18'],
+        cur: 3, needsApproval: false, approvedOn: '2026-11-18',
+        dates: ['2026-11-18', '2026-11-22', '2026-11-29', '2026-12-09', '2026-12-12', '2026-12-14', '2026-12-16', '2026-12-17', '2026-12-23'],
         load: '2026-12-18', deliver: '2026-12-23', transit: 0, carrier: null, packages: null, volume: null,
         photos: {
-          1: [{ src: 'c-rolex.webp', cap: tx('Zeichnung Rolex', 'Rolex çizimi', 'Rolex drawing') }],
-          2: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }],
-          3: [{ ph: 'frame' }], 4: [{ ph: 'foam' }],
-          5: [{ src: 'k-rolex-2.webp', cap: tx('Zwischenstand Bezug', 'Döşeme ara aşama', 'Upholstery progress') }]
+          0: [{ src: 'c-rolex.webp', cap: tx('Zeichnung Rolex', 'Rolex çizimi', 'Rolex drawing') }],
+          1: [{ ph: 'cutting' }], 2: [{ ph: 'frame' }],
+          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }, { src: 'k-rolex-2.webp', cap: tx('Zwischenstand Bezug', 'Döşeme ara aşama', 'Upholstery progress') }]
         },
         notes: {
-          1: tx('Sonderwunsch +20 cm am Dreisitzer übernommen.', 'Üçlüde +20 cm özel istek eklendi.', 'Custom +20 cm on the three-seater added.'),
-          5: tx('Bezug läuft, 2 von 4 Garnituren sind fertig bezogen.', 'Döşeme devam ediyor, 4 takımdan 2’si bitti.', 'Upholstery in progress, 2 of 4 sets done.')
+          0: tx('Sonderwunsch +20 cm am Dreisitzer übernommen.', 'Üçlüde +20 cm özel istek eklendi.', 'Custom +20 cm on the three-seater added.'),
+          3: tx('Bezug läuft, 2 von 4 Garnituren sind fertig bezogen.', 'Döşeme devam ediyor, 4 takımdan 2’si bitti.', 'Upholstery in progress, 2 of 4 sets done.')
         },
         msgs: [
           { from: 'zimas', date: '2026-11-27', text: tx('Gestelle sind fertig, Foto ist im Portal.', 'İskeletler hazır, fotoğraf portalda.', 'Frames are finished, photo is in the portal.') },
@@ -243,14 +245,14 @@ function seed() {
         legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'), extra: null,
         pieces: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
         cur: 8, needsApproval: false, approvedOn: '2026-10-21',
-        dates: ['2026-10-17', '2026-10-21', '2026-10-27', '2026-11-03', '2026-11-10', '2026-11-19', '2026-11-27', '2026-12-02'],
+        dates: ['2026-10-21', '2026-10-27', '2026-11-03', '2026-11-12', '2026-11-19', '2026-11-24', '2026-11-27', '2026-12-01', '2026-12-09'],
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
         carrier: 'Demo Lojistik (TIR 38 ABC 123)', packages: 15, volume: '21 m³',
         photos: {
-          6: [{ src: 'k-nova.webp', cap: tx('Fertige Garnitur Nova', 'Bitmiş Nova takımı', 'Finished Nova set') }, { src: 'g/k-nova-1t.webp', cap: tx('Detail', 'Detay', 'Detail') }],
-          7: [{ ph: 'truck' }]
+          5: [{ src: 'k-nova.webp', cap: tx('Fertige Garnitur Nova', 'Bitmiş Nova takımı', 'Finished Nova set') }, { src: 'g/k-nova-1t.webp', cap: tx('Detail', 'Detay', 'Detail') }],
+          8: [{ ph: 'transit' }]
         },
-        notes: { 7: tx('15 Packstücke verladen, Ankunft in Köln ca. 09.12.', '15 koli yüklendi, Köln’e varış yaklaşık 09.12.', '15 packages loaded, arrival in Cologne approx. 9 Dec.') },
+        notes: { 8: tx('15 Packstücke verladen, Ankunft in Köln ca. 09.12.', '15 koli yüklendi, Köln’e varış yaklaşık 09.12.', '15 packages loaded, arrival in Cologne approx. 9 Dec.') },
         msgs: [{ from: 'zimas', date: '2026-12-02', text: tx('Ihre Nova-Garnituren sind heute verladen worden. Dokumente stehen im Portal.', 'Nova takımlarınız bugün yüklendi. Belgeler portalda.', 'Your Nova sets were loaded today. Documents are in the portal.') }]
       }
     ]
@@ -270,7 +272,7 @@ var lang = qLang || lsGet('zimasPortal.lang') || 'de';
 if (qLang) lsSet('zimasPortal.lang', qLang);
 if (!T[lang]) lang = 'de';
 var authed = ssGet('zimasPortal.auth') === '1';
-var sel = 0, tab = 'progress', loginErr = false;
+var sel = 0, tab = 'progress', loginErr = false, selStep = null, pubStep = 0, pubTimer = null;
 var app = document.getElementById('app');
 
 function save() { lsSet(KEY, JSON.stringify(data)); }
@@ -308,11 +310,6 @@ function ico(n, cls) { return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 
 /* ---------------- views ---------------- */
 function viewPublic() {
   var s = T[lang].s;
-  var steps = STEPS.map(function (k, i) {
-    var locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === i; }).map(function (f) { return T[lang].fields[f]; });
-    return '<li class="hw-step"><div class="hw-ico">' + ico(k) + '<b>' + ('0' + (i + 1)) + '</b></div><h3>' + s[k][0] + '</h3><p>' + s[k][1] + '</p>' +
-      (locks.length ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</li>';
-  }).join('');
   var faq = T[lang].faq.map(function (q) { return '<details class="faq"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('');
   return '' +
   '<section class="p-hero wrap"><div class="inner"><span class="eyebrow">' + t('eyebrow') + '</span><h1>' + t('h1') + '</h1><p class="lead">' + t('lead') + '</p></div></section>' +
@@ -327,13 +324,13 @@ function viewPublic() {
     '<div class="p-card p-new"><img src="' + IMG + 'about-armada.webp" alt="" loading="lazy"><div><h2>' + t('n_title') + '</h2><p>' + t('n_text') + '</p><ul class="p-ticks">' +
       T[lang].n_b.map(function (b) { return '<li>' + ico('check') + b + '</li>'; }).join('') + '</ul><a class="arrow-link" href="#nasil">' + t('n_btn') + ' →</a></div></div>' +
   '</div></section>' +
-  '<section class="wrap p-how" id="nasil"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('h_eyebrow') + '</span><h2>' + t('h_h2') + '</h2><p class="lead">' + t('h_lead') + '</p></div><ol class="hw-grid">' + steps + '</ol></div></section>' +
+  '<section class="wrap p-how" id="nasil"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('h_eyebrow') + '</span><h2>' + t('h_h2') + '</h2><p class="lead">' + t('h_lead') + '</p></div><div class="jr-wrap"><div class="jr" id="jrPublic"></div></div><div class="jr-card" id="jrPublicCard"></div></div></section>' +
   '<section class="wrap p-faq"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('f_eyebrow') + '</span><h2>' + t('f_h2') + '</h2></div><div class="faq-grid">' + faq + '</div></div></section>' +
   '<section class="cta wrap"><div class="inner"><div><h2>' + t('c_title') + '</h2><p>' + t('c_text') + '</p></div><div class="btns"><button type="button" class="btn light" data-act="demo">' + t('c_demo') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink('ZİMAS – ' + t('nav_portal')) + '">' + t('c_wa') + '</a></div></div></section>';
 }
 
 function orderCard(o, i) {
-  var pct = Math.round(Math.min(o.cur, 8) / 8 * 100);
+  var pct = Math.round(Math.min(o.cur + (o.cur >= 8 ? 0.5 : 0), NSTEP) / NSTEP * 100);
   var badge = o.needsApproval ? '<span class="badge warn">' + t('d_action') + '</span>' : o.cur >= 8 ? '<span class="badge ok">' + t('d_loaded') + '</span>' : '<span class="badge">' + T[lang].s[STEPS[o.cur]][0] + '</span>';
   return '<button type="button" class="o-card' + (i === sel ? ' on' : '') + '" data-order="' + i + '"><img src="' + IMG + o.img + '" alt="" loading="lazy">' +
     '<span class="o-meta"><span class="o-id">' + o.id + '</span><strong>' + o.model + '</strong><span class="o-sub">' + o.sets + ' ' + t('d_sets') + ' · ' + t('d_load') + ': ' + fmt(o.load) + '</span>' +
@@ -341,19 +338,28 @@ function orderCard(o, i) {
 }
 
 function photoHTML(p) {
-  if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'frame' ? 'frame' : p.ph === 'foam' ? 'foam' : 'truck') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
+  if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'transit' ? 'truck' : 'frame') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
   return '<button type="button" class="ph-img' + (/^c-/.test(p.src) ? ' fit' : '') + '" data-photo="' + IMG + p.src + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + IMG + p.src + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
 }
 
+function stepItem(o, i) {
+  return tabList(o, [i]);
+}
 function tabProgress(o) {
+  var i = selStep == null ? Math.min(o.cur, NSTEP - 1) : selStep;
+  return '<div class="jr-wrap"><div class="jr" id="jrOrder"></div></div><div class="jr-detail">' + stepItem(o, i) + '</div>' +
+    '<details class="jr-all"><summary>' + t('allSteps') + '</summary>' + tabList(o) + '</details>';
+}
+function tabList(o, only) {
   var s = T[lang].s;
   return '<ol class="tl">' + STEPS.map(function (k, i) {
+    if (only && only.indexOf(i) < 0) return '';
     var st = stepState(o, i);
     var when = st === 'done' ? '✓ ' + fmt(o.dates[i]) : st === 'current' ? t('st_since') + ' ' + fmt(o.dates[i]) : t('st_plan') + ' ' + fmt(o.dates[i]);
     var locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === i; }).map(function (f) { return T[lang].fields[f]; });
     var photos = (o.photos[i] || []).map(photoHTML).join('');
     var extra = '';
-    if (st === 'current' && k === 'confirm' && o.needsApproval) extra = '<div class="tl-action"><strong>' + t('ap_title') + '</strong><button type="button" class="btn fill" data-tab="spec">' + t('ap_go') + ' →</button></div>';
+    if (st === 'current' && k === 'order' && o.needsApproval) extra = '<div class="tl-action"><strong>' + t('ap_title') + '</strong><button type="button" class="btn fill" data-tab="spec">' + t('ap_go') + ' →</button></div>';
     return '<li class="tl-step ' + st + '"><div class="tl-dot">' + (st === 'done' ? ico('check') : ico(k)) + '</div><div class="tl-body">' +
       '<div class="tl-top"><h3>' + s[k][0] + '</h3><span class="tl-st">' + t('st_' + st) + '</span><span class="tl-date">' + when + '</span></div>' +
       '<p>' + s[k][1] + '</p>' + (o.notes[i] ? '<p class="tl-note">' + ico('chat') + esc(L(o.notes[i])) + '</p>' : '') + extra +
@@ -417,7 +423,7 @@ function viewDashboard() {
     return '<button type="button" role="tab" aria-selected="' + (tab === k) + '" class="tab' + (tab === k ? ' on' : '') + '" data-tab="' + k + '">' + t('tab_' + k) + dot + '</button>';
   }).join('');
   var body = tab === 'spec' ? tabSpec(o) : tab === 'delivery' ? tabDelivery(o) : tab === 'msg' ? tabMessages(o) : tabProgress(o);
-  var pct = Math.round(Math.min(o.cur, 8) / 8 * 100);
+  var pct = Math.round(Math.min(o.cur + (o.cur >= 8 ? 0.5 : 0), NSTEP) / NSTEP * 100);
   return '' +
   '<section class="p-hero p-hero-sm wrap"><div class="inner d-top"><div><span class="eyebrow">' + t('eyebrow') + '</span><h1>' + t('d_welcome') + ', <em>' + esc(data.customer.contact) + '</em></h1><p class="o-sub">' + esc(data.customer.name) + '</p></div>' +
     '<div class="d-acts"><button type="button" class="linkbtn" data-act="reset">' + t('d_reset') + '</button><button type="button" class="btn" data-act="logout">' + t('d_logout') + '</button></div></div></section>' +
@@ -425,7 +431,7 @@ function viewDashboard() {
     '<aside class="d-side"><span class="tracked">' + t('d_orders') + '</span>' + data.orders.map(orderCard).join('') + '</aside>' +
     '<div class="d-main">' +
       '<div class="o-head"><img src="' + IMG + o.img + '" alt="' + o.model + '"><div><span class="o-id">' + o.id + '</span><h2>' + o.model + ' <em>· ' + o.sets + ' ' + t('d_sets') + '</em></h2>' +
-        '<p class="o-sub">' + (o.cur >= 8 ? t('d_loaded') : t('d_step').replace('{a}', o.cur + 1).replace('{b}', 8) + ' · ' + T[lang].s[STEPS[o.cur]][0]) + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div>' +
+        '<p class="o-sub">' + (o.cur >= 8 ? t('d_loaded') : t('d_step').replace('{a}', o.cur + 1).replace('{b}', NSTEP) + ' · ' + T[lang].s[STEPS[o.cur]][0]) + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div>' +
         '<div class="o-dates"><div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong></div><div><span>' + t('d_deliver') + '</span><strong>' + t('d_week') + ' ' + week(o.deliver) + '</strong></div></div></div>' +
       (o.needsApproval && tab !== 'spec' ? '<div class="ap-banner"><div><strong>' + t('ap_title') + '</strong><p>' + t('ap_text') + '</p></div><button type="button" class="btn fill" data-tab="spec">' + t('ap_go') + ' →</button></div>' : '') +
       '<div class="ch-bar">' + (fields.length ? '<p>' + t('ch_open') + ' <strong>' + fields.map(function (f) { return T[lang].fields[f]; }).join(', ') + '</strong></p><button type="button" class="btn" data-act="change">' + t('ch_btn') + '</button>' : '<p>' + t('ch_none') + '</p>') + '</div>' +
@@ -452,7 +458,26 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n="nav_home"], a.brand').forEach(function (a) { a.setAttribute('href', NAV.home[lang]); });
   try { history.replaceState(null, '', '/portal?lang=' + lang + location.hash); } catch (e) {}
 }
-function render() { applyStatic(); app.innerHTML = authed ? viewDashboard() : viewPublic(); }
+function mountJourney() {
+  var jp = document.getElementById('jrPublic');
+  if (jp) {
+    var showPub = function (n) {
+      pubStep = n;
+      window.ZJ.render(jp, { lang: lang, selected: n, onSelect: function (k) { clearInterval(pubTimer); showPub(k); } });
+      var k = STEPS[n], locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === n; }).map(function (f) { return T[lang].fields[f]; });
+      document.getElementById('jrPublicCard').innerHTML = '<span class="jr-cn">' + ('0' + (n + 1)).slice(-2) + '</span><div><h3>' + T[lang].s[k][0] + '</h3><p>' + T[lang].s[k][1] + '</p>' +
+        (locks.length ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</div>';
+    };
+    clearInterval(pubTimer); showPub(pubStep);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pubTimer = setInterval(function () { if (document.getElementById('jrPublic')) showPub((pubStep + 1) % NSTEP); else clearInterval(pubTimer); }, 2800);
+  }
+  var jo = document.getElementById('jrOrder');
+  if (jo) {
+    var o = data.orders[sel];
+    window.ZJ.render(jo, { lang: lang, cur: o.cur, selected: selStep == null ? Math.min(o.cur, NSTEP - 1) : selStep, onSelect: function (k) { selStep = k; render(); } });
+  }
+}
+function render() { applyStatic(); app.innerHTML = authed ? viewDashboard() : viewPublic(); mountJourney(); }
 
 /* ---------------- modal / lightbox / toast ---------------- */
 var toastT;
@@ -478,8 +503,8 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-lang],[data-act],[data-order],[data-tab],[data-photo]');
   if (!el) { if (e.target.id === 'modal' || e.target.id === 'lightbox') closeOverlays(); return; }
   if (el.dataset.lang) { lang = el.dataset.lang; lsSet('zimasPortal.lang', lang); render(); return; }
-  if (el.dataset.order) { sel = +el.dataset.order; tab = 'progress'; render(); document.querySelector('.d-main').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (el.dataset.tab) { tab = el.dataset.tab; render(); return; }
+  if (el.dataset.order) { sel = +el.dataset.order; tab = 'progress'; selStep = null; render(); document.querySelector('.d-main').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (el.dataset.tab) { tab = el.dataset.tab; selStep = null; render(); return; }
   if (el.dataset.photo) { openPhoto(el.dataset.photo, el.dataset.cap); return; }
   var a = el.dataset.act;
   if (a === 'demo') { authed = true; ssSet('zimasPortal.auth', '1'); sel = 0; tab = 'progress'; render(); scrollTo(0, 0); }
@@ -501,7 +526,7 @@ document.addEventListener('submit', function (e) {
     if (em === DEMO.email && cd === DEMO.code) { authed = true; loginErr = false; ssSet('zimasPortal.auth', '1'); render(); scrollTo(0, 0); }
     else { loginErr = true; render(); }
   } else if (f.id === 'approveForm') {
-    o.needsApproval = false; o.approvedOn = today(); o.cur = 2;
+    o.needsApproval = false; o.approvedOn = today(); o.cur = 1;
     o.msgs.push({ from: 'zimas', date: today(), text: T.de.ap_reply ? { de: T.de.ap_reply, tr: T.tr.ap_reply, en: T.en.ap_reply } : '' });
     save(); tab = 'progress'; render(); toast(t('ap_toast'));
   } else if (f.id === 'msgForm') {
