@@ -25,7 +25,7 @@ de: {
   email: 'E-Mail-Adresse', sendCode: 'Code per E-Mail senden', code: 'Code aus der E-Mail', verify: 'Anmelden', codeSent: 'Wenn diese Adresse ein Testkonto ist, wurde ein Code gesendet. Prüfen Sie Ihr Postfach (auch Spam).',
   wrong: 'Code ist falsch oder abgelaufen.', wait: 'Bitte warten Sie kurz, bevor Sie einen neuen Code anfordern.', other: 'Andere E-Mail-Adresse', logout: 'Abmelden',
   roleK: 'Kunde', roleZ: 'ZİMAS (Verwaltung)', orders: 'Ihre Bestellungen', none: 'Noch keine Bestellungen. Sobald ZİMAS eine Bestellung anlegt, erhalten Sie eine E-Mail.',
-  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert', delivOn: 'Geliefert am', delivX: 'Wir hoffen, Sie haben viel Freude an Ihren Möbeln.', revT: 'Wie zufrieden sind Sie?', revPh: 'Erzählen Sie uns mehr (optional)', revB: 'Bewertung senden', revThanks: 'Vielen Dank für Ihre Bewertung!', revEdit: 'Bewertung ändern', revPick: 'Bitte wählen Sie 1 bis 5 Sterne.', revNone: 'Noch keine Bewertung', revL: 'Bewertung',
+  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert', delivOn: 'Geliefert am', delivX: 'Wir hoffen, Sie haben viel Freude an Ihren Möbeln.', revT: 'Wie zufrieden sind Sie?', revPh: 'Erzählen Sie uns mehr (optional)', revB: 'Bewertung senden', revThanks: 'Vielen Dank für Ihre Bewertung!', revEdit: 'Bewertung ändern', revPick: 'Bitte wählen Sie 1 bis 5 Sterne.', revNone: 'Noch keine Bewertung', revL: 'Bewertung', revG: 'Auf Google bewerten', revGx: 'Würden Sie das auch auf Google teilen? Das hilft uns sehr.',
   apT: 'Bitte geben Sie Ihre Bestellung frei', apX: 'Prüfen Sie Maße, Stoff und Farbe. Erst nach Ihrer Freigabe beginnt die Produktion.', apC: 'Ich habe alles geprüft und gebe die Bestellung für die Produktion frei.', apB: 'Freigeben', apDone: 'Freigegeben am',
   model: 'Modell', fabric: 'Stoffcode', color: 'Farbe', legs: 'Füße', extra: 'Sonderwunsch', piece: 'Teil', qty: 'Anzahl', size: 'Maße (cm)', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel', corner: 'Ecksofa' }, item: 'Betrifft Modell', allItems: 'Ganze Bestellung',
   chT: 'Änderung anfragen', chField: 'Was möchten Sie ändern?', chText: 'Beschreibung', chB: 'Anfrage senden', chNone: 'Keine Änderungen mehr möglich.', lockFrom: 'Ab hier nicht mehr änderbar:',
@@ -47,7 +47,7 @@ tr: {
   email: 'E-posta adresi', sendCode: 'Kodu e-postayla gönder', code: 'E-postadaki kod', verify: 'Giriş yap', codeSent: 'Bu adres bir test hesabıysa kod gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edin.',
   wrong: 'Kod hatalı veya süresi dolmuş.', wait: 'Yeni kod istemeden önce biraz bekleyin.', other: 'Başka e-posta adresi', logout: 'Çıkış',
   roleK: 'Müşteri', roleZ: 'ZİMAS (yönetim)', orders: 'Siparişleriniz', none: 'Henüz sipariş yok. ZİMAS bir sipariş oluşturduğunda e-posta alırsınız.',
-  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi', delivOn: 'Teslim tarihi', delivX: 'Mobilyalarınızı keyifle kullanmanızı dileriz.', revT: 'Memnun kaldınız mı?', revPh: 'Biraz daha anlatın (isteğe bağlı)', revB: 'Değerlendirmeyi gönder', revThanks: 'Değerlendirmeniz için teşekkürler!', revEdit: 'Değerlendirmeyi düzenle', revPick: 'Lütfen 1 ile 5 arasında yıldız seçin.', revNone: 'Henüz değerlendirme yok', revL: 'Değerlendirme',
+  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi', delivOn: 'Teslim tarihi', delivX: 'Mobilyalarınızı keyifle kullanmanızı dileriz.', revT: 'Memnun kaldınız mı?', revPh: 'Biraz daha anlatın (isteğe bağlı)', revB: 'Değerlendirmeyi gönder', revThanks: 'Değerlendirmeniz için teşekkürler!', revEdit: 'Değerlendirmeyi düzenle', revPick: 'Lütfen 1 ile 5 arasında yıldız seçin.', revNone: 'Henüz değerlendirme yok', revL: 'Değerlendirme', revG: 'Google’da değerlendir', revGx: 'Bunu Google’da da paylaşır mısınız? Bize çok yardımcı olur.',
   apT: 'Lütfen siparişinizi onaylayın', apX: 'Ölçü, kumaş ve rengi kontrol edin. Üretim ancak onayınızdan sonra başlar.', apC: 'Her şeyi kontrol ettim ve siparişi üretim için onaylıyorum.', apB: 'Onayla', apDone: 'Onay tarihi',
   model: 'Model', fabric: 'Kumaş kodu', color: 'Renk', legs: 'Ayaklar', extra: 'Özel istek', piece: 'Parça', qty: 'Adet', size: 'Ölçü (cm)', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer', corner: 'Köşe takımı' }, item: 'İlgili model', allItems: 'Tüm sipariş',
   chT: 'Değişiklik talep et', chField: 'Neyi değiştirmek istiyorsunuz?', chText: 'Açıklama', chB: 'Talebi gönder', chNone: 'Artık değişiklik yapılamaz.', lockFrom: 'Bu adımdan itibaren değiştirilemez:',
@@ -69,7 +69,7 @@ en: {
   email: 'Email address', sendCode: 'Email me a code', code: 'Code from the email', verify: 'Sign in', codeSent: 'If this address is a test account, a code has been sent. Check your inbox (and spam).',
   wrong: 'Code is wrong or expired.', wait: 'Please wait a moment before requesting a new code.', other: 'Use another email address', logout: 'Sign out',
   roleK: 'Customer', roleZ: 'ZİMAS (admin)', orders: 'Your orders', none: 'No orders yet. You will get an email as soon as ZİMAS creates one.',
-  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered', delivOn: 'Delivered on', delivX: 'We hope you enjoy your new furniture.', revT: 'How did we do?', revPh: 'Tell us more (optional)', revB: 'Send review', revThanks: 'Thank you for your review!', revEdit: 'Edit review', revPick: 'Please choose 1 to 5 stars.', revNone: 'No review yet', revL: 'Review',
+  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered', delivOn: 'Delivered on', delivX: 'We hope you enjoy your new furniture.', revT: 'How did we do?', revPh: 'Tell us more (optional)', revB: 'Send review', revThanks: 'Thank you for your review!', revEdit: 'Edit review', revPick: 'Please choose 1 to 5 stars.', revNone: 'No review yet', revL: 'Review', revG: 'Review us on Google', revGx: 'Would you share this on Google too? It helps us a lot.',
   apT: 'Please approve your order', apX: 'Check dimensions, fabric and colour. Production only starts after your approval.', apC: 'I have checked everything and approve the order for production.', apB: 'Approve', apDone: 'Approved on',
   model: 'Model', fabric: 'Fabric code', color: 'Colour', legs: 'Legs', extra: 'Custom request', piece: 'Piece', qty: 'Qty', size: 'Size (cm)', pieces: { triple: '3-seater', double: '2-seater', arm: 'Armchair', corner: 'Corner sofa' }, item: 'Concerns model', allItems: 'Whole order',
   chT: 'Request a change', chField: 'What would you like to change?', chText: 'Description', chB: 'Send request', chNone: 'No more changes possible.', lockFrom: 'From here on no longer changeable:',
@@ -215,7 +215,7 @@ function delivBox(o) {
   if (o.cur < N) return '';
   var d = (o.dates || [])[N - 1];
   var rev;
-  if (o.review && !S.revOpen) rev = '<div class="dv-rev">' + starsHTML(o.review.stars) + (o.review.text ? '<p>“' + esc(o.review.text) + '”</p>' : '') + '<p class="p-hint">' + t('revThanks') + ' <button type="button" class="linkbtn" data-act="revedit">' + t('revEdit') + '</button></p></div>';
+  if (o.review && !S.revOpen) rev = '<div class="dv-rev">' + starsHTML(o.review.stars) + (o.review.text ? '<p>“' + esc(o.review.text) + '”</p>' : '') + '<p class="p-hint">' + t('revThanks') + ' <button type="button" class="linkbtn" data-act="revedit">' + t('revEdit') + '</button></p>' + (o.review.stars >= 4 ? '<p class="p-hint" style="margin-top:12px">' + t('revGx') + '</p>' + (S.reviewUrl ? '<a class="btn g-rev" href="' + esc(S.reviewUrl) + '" target="_blank" rel="noopener">' + t('revG') + '</a>' : '') : '') + '</div>';
   else {
     var cur = S.revStars || (o.review && o.review.stars) || 0, btns = '';
     for (var i = 1; i <= 5; i++) btns += '<button type="button" class="star' + (i <= cur ? ' on' : '') + '" data-act="star" data-n="' + i + '" aria-label="' + i + '">★</button>';
@@ -532,7 +532,7 @@ document.addEventListener('submit', function (e) {
 render();
 api('/api/catalog').then(function (r) { CAT = r.catalog || []; render(); });
 api('/api/auth').then(function (r) {
-  S.cfg = r.configured || null; S.user = r.user || null;
+  S.cfg = r.configured || null; S.reviewUrl = r.reviewUrl; S.user = r.user || null;
   if (!S.user && qSend && S.email) {
     try { history.replaceState(null, '', '/test?lang=' + lang); } catch (e) {}
     api('/api/auth', { action: 'request', email: S.email }).then(function (x) { S.stage = 'code'; S.note = x._status === 429 ? t('wait') : ''; render(); });

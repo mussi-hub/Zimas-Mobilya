@@ -537,3 +537,6 @@
 .stars .star:hover{transform:scale(1.12)}
 .stars-ro{font-size:22px;letter-spacing:2px;color:#d9d0c4}
 .stars-ro .on{color:#e0a526}
+.rev-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.g-rev{display:inline-flex;align-items:center;gap:8px}
+.g-rev::before{content:"G";font-weight:700;color:#4285f4;font-family:Arial,sans-serif}
