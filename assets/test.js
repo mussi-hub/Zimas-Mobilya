@@ -35,7 +35,7 @@ de: {
   fields: { fabric: 'Stoff', color: 'Farbe', qty: 'Anzahl', dims: 'Maße', legs: 'Füße', delivery: 'Lieferung / Adresse', other: 'Sonstiges' },
   setup: 'Das Testportal ist noch nicht vollständig eingerichtet:', setupMail: 'E-Mail-Versand (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Datenbank (Upstash)', setupAcc: 'Testkonten (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Zur Demo ohne Anmeldung',
-  colorPh: 'z. B. Beige', shop: 'Neu bestellen', reorder: 'Erneut bestellen', back: '← Zurück zu meinen Bestellungen', shopT: 'Neue Bestellung', shopX: 'Wählen Sie Modelle aus der Kollektion 2026. Die Bestellung geht nach der Zahlung direkt an ZİMAS in Kayseri.',
+  colorPh: 'z. B. Beige', due: 'Offener Betrag', dueX: 'ZİMAS hat eine Zahlungsaufforderung gesendet.', payNow: 'Jetzt bezahlen', paidMsg: 'Zahlung über das Kundenportal erhalten.', shop: 'Neu bestellen', reorder: 'Erneut bestellen', back: '← Zurück zu meinen Bestellungen', shopT: 'Neue Bestellung', shopX: 'Wählen Sie Modelle aus der Kollektion 2026. Die Bestellung geht nach der Zahlung direkt an ZİMAS in Kayseri.',
   add: 'Hinzufügen', added: 'Im Warenkorb', cart: 'Ihr Warenkorb', cartEmpty: 'Noch keine Modelle gewählt. Klicken Sie links auf „Hinzufügen“.', perUnit: 'pro Stück', perSet: 'pro Garnitur', remove: 'Entfernen',
   total: 'Gesamt', testPrice: 'Testpreise (fiktiv)', toPay: 'Zur Kasse', payT: 'Bezahlen', company: 'Firma', method: 'Zahlungsart', methods: { card: 'Kreditkarte', sepa: 'SEPA-Überweisung', paypal: 'PayPal' },
   confirm: 'Ich habe Modelle, Anzahl, Stoff, Farbe und Maße geprüft. Die Bestellung geht direkt in Produktion.', payB: 'jetzt bezahlen (Test)', payNote: 'Testumgebung: Es wird kein echtes Geld abgebucht und keine Kartendaten werden abgefragt.',
@@ -57,7 +57,7 @@ tr: {
   fields: { fabric: 'Kumaş', color: 'Renk', qty: 'Adet', dims: 'Ölçüler', legs: 'Ayaklar', delivery: 'Teslimat / adres', other: 'Diğer' },
   setup: 'Test portalı henüz tam kurulmadı:', setupMail: 'E-posta gönderimi (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Veritabanı (Upstash)', setupAcc: 'Test hesapları (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Girişsiz demoya git',
-  colorPh: 'örn. bej', shop: 'Yeni sipariş', reorder: 'Tekrar sipariş ver', back: '← Siparişlerime dön', shopT: 'Yeni sipariş', shopX: '2026 koleksiyonundan model seçin. Ödemeden sonra sipariş doğrudan Kayseri’deki ZİMAS’a ulaşır.',
+  colorPh: 'örn. bej', due: 'Açık tutar', dueX: 'ZİMAS bir ödeme talebi gönderdi.', payNow: 'Şimdi öde', paidMsg: 'Ödeme müşteri portalından alındı.', shop: 'Yeni sipariş', reorder: 'Tekrar sipariş ver', back: '← Siparişlerime dön', shopT: 'Yeni sipariş', shopX: '2026 koleksiyonundan model seçin. Ödemeden sonra sipariş doğrudan Kayseri’deki ZİMAS’a ulaşır.',
   add: 'Ekle', added: 'Sepette', cart: 'Sepetiniz', cartEmpty: 'Henüz model seçilmedi. Soldan “Ekle”ye tıklayın.', perUnit: 'adet başı', perSet: 'takım başı', remove: 'Kaldır',
   total: 'Toplam', testPrice: 'Test fiyatları (hayali)', toPay: 'Ödemeye geç', payT: 'Ödeme', company: 'Firma', method: 'Ödeme şekli', methods: { card: 'Kredi kartı', sepa: 'SEPA havale', paypal: 'PayPal' },
   confirm: 'Modelleri, adetleri, kumaşı, rengi ve ölçüleri kontrol ettim. Sipariş doğrudan üretime gider.', payB: 'şimdi öde (test)', payNote: 'Test ortamı: gerçek para çekilmez ve kart bilgisi istenmez.',
@@ -79,7 +79,7 @@ en: {
   fields: { fabric: 'Fabric', color: 'Colour', qty: 'Quantity', dims: 'Dimensions', legs: 'Legs', delivery: 'Delivery / address', other: 'Other' },
   setup: 'The test portal is not fully set up yet:', setupMail: 'Email sending (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Database (Upstash)', setupAcc: 'Test accounts (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Go to the demo without login',
-  colorPh: 'e.g. beige', shop: 'New order', reorder: 'Order again', back: '← Back to my orders', shopT: 'New order', shopX: 'Choose models from the 2026 collection. After payment the order goes straight to ZİMAS in Kayseri.',
+  colorPh: 'e.g. beige', due: 'Amount due', dueX: 'ZİMAS has sent you a payment request.', payNow: 'Pay now', paidMsg: 'Payment received via the customer portal.', shop: 'New order', reorder: 'Order again', back: '← Back to my orders', shopT: 'New order', shopX: 'Choose models from the 2026 collection. After payment the order goes straight to ZİMAS in Kayseri.',
   add: 'Add', added: 'In cart', cart: 'Your cart', cartEmpty: 'No models chosen yet. Click “Add” on the left.', perUnit: 'per piece', perSet: 'per set', remove: 'Remove',
   total: 'Total', testPrice: 'Test prices (fictional)', toPay: 'Go to checkout', payT: 'Payment', company: 'Company', method: 'Payment method', methods: { card: 'Credit card', sepa: 'SEPA transfer', paypal: 'PayPal' },
   confirm: 'I have checked models, quantities, fabric, colour and dimensions. The order goes straight into production.', payB: 'pay now (test)', payNote: 'Test environment: no real money is charged and no card details are requested.',
@@ -92,11 +92,11 @@ var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Sonraki adım', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamlandı & müşteriye bildir', back: 'Adımı geri al',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Kabul et', ansNo: 'Reddet', ansText: 'Müşteriye yanıt', ansCost: 'Ek ücret, örn. €120 (isteğe bağlı)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', paidShort: 'Ödendi', waitShort: 'Onay bekleniyor', notePh: 'Müşteriye not (isteğe bağlı)', doneTo: 'Tamam →', samplesShort: 'Örnek fotoğraf', tSteps: 'Adımlar', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Fotoğraf veya not ekle (isteğe bağlı)', photos: 'Bu adımın fotoğrafları', addPhotos: 'Galeriden ekle', takePhoto: 'Fotoğraf', uploading: 'Yükleniyor…', samples: 'Veya örnek fotoğraf kullanın (demo):', upFail: 'Fotoğraf yüklenemedi.', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', unpaid: 'Ödenmedi', sendReq: 'Ödeme talebi gönder', remind: 'Hatırlatma gönder', lastReq: 'Talep gönderildi', noReq: 'Henüz ödeme talebi gönderilmedi', paidShort: 'Ödendi', waitShort: 'Onay bekleniyor', notePh: 'Müşteriye not (isteğe bağlı)', doneTo: 'Tamam →', samplesShort: 'Örnek fotoğraf', tSteps: 'Adımlar', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Fotoğraf veya not ekle (isteğe bağlı)', photos: 'Bu adımın fotoğrafları', addPhotos: 'Galeriden ekle', takePhoto: 'Fotoğraf', uploading: 'Yükleniyor…', samples: 'Veya örnek fotoğraf kullanın (demo):', upFail: 'Fotoğraf yüklenemedi.', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
   nextT: 'Next step', nextNote: 'Note for the customer (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Mark as done & notify customer', back: 'Undo step',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Accept', ansNo: 'Decline', ansText: 'Reply to customer', ansCost: 'Extra cost, e.g. €120 (optional)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', paidShort: 'Paid', waitShort: 'Awaiting approval', notePh: 'Note for the customer (optional)', doneTo: 'Done →', samplesShort: 'Sample photo', tSteps: 'Steps', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add photos or a note (optional)', photos: 'Photos of this step', addPhotos: 'Add from gallery', takePhoto: 'Photo', uploading: 'Uploading…', samples: 'Or use a sample photo (demo):', upFail: 'Photo could not be uploaded.', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', unpaid: 'Unpaid', sendReq: 'Send payment request', remind: 'Send reminder', lastReq: 'Request sent', noReq: 'No payment request sent yet', paidShort: 'Paid', waitShort: 'Awaiting approval', notePh: 'Note for the customer (optional)', doneTo: 'Done →', samplesShort: 'Sample photo', tSteps: 'Steps', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add photos or a note (optional)', photos: 'Photos of this step', addPhotos: 'Add from gallery', takePhoto: 'Photo', uploading: 'Uploading…', samples: 'Or use a sample photo (demo):', upFail: 'Photo could not be uploaded.', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
 };
 
 /* ---------------- state ---------------- */
@@ -107,6 +107,7 @@ var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '')
 var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
 var qSend = /[?&]send=1/.test(location.search);
+var qPay = (location.search.match(/[?&]pay=([\w-]+)/) || [])[1];
 if (/[?&]expired=1/.test(location.search)) S.note = { de: 'Der Link ist abgelaufen – bitte melden Sie sich mit einem Code an.', tr: 'Bağlantının süresi doldu – lütfen kodla giriş yapın.', en: 'This link has expired – please sign in with a code.' }[lang];
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
@@ -183,7 +184,7 @@ function msgsHTML(o) {
   return '<ul class="msgs">' + o.msgs.slice().reverse().map(function (m) {
     var me = (S.user.role === 'zimas') === (m.from === 'zimas');
     var who = m.from === 'zimas' ? t('zimas') : (S.user.role === 'zimas' ? esc(o.customerName) : t('you'));
-    var body = m.auto === 'ordered' ? t('ordered') : m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
+    var body = m.auto === 'paid' ? t('paidMsg') : m.auto === 'ordered' ? t('ordered') : m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
     var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
     return '<li class="msg ' + (me ? 'me' : 'them') + '"><div class="m-head"><span class="m-from">' + who + '</span><span class="m-date">' + fmtT(m.at) + '</span>' + tag + '</div><p>' + body + '</p></li>';
   }).join('') + '</ul>';
@@ -218,6 +219,7 @@ function viewCustomer() {
     ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3>' + ((o.items || []).length > 1 ? '<label>' + t('item') + '<select name="item"><option value="">' + t('allItems') + '</option>' + o.items.map(function (it, n) { return '<option value="' + n + '">' + esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty + '</option>'; }).join('') + '</select></label>' : '') + '<label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
   return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) + payLine(o) +
+    (!o.payment && o.payReq ? '<div class="b-pay due"><div><strong>' + t('due') + ': ' + eur(o.total) + '</strong><span>' + t('dueX') + '</span></div><button type="button" class="btn fill" data-act="paynow" data-id="' + o.id + '">' + t('payNow') + '</button></div>' : '') +
     '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
     (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') +
     '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
@@ -246,12 +248,14 @@ function segBar(cur) {
 function zOrder(o) {
   var pend = zPending(o), done = o.cur >= N;
   var picks = PICKS.concat([[(o.img || '').replace(IMG, ''), o.items && o.items[0] ? o.items[0].model : '']]).filter(function (p) { return p[0]; }).map(function (p) { return '<button type="button" class="t-pick" data-pick="' + IMG + p[0] + '"><img src="' + IMG + p[0] + '" alt=""></button>'; }).join('');
-  var summary = (o.items || []).map(function (i) { return i.qty + '× ' + esc(i.model); }).join(' · ');
+  var summary = o.items && o.items.length ? o.items.map(function (i) { return i.qty + '× ' + esc(i.model); }).join(' · ') : o.sets + '× ' + esc(o.model);
   /* hoofdkaart */
   var card = '<form class="b-card" id="advanceForm">' +
-    '<div class="b-top"><div><h2 class="b-co">' + esc(o.customerName) + '</h2><p class="b-meta">' + o.id + ' · ' + summary + '</p></div>' + (o.payment ? '<span class="pill ok">' + a('paidShort') + '</span>' : o.needsApproval ? '<span class="pill warn">' + a('waitShort') + '</span>' : '') + '</div>' +
+    '<div class="b-top"><div><h2 class="b-co">' + esc(o.customerName) + '</h2><p class="b-meta">' + o.id + ' · ' + summary + '</p></div>' + (o.payment ? '<span class="pill ok">' + a('paidShort') + '</span>' : '<span class="pill bad">' + a('unpaid') + '</span>') + '</div>' +
     '<div class="b-big"><span class="b-num">' + Math.min(o.cur + 1, N) + '<small>/' + N + '</small></span><span class="b-step">' + (done ? a('finished') : stepName(o.cur)) + '</span></div>' + segBar(done ? N : o.cur) +
     '<p class="b-meta">' + t('load') + ': ' + fmt(o.load) + '</p>' +
+    (o.payment ? '' : '<div class="b-pay"><div><strong>' + a('unpaid') + (o.total ? ' · ' + eur(o.total) : '') + '</strong><span>' + (o.payReq ? a('lastReq') + ' ' + fmtT(o.payReq.last) + (o.payReq.count > 1 ? ' (' + o.payReq.count + '×)' : '') : a('noReq')) + '</span></div>' +
+      '<button type="button" class="btn" data-act="payreq">' + (o.payReq ? a('remind') : a('sendReq')) + '</button></div>') +
     (done ? '' :
       (S.upl.length ? '<div class="up-row">' + S.upl.map(function (u, i) { return '<div class="up-th"><img src="' + esc(u) + '" alt=""><button type="button" class="up-x" data-act="rmupl" data-i="' + i + '" aria-label="' + a('rm') + '">×</button></div>'; }).join('') + '</div>' : '') +
       '<input class="b-note" name="note" maxlength="500" placeholder="' + a('notePh') + '" value="' + esc(S.noteDraft || '') + '">' +
@@ -342,12 +346,22 @@ function viewDone() {
     '<p class="o-sub">' + o.id + ' · ' + eur(o.total) + ' · ' + t('methods')[o.payment.method] + ' · ' + o.payment.ref + '</p>' + specHTML(o) +
     '<button type="button" class="btn fill" data-act="vorder" data-id="' + o.id + '">' + t('toOrder') + ' →</button></div></div></section>';
 }
+function viewPayOrder() {
+  var o = S.orders.filter(function (x) { return x.id === S.payId; })[0];
+  if (!o) { S.view = 'orders'; return viewCustomer(); }
+  if (o.payment) return head(t('doneT')) + '<section class="wrap"><div class="inner"><div class="p-card done-card"><span class="done-ic">✓</span><h2>' + t('paidL') + '</h2>' + payLine(o) + '<p><button type="button" class="btn fill" data-act="vorder" data-id="' + o.id + '">' + t('toOrder') + '</button></p></div></div></section>';
+  var m = ['card', 'sepa', 'paypal'].map(function (k) { return '<label class="pay-opt' + (S.pay === k ? ' on' : '') + '"><input type="radio" name="method" value="' + k + '"' + (S.pay === k ? ' checked' : '') + '> ' + t('methods')[k] + '</label>'; }).join('');
+  return head(t('payT')) + '<section class="wrap"><div class="inner s-grid"><div class="p-card"><h3 class="dl-h">' + o.id + '</h3>' + specHTML(o) + '<p class="c-total"><span>' + t('total') + '</span><b>' + eur(o.total) + '</b></p></div>' +
+    '<form class="p-card t-form s-cart" id="payOrderForm"><h3>' + t('payT') + '</h3><p class="t-lbl">' + t('method') + '</p><div class="pay-opts">' + m + '</div>' +
+    '<button class="btn fill" type="submit" style="width:100%">' + eur(o.total) + ' ' + t('payB') + '</button><p class="p-hint">' + t('payNote') + '</p>' +
+    '<p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p></form></div></section>';
+}
 function payLine(o) { return o.payment ? '<p class="pay-line">✓ ' + t('paidL') + ': <b>' + eur(o.payment.amount) + '</b> ' + t('paidVia') + ' ' + t('methods')[o.payment.method] + ' · ' + esc(o.payment.ref) + '</p>' : ''; }
 
 function render() {
   applyStatic();
   if (!S.user) { app.innerHTML = viewLogin(); return; }
-  if (S.user.role !== 'zimas' && S.view !== 'orders' && S.view !== 'new' && S.view !== 'log') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : viewDone(); return; }
+  if (S.user.role !== 'zimas' && S.view !== 'orders' && S.view !== 'new' && S.view !== 'log') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : S.view === 'payorder' ? viewPayOrder() : viewDone(); return; }
   app.innerHTML = S.user.role === 'zimas' ? viewZimas() : viewCustomer();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0];
   var el = document.getElementById('jrLive');
@@ -380,6 +394,8 @@ document.addEventListener('click', function (e) {
   else if (x === 'close') closeLb();
   else if (x === 'back') act({ id: S.sel, action: 'back' });
   else if (x === 'rmupl') { keepNote(); S.upl.splice(+el.dataset.i, 1); render(); }
+  else if (x === 'payreq') act({ id: S.sel, action: 'payreq' });
+  else if (x === 'paynow') { S.view = 'payorder'; S.payId = el.dataset.id || S.sel; render(); scrollTo(0, 0); }
   else if (x === 'zorders') { S.view = 'orders'; render(); }
   else if (x === 'znew') { S.view = 'new'; render(); }
   else if (x === 'zlog') { S.view = 'log'; render(); }
@@ -442,9 +458,12 @@ document.addEventListener('submit', function (e) {
       });
     } else {
       api('/api/auth', { action: 'verify', email: S.email, code: f.code.value }).then(function (r) {
-        if (r.user) { S.user = r.user; S.note = ''; load().then(render); } else { S.note = t('wrong'); render(); }
+        if (r.user) { S.user = r.user; S.note = ''; load().then(function () { if (qPay && S.user.role !== 'zimas') { S.view = 'payorder'; S.payId = qPay; } render(); }); } else { S.note = t('wrong'); render(); }
       });
     }
+  } else if (f.id === 'payOrderForm') {
+    var meth = (f.querySelector('[name=method]:checked') || {}).value || 'card';
+    act({ id: S.payId, action: 'pay', method: meth }).then(function () { render(); scrollTo(0, 0); });
   } else if (f.id === 'payForm') {
     if (S.busy || !S.cart.length) return; S.busy = true;
     api('/api/orders', { customerName: f.company.value, lang: lang, method: (f.querySelector('[name=method]:checked') || {}).value || 'card', confirm: f.confirm.checked, items: S.cart }).then(function (r) {
@@ -475,7 +494,7 @@ api('/api/auth').then(function (r) {
     try { history.replaceState(null, '', '/test?lang=' + lang); } catch (e) {}
     api('/api/auth', { action: 'request', email: S.email }).then(function (x) { S.stage = 'code'; S.note = x._status === 429 ? t('wait') : ''; render(); });
   }
-  return S.user ? load() : null;
+  return S.user ? load().then(function () { if (qPay && S.user.role !== 'zimas') { S.view = 'payorder'; S.payId = qPay; try { history.replaceState(null, '', '/test?lang=' + lang + '#' + qPay); } catch (e) {} } }) : null;
 }).then(render, function () { S.cfg = { db: false, mail: false }; render(); });
 /* elke 20 s verversen, zodat wijzigingen van de andere kant zichtbaar worden */
 setInterval(function () {

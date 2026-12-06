@@ -1,5 +1,13 @@
 const C = require('../lib/core');
 const M = require('../lib/mails');
+const { CATALOG } = require('../lib/catalog');
+const METHODS = ['card', 'sepa', 'paypal'];
+/* totaal ook voor oudere orders (zonder prijzen) uit de catalogus halen */
+function orderTotal(o) {
+  if (o.total) return o.total;
+  const items = o.items && o.items.length ? o.items : [{ model: o.model, type: 'sofa', qty: o.sets }];
+  return items.reduce((n, i) => { const c = CATALOG.find((x) => x.name === i.model && x.type === (i.type || 'sofa')) || CATALOG.find((x) => x.name === i.model); return n + (c ? c.price * (i.qty || 1) : 0); }, 0);
+}
 
 const N = C.KEYS.length; /* 9 stappen; cur === 9 betekent: geleverd */
 const clean = (v, n) => String(v == null ? '' : v).trim().slice(0, n || 1000);
@@ -91,6 +99,27 @@ module.exports = C.guard(async (req, res) => {
       const text = clean(b.text, 800), cost = clean(b.cost, 60);
       o.msgs.push({ from: 'zimas', at: now, kind: 'answer', ref: m.id, decision: m.decision, text, cost });
       await C.saveOrder(o); mail = await M.toCustomer(req, o, 'answer', { request: (m.itemName ? m.itemName + ' – ' : '') + C.FIELD_NAMES[C.MAIL_LANG() === 'auto' ? (o.lang || 'de') : (C.FIELD_NAMES[C.MAIL_LANG()] ? C.MAIL_LANG() : 'en')][m.field] + ': ' + m.text, decision: m.decision, text, cost });
+      break;
+    }
+    case 'payreq': {
+      if (!zimas) return C.send(res, 403, { error: 'role' });
+      if (o.payment) return C.send(res, 400, { error: 'paid', message: 'Already paid.' });
+      o.total = orderTotal(o);
+      if (!o.total) return C.send(res, 400, { error: 'price', message: 'No price known for this order.' });
+      o.payReq = { count: ((o.payReq && o.payReq.count) || 0) + 1, last: now };
+      await C.saveOrder(o); mail = await M.toCustomer(req, o, o.payReq.count > 1 ? 'payreminder' : 'payreq');
+      break;
+    }
+    case 'pay': {
+      if (zimas) return C.send(res, 403, { error: 'role' });
+      if (o.payment) return C.send(res, 400, { error: 'paid' });
+      if (!METHODS.includes(b.method)) return C.send(res, 400, { error: 'method' });
+      o.total = orderTotal(o);
+      o.payment = { method: b.method, amount: o.total, paidAt: now, ref: 'PAY-' + require('crypto').randomBytes(3).toString('hex').toUpperCase(), test: true };
+      o.msgs.push({ from: 'klant', at: now, auto: 'paid' });
+      await C.saveOrder(o);
+      mail = await M.toZimas(req, o, 'paid');
+      await M.toCustomer(req, o, 'receipt');
       break;
     }
     case 'delete': {
