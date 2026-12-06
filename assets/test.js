@@ -3,29 +3,18 @@
 'use strict';
 var IMG = 'https://www.zimasmobilya.com/img/';
 var N = 9;
-var CAT = [ /* naam, slug, stofcode, maten, type */
-  ['Rolex', 'rolex', 'SKY 20', ['260 × 95 × 90', '200 × 95 × 90', '80 × 90 × 85'], 'sofa'], ['Oslo', 'oslo', 'ORCIA 22853', ['235 × 95 × 85', '175 × 95 × 85', '85 × 85 × 85'], 'sofa'],
-  ['Nova', 'nova', 'POİNT 807-802', ['245 × 95 × 75', '185 × 95 × 75', '85 × 85 × 85'], 'sofa'], ['Icon', 'icon', 'SKY 18', ['235 × 105 × 85', '175 × 105 × 85', '90 × 85 × 80'], 'sofa'],
-  ['Armada', 'armada', 'AGORA V05', ['245 × 95 × 85', '185 × 95 × 85', '85 × 90 × 80'], 'sofa'], ['Alaçatı', 'alacati', 'İPEK 04', ['235 × 95 × 85', '175 × 95 × 85', '90 × 95 × 75'], 'sofa'],
-  ['Carmen', 'carmen', 'İPEK 30', ['225 × 100 × 85', '165 × 100 × 85', '90 × 85 × 80'], 'sofa'], ['Mina', 'mina', 'COMO 28', ['240 × 95 × 85', '180 × 95 × 85', '85 × 85 × 70'], 'sofa'],
-  ['Petra', 'petra', 'İPEK 05', ['225 × 95 × 85', '165 × 95 × 85', '90 × 95 × 80'], 'sofa'], ['Otto', 'otto', 'İPEK 27', ['235 × 95 × 85', '175 × 95 × 85', '100 × 95 × 85'], 'sofa'],
-  ['Vesta', 'vesta', 'SKY 07', ['235 × 95 × 85', '175 × 95 × 85', '80 × 95 × 100'], 'sofa'], ['Zürih', 'zurih', 'COMO 28', ['235 × 95 × 95', '175 × 95 × 95', '— × 80 × 85'], 'sofa'],
-  ['Armada', 'armada', 'SKY 03', '275 × 335', 'corner'], ['Girne', 'girne', 'GİRNE 10', '245 × 300', 'corner'], ['Rolex', 'rolex', 'SKY 01', '270 × 330', 'corner'],
-  ['Alaçatı', 'alacati', 'ZMS 31', '255 × 315', 'corner'], ['Icon', 'icon', 'SKY 14', '260 × 320', 'corner'], ['Dior', 'dior', 'GİRNE 04', '240 × 300', 'corner'],
-  ['Oslo', 'oslo', 'ORCIA 23555', '260 × 320', 'corner'], ['Nova', 'nova', 'AGORA V05', '260', 'corner'], ['Carmen', 'carmen', 'İPEK 05', '250 × 310', 'corner'],
-  ['Golf', 'golf', 'ZMS 01', '250 × 310', 'corner'], ['Otto', 'otto', 'SAFARİ 08', '255', 'corner'], ['Zürih', 'zurih', 'ORCIA 23552', '255 × 315', 'corner'],
-  ['Nova', 'nova', 'GİRNE 04', '', 'chair'], ['Yağmur', 'yagmur', 'SKY 20', '', 'chair'], ['Zürih', 'zurih', 'GİRNE 03', '', 'chair']
-];
+var CAT = []; /* wordt geladen via /api/catalog (zelfde bron als de server, incl. fictieve testprijzen) */
 var TYPE = { sofa: { tr: 'Koltuk takımı', en: 'Sofa set', de: 'Sofagarnitur' }, corner: { tr: 'Köşe takımı', en: 'Corner sofa', de: 'Ecksofa' }, chair: { tr: 'Sandalye', en: 'Chair', de: 'Stuhl' } };
 function itemName(i) { return esc(i.model) + (i.type && i.type !== 'sofa' ? ' <span class="t-type">' + TYPE[i.type][lang] + '</span>' : ''); }
 function itemLabel(o, m) { var it = m.item != null && o.items ? o.items[m.item] : null; return it ? esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty : (m.itemName ? esc(m.itemName) : ''); }
-function catImg(c) { return IMG + (c[4] === 'sofa' ? 'k-' : c[4] === 'corner' ? 'q-' : 'g/s-') + c[1] + (c[4] === 'chair' ? '-2' : '') + '.webp'; }
-function catItem(d) {
-  var c = CAT[d.cat] || CAT[0];
-  var pieces = c[4] === 'sofa' ? [['triple', c[3][0]], ['double', c[3][1]], ['arm', c[3][2]]] : c[4] === 'corner' ? [['corner', c[3] + ' cm']] : [];
-  return { model: c[0], type: c[4], img: catImg(c), drawing: c[4] === 'sofa' ? IMG + 'c-' + c[1] + '.webp' : '', qty: +d.qty || 1, fabric: c[2], color: d.color || '', extra: d.extra || '', pieces: pieces };
+function catBy(id) { for (var i = 0; i < CAT.length; i++) if (CAT[i].id === id) return CAT[i]; return CAT[0]; }
+function eur(n) { return '€ ' + Number(n || 0).toLocaleString('de-DE'); }
+function typeName(ty) { return TYPE[ty] ? TYPE[ty][lang] : ''; }
+function modelOptions(sel) {
+  return ['sofa', 'corner', 'chair'].map(function (ty) {
+    return '<optgroup label="' + typeName(ty) + '">' + CAT.filter(function (c) { return c.type === ty; }).map(function (c) { return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + c.name + ' · ' + c.fabric + '</option>'; }).join('') + '</optgroup>';
+  }).join('');
 }
-
 /* voorbeeldfoto's die Zimas in de test per stap kan kiezen */
 var PICKS = [['detail-arm.webp', 'Stof / kumaş'], ['about-armada.webp', 'Salon'], ['cover.webp', 'Koleksiyon']];
 var FIELDS = { qty: 1, dims: 1, fabric: 3, color: 3, legs: 4, delivery: 8, other: 8 };
@@ -45,7 +34,13 @@ de: {
   st_done: 'Erledigt', st_current: 'In Arbeit', st_next: 'Geplant', sent: 'Gesendet – E-Mail ist unterwegs.', mailFail: 'Gespeichert, aber die E-Mail konnte nicht gesendet werden:',
   fields: { fabric: 'Stoff', color: 'Farbe', qty: 'Anzahl', dims: 'Maße', legs: 'Füße', delivery: 'Lieferung / Adresse', other: 'Sonstiges' },
   setup: 'Das Testportal ist noch nicht vollständig eingerichtet:', setupMail: 'E-Mail-Versand (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Datenbank (Upstash)', setupAcc: 'Testkonten (KLANT_EMAIL / ZIMAS_EMAIL)',
-  demo: 'Zur Demo ohne Anmeldung'
+  demo: 'Zur Demo ohne Anmeldung',
+  shop: 'Neu bestellen', reorder: 'Erneut bestellen', back: '← Zurück zu meinen Bestellungen', shopT: 'Neue Bestellung', shopX: 'Wählen Sie Modelle aus der Kollektion 2026. Die Bestellung geht nach der Zahlung direkt an ZİMAS in Kayseri.',
+  add: 'Hinzufügen', added: 'Im Warenkorb', cart: 'Ihr Warenkorb', cartEmpty: 'Noch keine Modelle gewählt. Klicken Sie links auf „Hinzufügen“.', perUnit: 'pro Stück', perSet: 'pro Garnitur', remove: 'Entfernen',
+  total: 'Gesamt', testPrice: 'Testpreise (fiktiv)', toPay: 'Zur Kasse', payT: 'Bezahlen', company: 'Firma', method: 'Zahlungsart', methods: { card: 'Kreditkarte', sepa: 'SEPA-Überweisung', paypal: 'PayPal' },
+  confirm: 'Ich habe Modelle, Anzahl, Stoff, Farbe und Maße geprüft. Die Bestellung geht direkt in Produktion.', payB: 'jetzt bezahlen (Test)', payNote: 'Testumgebung: Es wird kein echtes Geld abgebucht und keine Kartendaten werden abgefragt.',
+  doneT: 'Vielen Dank – Bestellung eingegangen', doneX: 'Die Zahlung ist (als Test) erfolgt und ZİMAS hat Ihre Bestellung erhalten. Eine Bestätigung ist per E-Mail unterwegs.', toOrder: 'Bestellung ansehen',
+  paidL: 'Bezahlt (Test)', paidVia: 'über', ordered: 'Bestellung über das Kundenportal aufgegeben und bezahlt.'
 },
 tr: {
   title: 'Test portalı', sub: 'Gerçek giriş, gerçek siparişler ve gerçek e-postalar – müşteri portalını test etmek için.',
@@ -61,7 +56,13 @@ tr: {
   st_done: 'Tamamlandı', st_current: 'Devam ediyor', st_next: 'Planlandı', sent: 'Gönderildi – e-posta yolda.', mailFail: 'Kaydedildi ama e-posta gönderilemedi:',
   fields: { fabric: 'Kumaş', color: 'Renk', qty: 'Adet', dims: 'Ölçüler', legs: 'Ayaklar', delivery: 'Teslimat / adres', other: 'Diğer' },
   setup: 'Test portalı henüz tam kurulmadı:', setupMail: 'E-posta gönderimi (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Veritabanı (Upstash)', setupAcc: 'Test hesapları (KLANT_EMAIL / ZIMAS_EMAIL)',
-  demo: 'Girişsiz demoya git'
+  demo: 'Girişsiz demoya git',
+  shop: 'Yeni sipariş', reorder: 'Tekrar sipariş ver', back: '← Siparişlerime dön', shopT: 'Yeni sipariş', shopX: '2026 koleksiyonundan model seçin. Ödemeden sonra sipariş doğrudan Kayseri’deki ZİMAS’a ulaşır.',
+  add: 'Ekle', added: 'Sepette', cart: 'Sepetiniz', cartEmpty: 'Henüz model seçilmedi. Soldan “Ekle”ye tıklayın.', perUnit: 'adet başı', perSet: 'takım başı', remove: 'Kaldır',
+  total: 'Toplam', testPrice: 'Test fiyatları (hayali)', toPay: 'Ödemeye geç', payT: 'Ödeme', company: 'Firma', method: 'Ödeme şekli', methods: { card: 'Kredi kartı', sepa: 'SEPA havale', paypal: 'PayPal' },
+  confirm: 'Modelleri, adetleri, kumaşı, rengi ve ölçüleri kontrol ettim. Sipariş doğrudan üretime gider.', payB: 'şimdi öde (test)', payNote: 'Test ortamı: gerçek para çekilmez ve kart bilgisi istenmez.',
+  doneT: 'Teşekkürler – sipariş alındı', doneX: 'Ödeme (test olarak) yapıldı ve ZİMAS siparişinizi aldı. Onay e-postası yolda.', toOrder: 'Siparişi görüntüle',
+  paidL: 'Ödendi (test)', paidVia: 'ile', ordered: 'Sipariş müşteri portalından verildi ve ödendi.'
 },
 en: {
   title: 'Test portal', sub: 'Real login, real orders and real emails – for testing the customer portal.',
@@ -77,7 +78,13 @@ en: {
   st_done: 'Done', st_current: 'In progress', st_next: 'Planned', sent: 'Sent – the email is on its way.', mailFail: 'Saved, but the email could not be sent:',
   fields: { fabric: 'Fabric', color: 'Colour', qty: 'Quantity', dims: 'Dimensions', legs: 'Legs', delivery: 'Delivery / address', other: 'Other' },
   setup: 'The test portal is not fully set up yet:', setupMail: 'Email sending (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Database (Upstash)', setupAcc: 'Test accounts (KLANT_EMAIL / ZIMAS_EMAIL)',
-  demo: 'Go to the demo without login'
+  demo: 'Go to the demo without login',
+  shop: 'New order', reorder: 'Order again', back: '← Back to my orders', shopT: 'New order', shopX: 'Choose models from the 2026 collection. After payment the order goes straight to ZİMAS in Kayseri.',
+  add: 'Add', added: 'In cart', cart: 'Your cart', cartEmpty: 'No models chosen yet. Click “Add” on the left.', perUnit: 'per piece', perSet: 'per set', remove: 'Remove',
+  total: 'Total', testPrice: 'Test prices (fictional)', toPay: 'Go to checkout', payT: 'Payment', company: 'Company', method: 'Payment method', methods: { card: 'Credit card', sepa: 'SEPA transfer', paypal: 'PayPal' },
+  confirm: 'I have checked models, quantities, fabric, colour and dimensions. The order goes straight into production.', payB: 'pay now (test)', payNote: 'Test environment: no real money is charged and no card details are requested.',
+  doneT: 'Thank you – order received', doneX: 'The (test) payment is complete and ZİMAS has received your order. A confirmation email is on its way.', toOrder: 'View order',
+  paidL: 'Paid (test)', paidVia: 'via', ordered: 'Order placed and paid via the customer portal.'
 }
 };
 /* beheer (Zimas): Turks of Engels */
@@ -85,18 +92,18 @@ var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Adımı tamamla', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamla ve müşteriye e-posta gönder', back: '← Bir adım geri (e-posta yok)',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Mümkün', ansNo: 'Mümkün değil', ansText: 'Yanıt', ansCost: 'Ek ücret (örn. €120)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü' },
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
   nextT: 'Complete this step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Complete and email the customer', back: '← One step back (no email)',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Possible', ansNo: 'Not possible', ansText: 'Reply', ansCost: 'Extra cost (e.g. €120)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view' }
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid' }
 };
 
 /* ---------------- state ---------------- */
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
 var lang = q || ls('zimasPortal.lang') || 'de'; if (q) ls('zimasPortal.lang', q);
-var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ cat: 0, qty: 4, color: '', extra: '' }] };
+var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
@@ -167,7 +174,7 @@ function msgsHTML(o) {
   return '<ul class="msgs">' + o.msgs.slice().reverse().map(function (m) {
     var me = (S.user.role === 'zimas') === (m.from === 'zimas');
     var who = m.from === 'zimas' ? t('zimas') : (S.user.role === 'zimas' ? esc(o.customerName) : t('you'));
-    var body = m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
+    var body = m.auto === 'ordered' ? t('ordered') : m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
     var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
     return '<li class="msg ' + (me ? 'me' : 'them') + '"><div class="m-head"><span class="m-from">' + who + '</span><span class="m-date">' + fmtT(m.at) + '</span>' + tag + '</div><p>' + body + '</p></li>';
   }).join('') + '</ul>';
@@ -184,23 +191,25 @@ function orderCards(list) {
     var badge = o.needsApproval ? '<span class="badge warn">' + t('apT').split(' ').slice(0, 2).join(' ') + '</span>' : '<span class="badge">' + (o.cur >= N ? t('delivered') : stepName(o.cur)) + '</span>';
     var open = o.msgs.filter(function (m) { return m.kind === 'change' && m.status === 'pending'; }).length;
     if (S.user.role === 'zimas' && open) badge += ' <span class="badge warn">' + open + ' ' + t('change') + '</span>';
-    return '<button type="button" class="o-card' + (o.id === S.sel ? ' on' : '') + '" data-order="' + o.id + '"><img src="' + esc(o.img || IMG + 'cover.webp') + '" alt="" loading="lazy"><span class="o-meta"><span class="o-id">' + o.id + '</span><strong>' + esc(o.model) + '</strong><span class="o-sub">' + o.sets + ' ' + t('sets') + ' · ' + fmt(o.load) + '</span><span class="o-bar"><i style="width:' + pct + '%"></i></span>' + badge + '</span></button>';
+    return '<button type="button" class="o-card' + (o.id === S.sel ? ' on' : '') + '" data-order="' + o.id + '"><img src="' + esc(o.img || IMG + 'cover.webp') + '" alt="" loading="lazy"><span class="o-meta"><span class="o-id">' + o.id + '</span>' + (S.user.role === 'zimas' ? '<span class="o-co">' + esc(o.customerName) + '</span>' : '') + '<strong>' + esc(o.model) + '</strong><span class="o-sub">' + o.sets + ' ' + t('sets') + ' · ' + fmt(o.load) + '</span><span class="o-bar"><i style="width:' + pct + '%"></i></span>' + badge + '</span></button>';
   }).join('');
 }
 
 function viewCustomer() {
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
-  if (!o) return head(t('roleK')) + '<section class="wrap"><div class="inner"><div class="p-card">' + t('none') + '</div></div></section>';
+  var shopBtn = '<section class="wrap"><div class="inner"><p><button type="button" class="btn fill" data-act="vshop">+ ' + t('shop') + '</button></p></div></section>';
+  if (!o) return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner"><div class="p-card">' + t('none') + '</div></div></section>';
   S.sel = o.id;
   var i = S.selStep == null ? Math.min(o.cur, N - 1) : S.selStep;
   var open = Object.keys(FIELDS).filter(function (f) { return o.cur < FIELDS[f]; });
   var approve = o.needsApproval
     ? '<form class="ap-box" id="approveForm"><h3>' + t('apT') + '</h3><p>' + t('apX') + '</p>' + specHTML(o) + '<label class="ap-check"><input type="checkbox" required> <span>' + t('apC') + '</span></label><button class="btn fill" type="submit" disabled>' + t('apB') + '</button></form>'
-    : '<details class="jr-all"><summary>' + t('model') + ' / ' + t('fabric') + '</summary>' + specHTML(o) + '<p class="ap-ok">✓ ' + t('apDone') + ' ' + fmt(o.approvedOn) + '</p></details>';
+    : '<div style="margin-top:22px">' + specHTML(o) + '<p class="ap-ok">✓ ' + t('apDone') + ' ' + fmt(o.approvedOn) + '</p></div>';
   var change = open.length
     ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3>' + ((o.items || []).length > 1 ? '<label>' + t('item') + '<select name="item"><option value="">' + t('allItems') + '</option>' + o.items.map(function (it, n) { return '<option value="' + n + '">' + esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty + '</option>'; }).join('') + '</select></label>' : '') + '<label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
-  return head(t('roleK')) + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) +
+  return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) + payLine(o) +
+    '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
     (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') +
     '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
     '<div class="t-cols">' + change + '<form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form></div>' + msgsHTML(o) +
@@ -210,14 +219,11 @@ function viewCustomer() {
 function viewZimas() {
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
   if (o) S.sel = o.id;
-  var opts = function (sel) {
-    return ['sofa', 'corner', 'chair'].map(function (ty) {
-      return '<optgroup label="' + TYPE[ty][lang === 'tr' ? 'tr' : 'en'] + '">' + CAT.map(function (c, i) { return c[4] === ty ? '<option value="' + i + '"' + (i === +sel ? ' selected' : '') + '>' + c[0] + ' · ' + c[2] + '</option>' : ''; }).join('') + '</optgroup>';
-    }).join('');
-  };
   var lines = S.draft.map(function (d, i) {
+    var c = catBy(d.id) || { img: IMG + 'cover.webp', name: '…', type: 'sofa', fabric: '' };
     return '<div class="t-line"><div class="t-line-h"><b>' + (i + 1) + '.</b>' + (S.draft.length > 1 ? '<button type="button" class="linkbtn" data-act="rmline" data-i="' + i + '">' + a('rm') + '</button>' : '') + '</div>' +
-      '<label>' + a('mdl') + '<select data-di="' + i + '" data-k="cat">' + opts(d.cat) + '</select></label>' +
+      '<div class="t-prev"><img src="' + c.img + '" alt=""><div><strong>' + c.name + '</strong><span>' + typeName(c.type) + ' · ' + c.fabric + '</span></div></div>' +
+      '<label>' + a('mdl') + '<select data-di="' + i + '" data-k="id">' + modelOptions(d.id) + '</select></label>' +
       '<div class="t-row"><label>' + a('setsN') + '<input type="number" min="1" max="999" data-di="' + i + '" data-k="qty" value="' + d.qty + '"></label><label>' + t('color') + '<input data-di="' + i + '" data-k="color" value="' + esc(d.color) + '" placeholder="Sand"></label></div>' +
       '<label>' + t('extra') + '<input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div>';
   }).join('');
@@ -240,9 +246,9 @@ function viewZimas() {
       return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
         '<label>' + a('ansText') + '<input name="text"></label><label>' + a('ansCost') + '<input name="cost"></label><button class="btn fill" type="submit">' + a('ansB') + '</button></form>';
     }).join('') : '<p class="p-hint">' + a('noCh') + '</p>') + '</div>';
-    main = '<div class="d-main">' + orderHead(o) + '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div>' +
+    main = '<div class="d-main"><p class="z-kick">' + a('custL') + ' · ' + o.id + (o.source === 'portal' ? ' · <span class="badge ok">' + a('viaPortal') + '</span>' : '') + '</p><h2 class="z-company">' + esc(o.customerName) + '</h2>' + orderHead(o) + payLine(o) + specHTML(o) + '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div>' +
       '<div class="t-cols">' + next + '<div>' + ch + plan + '</div></div>' +
-      '<details class="jr-all"><summary>' + t('model') + ' / ' + t('fabric') + '</summary>' + specHTML(o) + '</details>' +
+
       '<div class="t-cols"><form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form><div></div></div>' + msgsHTML(o) +
       '<p style="margin-top:26px"><button type="button" class="linkbtn" data-act="delete">' + a('del') + '</button></p></div>';
   } else main = '<div class="d-main"><p>' + a('empty') + '</p></div>';
@@ -251,9 +257,54 @@ function viewZimas() {
   return head(t('roleZ')) + '<section class="wrap"><div class="inner d-grid">' + side + main + '</div></section>' + log;
 }
 
+/* ---------------- winkel (klant bestelt zelf) ---------------- */
+function cartTotal() { return S.cart.reduce(function (n, l) { return n + catBy(l.id).price * l.qty; }, 0); }
+function cartHTML(checkout) {
+  if (!S.cart.length) return '<p class="p-hint">' + t('cartEmpty') + '</p>';
+  return '<div class="c-lines">' + S.cart.map(function (l, i) {
+    var c = catBy(l.id);
+    return '<div class="c-line"><img src="' + c.img + '" alt=""><div class="c-body"><div class="c-top"><strong>' + c.name + '</strong><span class="t-type">' + typeName(c.type) + '</span><b class="c-sum">' + eur(c.price * l.qty) + '</b></div>' +
+      '<p class="o-sub">' + t('fabric') + ': ' + c.fabric + ' · ' + eur(c.price) + ' ' + (c.type === 'sofa' ? t('perSet') : t('perUnit')) + '</p>' +
+      (checkout ? '<p><b>' + l.qty + ' ×</b>' + (l.color ? ' · ' + t('color') + ': ' + esc(l.color) : '') + (l.extra ? ' · ' + t('extra') + ': ' + esc(l.extra) : '') + '</p>' :
+      '<div class="t-row c-in"><label>' + t('qty') + '<input type="number" min="1" max="999" data-ci="' + i + '" data-k="qty" value="' + l.qty + '"></label><label>' + t('color') + '<input data-ci="' + i + '" data-k="color" value="' + esc(l.color) + '"></label></div>' +
+      '<label class="c-in">' + t('extra') + '<input data-ci="' + i + '" data-k="extra" value="' + esc(l.extra) + '" placeholder="+20 cm …"></label><button type="button" class="linkbtn" data-act="rmcart" data-i="' + i + '">' + t('remove') + '</button>') +
+      '</div></div>';
+  }).join('') + '</div><p class="c-total"><span>' + t('total') + '</span><b>' + eur(cartTotal()) + '</b></p><p class="p-hint">' + t('testPrice') + '</p>';
+}
+function viewShop() {
+  var tabs = ['sofa', 'corner', 'chair'].map(function (ty) { return '<button type="button" class="tab' + (S.shopType === ty ? ' on' : '') + '" data-act="shoptype" data-ty="' + ty + '">' + typeName(ty) + '</button>'; }).join('');
+  var grid = CAT.filter(function (c) { return c.type === S.shopType; }).map(function (c) {
+    var inCart = S.cart.some(function (l) { return l.id === c.id; });
+    return '<div class="s-card"><button type="button" class="s-img" data-photo="' + c.img + '"><img src="' + c.img + '" alt="' + esc(c.name) + '" loading="lazy"></button><div class="s-body"><h3>' + c.name + '</h3><span class="t-type">' + typeName(c.type) + '</span>' +
+      '<p class="o-sub">' + t('fabric') + ': ' + c.fabric + (c.pieces.length ? '<br>' + c.pieces.map(function (p) { return (t('pieces')[p[0]] || p[0]) + ' ' + p[1]; }).join(' · ') : '') + '</p>' +
+      '<div class="s-foot"><b>' + eur(c.price) + '</b><button type="button" class="btn' + (inCart ? '' : ' fill') + '" data-act="addcart" data-id="' + c.id + '">' + (inCart ? '✓ ' + t('added') : '+ ' + t('add')) + '</button></div></div></div>';
+  }).join('');
+  return head(t('shopT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p><p class="lead" style="margin:10px 0 18px">' + t('shopX') + '</p></div></section>' +
+    '<section class="wrap"><div class="inner s-grid"><div><div class="tabs" role="tablist">' + tabs + '</div><div class="s-cards">' + grid + '</div></div>' +
+    '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
+}
+function viewCheckout() {
+  var prev = S.orders[0] ? S.orders[0].customerName : '';
+  var m = ['card', 'sepa', 'paypal'].map(function (k) { return '<label class="pay-opt' + (S.pay === k ? ' on' : '') + '"><input type="radio" name="method" value="' + k + '"' + (S.pay === k ? ' checked' : '') + '> ' + t('methods')[k] + '</label>'; }).join('');
+  return head(t('payT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vshop">← ' + t('shop') + '</button></p></div></section>' +
+    '<section class="wrap"><div class="inner s-grid"><div class="p-card"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(true) + '</div>' +
+    '<form class="p-card t-form s-cart" id="payForm"><h3>' + t('payT') + '</h3><label>' + t('company') + '<input name="company" value="' + esc(prev) + '" required></label>' +
+    '<p class="t-lbl">' + t('method') + '</p><div class="pay-opts">' + m + '</div>' +
+    '<label class="ap-check"><input type="checkbox" name="confirm" required> <span>' + t('confirm') + '</span></label>' +
+    '<button class="btn fill" type="submit" style="width:100%">' + eur(cartTotal()) + ' ' + t('payB') + '</button><p class="p-hint">' + t('payNote') + '</p></form></div></section>';
+}
+function viewDone() {
+  var o = S.done;
+  return head(t('doneT')) + '<section class="wrap"><div class="inner"><div class="p-card done-card"><span class="done-ic">✓</span><h2>' + t('doneT') + '</h2><p class="lead">' + t('doneX') + '</p>' +
+    '<p class="o-sub">' + o.id + ' · ' + eur(o.total) + ' · ' + t('methods')[o.payment.method] + ' · ' + o.payment.ref + '</p>' + specHTML(o) +
+    '<button type="button" class="btn fill" data-act="vorder" data-id="' + o.id + '">' + t('toOrder') + ' →</button></div></div></section>';
+}
+function payLine(o) { return o.payment ? '<p class="pay-line">✓ ' + t('paidL') + ': <b>' + eur(o.payment.amount) + '</b> ' + t('paidVia') + ' ' + t('methods')[o.payment.method] + ' · ' + esc(o.payment.ref) + '</p>' : ''; }
+
 function render() {
   applyStatic();
   if (!S.user) { app.innerHTML = viewLogin(); return; }
+  if (S.user.role !== 'zimas' && S.view !== 'orders') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : viewDone(); return; }
   app.innerHTML = S.user.role === 'zimas' ? viewZimas() : viewCustomer();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0];
   var el = document.getElementById('jrLive');
@@ -274,7 +325,7 @@ function act(body) {
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-lang],[data-act],[data-order],[data-photo],[data-pick]');
+  var el = e.target.closest('[data-act],[data-lang],[data-order],[data-photo],[data-pick]');
   if (!el) { if (e.target.id === 'lightbox') closeLb(); return; }
   if (el.dataset.lang) { lang = el.dataset.lang; ls('zimasPortal.lang', lang); render(); return; }
   if (el.dataset.order) { S.sel = el.dataset.order; S.selStep = null; history.replaceState(null, '', '#' + S.sel); render(); return; }
@@ -285,16 +336,26 @@ document.addEventListener('click', function (e) {
   else if (x === 'restart') { S.stage = 'email'; S.note = ''; render(); }
   else if (x === 'close') closeLb();
   else if (x === 'back') act({ id: S.sel, action: 'back' });
-  else if (x === 'addline') { keepCust(); S.draft.push({ cat: 0, qty: 1, color: '', extra: '' }); render(); }
+  else if (x === 'vshop') { S.view = 'shop'; render(); scrollTo(0, 0); }
+  else if (x === 'vorders') { S.view = 'orders'; render(); scrollTo(0, 0); }
+  else if (x === 'checkout') { S.view = 'checkout'; render(); scrollTo(0, 0); }
+  else if (x === 'shoptype') { S.shopType = el.dataset.ty; render(); }
+  else if (x === 'addcart') { var ex = S.cart.filter(function (l) { return l.id === el.dataset.id; })[0]; if (ex) ex.qty += 1; else S.cart.push({ id: el.dataset.id, qty: 1, color: '', extra: '' }); render(); }
+  else if (x === 'rmcart') { S.cart.splice(+el.dataset.i, 1); render(); }
+  else if (x === 'reorder') { var ro = S.orders.filter(function (y) { return y.id === S.sel; })[0]; S.cart = ((ro && ro.items) || []).map(function (i) { return { id: i.id || 'sofa-rolex', qty: i.qty, color: i.color || '', extra: i.extra || '' }; }); S.view = 'shop'; render(); scrollTo(0, 0); }
+  else if (x === 'vorder') { S.sel = el.dataset.id; S.view = 'orders'; S.cart = []; render(); scrollTo(0, 0); }
+  else if (x === 'addline') { keepCust(); S.draft.push({ id: 'sofa-rolex', qty: 1, color: '', extra: '' }); render(); }
   else if (x === 'rmline') { keepCust(); S.draft.splice(+el.dataset.i, 1); render(); }
   else if (x === 'delete') { if (confirmDelete()) act({ id: S.sel, action: 'delete' }).then(function () { S.sel = null; }); }
 });
 function keepCust() { var c = document.querySelector('#createForm [name=customerName]'); if (c) S.custName = c.value; }
-document.addEventListener('input', function (e) { var d = e.target.dataset; if (d && d.di != null) S.draft[+d.di][d.k] = d.k === 'qty' || d.k === 'cat' ? +e.target.value : e.target.value; });
-document.addEventListener('change', function (e) { var d = e.target.dataset; if (d && d.di != null) S.draft[+d.di][d.k] = d.k === 'qty' || d.k === 'cat' ? +e.target.value : e.target.value; });
+function setDraft(e) { var d = e.target.dataset; if (d && d.di != null) { S.draft[+d.di][d.k] = d.k === 'qty' ? +e.target.value : e.target.value; if (d.k === 'id' && e.type === 'change') { keepCust(); render(); } } }
+function setCart(e) { var d = e.target.dataset; if (d && d.ci != null && S.cart[+d.ci]) { S.cart[+d.ci][d.k] = d.k === 'qty' ? Math.max(1, +e.target.value || 1) : e.target.value; if (d.k === 'qty' && e.type === 'change') render(); } }
+document.addEventListener('input', function (e) { setDraft(e); setCart(e); });
+document.addEventListener('change', function (e) { setDraft(e); setCart(e); });
 function closeLb() { var lb = document.getElementById('lightbox'); lb.hidden = true; lb.innerHTML = ''; }
 function confirmDelete() { return window.confirm(a('delQ')); }
-document.addEventListener('change', function (e) { var f = e.target.closest('#approveForm'); if (f) f.querySelector('button').disabled = !f.querySelector('input').checked; });
+document.addEventListener('change', function (e) { if (e.target.name === 'method') { S.pay = e.target.value; document.querySelectorAll('.pay-opt').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); } var f = e.target.closest('#approveForm'); if (f) f.querySelector('button').disabled = !f.querySelector('input').checked; });
 document.addEventListener('submit', function (e) {
   var f = e.target; e.preventDefault();
   if (f.id === 'loginForm') {
@@ -311,6 +372,12 @@ document.addEventListener('submit', function (e) {
         if (r.user) { S.user = r.user; S.note = ''; load().then(render); } else { S.note = t('wrong'); render(); }
       });
     }
+  } else if (f.id === 'payForm') {
+    if (S.busy || !S.cart.length) return; S.busy = true;
+    api('/api/orders', { customerName: f.company.value, lang: lang, method: (f.querySelector('[name=method]:checked') || {}).value || 'card', confirm: f.confirm.checked, items: S.cart }).then(function (r) {
+      S.busy = false; if (r.error) { toast(r.message || r.error); return; }
+      S.done = r.order; S.sel = r.order.id; S.cart = []; S.view = 'done'; mailToast(r); load().then(function () { render(); scrollTo(0, 0); });
+    });
   } else if (f.id === 'approveForm') act({ id: S.sel, action: 'approve' });
   else if (f.id === 'changeForm') act({ id: S.sel, action: 'change', field: f.field.value, text: f.text.value, item: f.item ? f.item.value : '' });
   else if (f.id === 'msgForm') act({ id: S.sel, action: 'message', text: f.text.value });
@@ -319,15 +386,16 @@ document.addEventListener('submit', function (e) {
   else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (f.querySelector('[name=decision]:checked') || {}).value, text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
     if (S.busy) return; S.busy = true;
-    api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, items: S.draft.map(catItem) }).then(function (r) {
+    api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, extra: d.extra }; }) }).then(function (r) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
-      S.sel = r.order.id; S.draft = [{ cat: 0, qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
+      S.sel = r.order.id; S.draft = [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
     });
   }
 });
 
 /* ---------------- start ---------------- */
 render();
+api('/api/catalog').then(function (r) { CAT = r.catalog || []; render(); });
 api('/api/auth').then(function (r) {
   S.cfg = r.configured || null; S.user = r.user || null;
   return S.user ? load() : null;
@@ -335,6 +403,6 @@ api('/api/auth').then(function (r) {
 /* elke 20 s verversen, zodat wijzigingen van de andere kant zichtbaar worden */
 setInterval(function () {
   var busyInput = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-  if (S.user && !busyInput && document.visibilityState === 'visible') load().then(render);
+  if (S.user && !busyInput && S.view === 'orders' && document.visibilityState === 'visible') load().then(render);
 }, 20000);
 })();
