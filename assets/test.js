@@ -25,7 +25,7 @@ de: {
   email: 'E-Mail-Adresse', sendCode: 'Code per E-Mail senden', code: 'Code aus der E-Mail', verify: 'Anmelden', codeSent: 'Wenn diese Adresse ein Testkonto ist, wurde ein Code gesendet. Prüfen Sie Ihr Postfach (auch Spam).',
   wrong: 'Code ist falsch oder abgelaufen.', wait: 'Bitte warten Sie kurz, bevor Sie einen neuen Code anfordern.', other: 'Andere E-Mail-Adresse', logout: 'Abmelden',
   roleK: 'Kunde', roleZ: 'ZİMAS (Verwaltung)', orders: 'Ihre Bestellungen', none: 'Noch keine Bestellungen. Sobald ZİMAS eine Bestellung anlegt, erhalten Sie eine E-Mail.',
-  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert',
+  sets: 'Garnituren', load: 'Geplante Verladung', deliver: 'Lieferung (geschätzt)', week: 'KW', step: 'Schritt', of: 'von', delivered: 'Geliefert', delivOn: 'Geliefert am', delivX: 'Wir hoffen, Sie haben viel Freude an Ihren Möbeln.', revT: 'Wie zufrieden sind Sie?', revPh: 'Erzählen Sie uns mehr (optional)', revB: 'Bewertung senden', revThanks: 'Vielen Dank für Ihre Bewertung!', revEdit: 'Bewertung ändern', revPick: 'Bitte wählen Sie 1 bis 5 Sterne.', revNone: 'Noch keine Bewertung', revL: 'Bewertung',
   apT: 'Bitte geben Sie Ihre Bestellung frei', apX: 'Prüfen Sie Maße, Stoff und Farbe. Erst nach Ihrer Freigabe beginnt die Produktion.', apC: 'Ich habe alles geprüft und gebe die Bestellung für die Produktion frei.', apB: 'Freigeben', apDone: 'Freigegeben am',
   model: 'Modell', fabric: 'Stoffcode', color: 'Farbe', legs: 'Füße', extra: 'Sonderwunsch', piece: 'Teil', qty: 'Anzahl', size: 'Maße (cm)', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel', corner: 'Ecksofa' }, item: 'Betrifft Modell', allItems: 'Ganze Bestellung',
   chT: 'Änderung anfragen', chField: 'Was möchten Sie ändern?', chText: 'Beschreibung', chB: 'Anfrage senden', chNone: 'Keine Änderungen mehr möglich.', lockFrom: 'Ab hier nicht mehr änderbar:',
@@ -47,7 +47,7 @@ tr: {
   email: 'E-posta adresi', sendCode: 'Kodu e-postayla gönder', code: 'E-postadaki kod', verify: 'Giriş yap', codeSent: 'Bu adres bir test hesabıysa kod gönderildi. Gelen kutunuzu (ve spam klasörünü) kontrol edin.',
   wrong: 'Kod hatalı veya süresi dolmuş.', wait: 'Yeni kod istemeden önce biraz bekleyin.', other: 'Başka e-posta adresi', logout: 'Çıkış',
   roleK: 'Müşteri', roleZ: 'ZİMAS (yönetim)', orders: 'Siparişleriniz', none: 'Henüz sipariş yok. ZİMAS bir sipariş oluşturduğunda e-posta alırsınız.',
-  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi',
+  sets: 'takım', load: 'Planlanan yükleme', deliver: 'Teslimat (tahmini)', week: 'Hafta', step: 'Adım', of: '/', delivered: 'Teslim edildi', delivOn: 'Teslim tarihi', delivX: 'Mobilyalarınızı keyifle kullanmanızı dileriz.', revT: 'Memnun kaldınız mı?', revPh: 'Biraz daha anlatın (isteğe bağlı)', revB: 'Değerlendirmeyi gönder', revThanks: 'Değerlendirmeniz için teşekkürler!', revEdit: 'Değerlendirmeyi düzenle', revPick: 'Lütfen 1 ile 5 arasında yıldız seçin.', revNone: 'Henüz değerlendirme yok', revL: 'Değerlendirme',
   apT: 'Lütfen siparişinizi onaylayın', apX: 'Ölçü, kumaş ve rengi kontrol edin. Üretim ancak onayınızdan sonra başlar.', apC: 'Her şeyi kontrol ettim ve siparişi üretim için onaylıyorum.', apB: 'Onayla', apDone: 'Onay tarihi',
   model: 'Model', fabric: 'Kumaş kodu', color: 'Renk', legs: 'Ayaklar', extra: 'Özel istek', piece: 'Parça', qty: 'Adet', size: 'Ölçü (cm)', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer', corner: 'Köşe takımı' }, item: 'İlgili model', allItems: 'Tüm sipariş',
   chT: 'Değişiklik talep et', chField: 'Neyi değiştirmek istiyorsunuz?', chText: 'Açıklama', chB: 'Talebi gönder', chNone: 'Artık değişiklik yapılamaz.', lockFrom: 'Bu adımdan itibaren değiştirilemez:',
@@ -69,7 +69,7 @@ en: {
   email: 'Email address', sendCode: 'Email me a code', code: 'Code from the email', verify: 'Sign in', codeSent: 'If this address is a test account, a code has been sent. Check your inbox (and spam).',
   wrong: 'Code is wrong or expired.', wait: 'Please wait a moment before requesting a new code.', other: 'Use another email address', logout: 'Sign out',
   roleK: 'Customer', roleZ: 'ZİMAS (admin)', orders: 'Your orders', none: 'No orders yet. You will get an email as soon as ZİMAS creates one.',
-  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered',
+  sets: 'sets', load: 'Planned loading', deliver: 'Delivery (estimated)', week: 'Week', step: 'Step', of: 'of', delivered: 'Delivered', delivOn: 'Delivered on', delivX: 'We hope you enjoy your new furniture.', revT: 'How did we do?', revPh: 'Tell us more (optional)', revB: 'Send review', revThanks: 'Thank you for your review!', revEdit: 'Edit review', revPick: 'Please choose 1 to 5 stars.', revNone: 'No review yet', revL: 'Review',
   apT: 'Please approve your order', apX: 'Check dimensions, fabric and colour. Production only starts after your approval.', apC: 'I have checked everything and approve the order for production.', apB: 'Approve', apDone: 'Approved on',
   model: 'Model', fabric: 'Fabric code', color: 'Colour', legs: 'Legs', extra: 'Custom request', piece: 'Piece', qty: 'Qty', size: 'Size (cm)', pieces: { triple: '3-seater', double: '2-seater', arm: 'Armchair', corner: 'Corner sofa' }, item: 'Concerns model', allItems: 'Whole order',
   chT: 'Request a change', chField: 'What would you like to change?', chText: 'Description', chB: 'Send request', chNone: 'No more changes possible.', lockFrom: 'From here on no longer changeable:',
@@ -108,6 +108,9 @@ var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
 var qSend = /[?&]send=1/.test(location.search);
 var qPay = (location.search.match(/[?&]pay=([\w-]+)/) || [])[1];
+var qRev = (location.search.match(/[?&]review=([\w-]+)/) || [])[1];
+var qStars = parseInt((location.search.match(/[?&]stars=([1-5])/) || [])[1], 10) || 0;
+if (qRev) { S.sel = qRev; S.revStars = qStars; S.revOpen = true; }
 if (/[?&]expired=1/.test(location.search)) S.note = { de: 'Der Link ist abgelaufen – bitte melden Sie sich mit einem Code an.', tr: 'Bağlantının süresi doldu – lütfen kodla giriş yapın.', en: 'This link has expired – please sign in with a code.' }[lang];
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
@@ -207,6 +210,19 @@ function orderCards(list) {
   }).join('');
 }
 
+function starsHTML(n) { var h = ''; for (var i = 1; i <= 5; i++) h += '<span class="' + (i <= n ? 'on' : '') + '">★</span>'; return '<span class="stars-ro">' + h + '</span>'; }
+function delivBox(o) {
+  if (o.cur < N) return '';
+  var d = (o.dates || [])[N - 1];
+  var rev;
+  if (o.review && !S.revOpen) rev = '<div class="dv-rev">' + starsHTML(o.review.stars) + (o.review.text ? '<p>“' + esc(o.review.text) + '”</p>' : '') + '<p class="p-hint">' + t('revThanks') + ' <button type="button" class="linkbtn" data-act="revedit">' + t('revEdit') + '</button></p></div>';
+  else {
+    var cur = S.revStars || (o.review && o.review.stars) || 0, btns = '';
+    for (var i = 1; i <= 5; i++) btns += '<button type="button" class="star' + (i <= cur ? ' on' : '') + '" data-act="star" data-n="' + i + '" aria-label="' + i + '">★</button>';
+    rev = '<form class="dv-rev" id="reviewForm"><h3>' + t('revT') + '</h3><div class="stars">' + btns + '</div><textarea name="text" rows="3" placeholder="' + t('revPh') + '">' + esc(S.revText != null ? S.revText : (o.review && o.review.text) || '') + '</textarea><button class="btn fill" type="submit">' + t('revB') + '</button></form>';
+  }
+  return '<div class="dv-box" id="delivBox"><div class="dv-top"><span class="dv-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><strong>' + t('delivered') + '</strong><span>' + (d ? t('delivOn') + ' ' + fmt(d) + ' · ' : '') + t('delivX') + '</span></div></div>' + rev + '</div>';
+}
 function viewCustomer() {
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
   var shopBtn = '<section class="wrap"><div class="inner"><p><button type="button" class="btn fill" data-act="vshop">+ ' + t('shop') + '</button></p></div></section>';
@@ -222,6 +238,7 @@ function viewCustomer() {
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
   return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) + payLine(o) +
     (!o.payment ? '<div class="b-pay due"><div><strong>' + t('due') + ': ' + eur(orderTotal(o)) + '</strong><span>' + (o.payReq ? t('dueX') : t('dueOpen')) + '</span></div><button type="button" class="btn fill" data-act="paynow" data-id="' + o.id + '">' + t('payNow') + '</button></div>' : '') +
+    delivBox(o) +
     '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
     (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') +
     '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
@@ -266,6 +283,7 @@ function zOrder(o) {
       '<button class="btn fill b-done" type="submit">' + a('doneTo') + ' ' + (o.cur + 1 < N ? stepName(o.cur + 1) : a('finished')) + '</button></div>' +
       '<div class="b-small"><label class="linkbtn"><input type="file" accept="image/*" multiple hidden id="upFile">' + a('addPhotos') + '</label><span>·</span><details class="b-demo"><summary class="linkbtn">' + a('samplesShort') + '</summary><div class="t-picks">' + picks + '</div></details><span>·</span><button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></div>') +
     '</form>';
+  if (done) card += '<div class="dv-box z"><div class="dv-top"><span class="dv-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><strong>' + a('finished') + '</strong><span>' + ((o.dates || [])[N - 1] ? t('delivOn') + ' ' + fmt(o.dates[N - 1]) : '') + '</span></div></div><div class="dv-rev"><span class="tracked">' + t('revL') + '</span>' + (o.review ? starsHTML(o.review.stars) + (o.review.text ? '<p>“' + esc(o.review.text) + '”</p>' : '') + '<p class="p-hint">' + fmtT(o.review.at) + '</p>' : '<p class="p-hint">' + t('revNone') + '</p>') + '</div></div>';
   /* actie nodig */
   var todo = '';
   if (o.needsApproval) todo += '<div class="z-todo wait">' + a('waiting') + '</div>';
@@ -413,6 +431,8 @@ document.addEventListener('click', function (e) {
       setTimeout(function () { S.paySent = null; render(); }, 6000);
     });
   }
+  else if (x === 'star') { var ta = document.querySelector('#reviewForm textarea'); if (ta) S.revText = ta.value; S.revStars = +el.dataset.n; render(); }
+  else if (x === 'revedit') { S.revOpen = true; S.revStars = 0; S.revText = null; render(); }
   else if (x === 'paynow') { S.view = 'payorder'; S.payId = el.dataset.id || S.sel; render(); scrollTo(0, 0); }
   else if (x === 'zorders') { S.view = 'orders'; render(); }
   else if (x === 'znew') { S.view = 'new'; render(); }
@@ -488,6 +508,11 @@ document.addEventListener('submit', function (e) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
       S.done = r.order; S.sel = r.order.id; S.cart = []; S.view = 'done'; mailToast(r); load().then(function () { render(); scrollTo(0, 0); });
     });
+  } else if (f.id === 'reviewForm') {
+    var stars = S.revStars || 0; var prev = (S.orders.filter(function (x) { return x.id === S.sel; })[0] || {}).review;
+    if (!stars && prev) stars = prev.stars;
+    if (!stars) { toast(t('revPick')); return; }
+    act({ id: S.sel, action: 'review', stars: stars, text: f.text.value }).then(function () { S.revOpen = false; S.revStars = 0; S.revText = null; toast(t('revThanks')); render(); });
   } else if (f.id === 'approveForm') act({ id: S.sel, action: 'approve' });
   else if (f.id === 'changeForm') act({ id: S.sel, action: 'change', field: f.field.value, text: f.text.value, item: f.item ? f.item.value : '' });
   else if (f.id === 'msgForm') act({ id: S.sel, action: 'message', text: f.text.value });
@@ -512,7 +537,7 @@ api('/api/auth').then(function (r) {
     try { history.replaceState(null, '', '/test?lang=' + lang); } catch (e) {}
     api('/api/auth', { action: 'request', email: S.email }).then(function (x) { S.stage = 'code'; S.note = x._status === 429 ? t('wait') : ''; render(); });
   }
-  return S.user ? load().then(function () { if (qPay && S.user.role !== 'zimas') { S.view = 'payorder'; S.payId = qPay; try { history.replaceState(null, '', '/test?lang=' + lang + '#' + qPay); } catch (e) {} } }) : null;
+  return S.user ? load().then(function () { if (qRev) { try { history.replaceState(null, '', '/test?lang=' + lang + '#' + qRev); } catch (e) {} setTimeout(function () { var b = document.getElementById('delivBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); } if (qPay && S.user.role !== 'zimas') { S.view = 'payorder'; S.payId = qPay; try { history.replaceState(null, '', '/test?lang=' + lang + '#' + qPay); } catch (e) {} } }) : null;
 }).then(render, function () { S.cfg = { db: false, mail: false }; render(); });
 /* elke 20 s verversen, zodat wijzigingen van de andere kant zichtbaar worden */
 setInterval(function () {

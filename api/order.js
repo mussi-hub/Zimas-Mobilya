@@ -122,6 +122,15 @@ module.exports = C.guard(async (req, res) => {
       await M.toCustomer(req, o, 'receipt');
       break;
     }
+    case 'review': {
+      if (zimas) return C.send(res, 403, { error: 'role' });
+      if (o.cur < N) return C.send(res, 400, { error: 'notdelivered' });
+      const stars = Math.max(1, Math.min(5, parseInt(b.stars, 10) || 0));
+      o.review = { stars, text: clean(b.text, 1000), at: now };
+      await C.saveOrder(o);
+      mail = await M.toZimas(req, o, 'review');
+      break;
+    }
     case 'delete': {
       if (!zimas) return C.send(res, 403, { error: 'role' });
       await C.db().del('order:' + o.id); await C.db().srem('orders', o.id);
