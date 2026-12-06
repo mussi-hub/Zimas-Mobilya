@@ -219,7 +219,7 @@ function delivBox(o) {
   else {
     var cur = S.revStars || (o.review && o.review.stars) || 0, btns = '';
     for (var i = 1; i <= 5; i++) btns += '<button type="button" class="star' + (i <= cur ? ' on' : '') + '" data-act="star" data-n="' + i + '" aria-label="' + i + '">★</button>';
-    rev = '<form class="dv-rev" id="reviewForm"><h3>' + t('revT') + '</h3><div class="stars">' + btns + '</div><textarea name="text" rows="3" placeholder="' + t('revPh') + '">' + esc(S.revText != null ? S.revText : (o.review && o.review.text) || '') + '</textarea><button class="btn fill" type="submit">' + t('revB') + '</button></form>';
+    rev = '<form class="dv-rev" id="reviewForm"><h3>' + t('revT') + '</h3><div class="stars">' + btns + '</div><textarea name="text" rows="3" placeholder="' + t('revPh') + '">' + esc(S.revText != null ? S.revText : (o.review && o.review.text) || '') + '</textarea><div class="rev-btns"><button class="btn fill" type="submit">' + t('revB') + '</button>' + (S.reviewUrl ? '<a class="btn g-rev" href="' + esc(S.reviewUrl) + '" target="_blank" rel="noopener">' + t('revG') + '</a>' : '') + '</div></form>';
   }
   return '<div class="dv-box" id="delivBox"><div class="dv-top"><span class="dv-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><strong>' + t('delivered') + '</strong><span>' + (d ? t('delivOn') + ' ' + fmt(d) + ' · ' : '') + t('delivX') + '</span></div></div>' + rev + '</div>';
 }
