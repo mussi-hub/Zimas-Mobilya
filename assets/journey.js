@@ -189,7 +189,7 @@ function render(el, o) {
 function auto() {
   document.querySelectorAll('[data-journey]').forEach(function (el) {
     var lang = el.dataset.lang || document.documentElement.lang || 'de', i = 0, timer;
-    var card = el.nextElementSibling && el.nextElementSibling.classList.contains('jr-card') ? el.nextElementSibling : null;
+    var box2 = el.closest('.pt-journey'), card = box2 ? box2.querySelector('.jr-card') : null;
     function show(n) {
       i = n;
       render(el, { lang: lang, selected: i, onSelect: function (k) { clearInterval(timer); show(k); } });
