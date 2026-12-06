@@ -444,3 +444,20 @@
 .up-add.up-cam:hover{background:var(--walnut)}
 .up-add svg{width:26px;height:26px}
 @media (max-width:620px){.up-th,.is-portal #app .up-add{width:calc(50% - 5px);height:96px}}
+
+/* productieroute op mobiel: verticale lijst */
+@media (max-width:700px){.jr{min-width:0}.jr-wrap{overflow:visible;margin:0}}
+.jr-list{list-style:none;margin:0;padding:0;position:relative}
+.jr-li{position:relative;display:flex;align-items:center;gap:14px;padding:8px 0;cursor:pointer}
+.jr-li:not(:last-child)::after{content:"";position:absolute;left:21px;top:52px;height:calc(100% - 44px);width:2px;background:var(--line)}
+.jr-li.done:not(:last-child)::after{background:var(--navy)}
+.jr-ld{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;color:var(--taupe);position:relative;z-index:1}
+.jr-ld svg{width:20px;height:20px}
+.jr-li.done .jr-ld{background:#1f8f55;border-color:#1f8f55;color:#fff}
+.jr-li.current .jr-ld{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 5px var(--mist)}
+.jr-li.sel:not(.current) .jr-ld{border-color:var(--navy);color:var(--navy)}
+.jr-lt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:var(--walnut)}
+.jr-lt b{font-weight:500}
+.jr-li.next .jr-lt{color:var(--taupe)}
+.jr-li.sel .jr-lt b{font-weight:600;color:var(--navy)}
+.jr-lt em{font-style:normal;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--navy);color:#fff}

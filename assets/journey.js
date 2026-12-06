@@ -150,9 +150,36 @@ function routeLine(cur) {
   return out;
 }
 
+/* smal scherm: verticale lijst in plaats van de brede isometrische route */
+var ICO = {
+  order: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>', cutting: '<path d="M3 17h18M6 17l6-10 6 10"/><circle cx="12" cy="13" r="2"/>',
+  frame: '<path d="M3 17h18M5 17V9h14v8M5 13h14"/>', upholstery: '<rect x="4" y="8" width="16" height="8" rx="3"/><path d="M8 8v8M16 8v8"/>',
+  assembly: '<path d="M14 4l6 6-9 9H5v-6z"/>', finished: '<path d="M4 15v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M3 15h18v3H3z"/>',
+  qc: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', ready: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+  transit: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'
+};
+function renderList(el, o, lang, cur, sel) {
+  var html = '<ol class="jr-list">' + KEYS.map(function (k, i) {
+    var state = cur == null ? 'all' : i < cur ? 'done' : i === cur ? 'current' : 'next';
+    var dot = state === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
+    return '<li class="jr-li ' + state + (sel === i ? ' sel' : '') + '" data-step="' + i + '" tabindex="0" role="button"><span class="jr-ld">' + dot + '</span><span class="jr-lt"><b>' + (i + 1) + '. ' + TXT[lang][k][0] + '</b>' +
+      (state === 'current' ? '<em>' + (o.here || HERE[lang]) + '</em>' : '') + '</span></li>';
+  }).join('') + '</ol>';
+  el.innerHTML = html;
+}
+
 function render(el, o) {
   o = o || {};
   var lang = TXT[o.lang] ? o.lang : 'de', cur = o.cur == null ? null : o.cur, sel = o.selected;
+  el._jr = o;
+  if ((el.parentNode ? el.parentNode.clientWidth : el.clientWidth) < 600) {
+    renderList(el, o, lang, cur, sel);
+    if (o.onSelect) {
+      var pk = function (ev) { var g = ev.target.closest('[data-step]'); if (g) o.onSelect(+g.dataset.step); };
+      el.onclick = pk; el.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pk(ev); } };
+    }
+    return;
+  }
   var body = ground() + routeLine(cur);
   var order = ST.map(function (s, i) { return i; }).sort(function (a, b) { return (ST[a][0] + ST[a][1]) - (ST[b][0] + ST[b][1]); });
   var labels = '';
@@ -201,5 +228,7 @@ function auto() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 
+/* bij draaien/verkleinen opnieuw tekenen */
+var rzT; addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { document.querySelectorAll('.jr').forEach(function (el) { if (el._jr) render(el, el._jr); }); }, 200); });
 window.ZJ = { KEYS: KEYS, TXT: TXT, render: render };
 })();
