@@ -440,16 +440,16 @@ function applyStatic() {
   document.querySelectorAll('.plang button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false'); });
   document.title = t('nav_portal') + ' | ZİMAS Mobilya';
   /* links naar de homepage en de echte site in de juiste taal */
-  var home = lang === 'tr' ? '/' : '/' + lang, LIVE = 'https://www.zimasmobilya.com';
-  var map = { hakkimizda: 'en-about', 'koltuk-takimlari': 'en-sofa-sets', 'kose-takimlari': 'en-corner-sofas', sandalyeler: 'en-chairs', iletisim: 'en-contact' };
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href'), m;
-    if (a.dataset.i18n === 'nav_home' || a.classList.contains('brand')) a.setAttribute('href', home);
-    else if ((m = h.match(/zimasmobilya\.com\/(en-)?([a-z-]+)$/))) {
-      var tr = m[1] ? Object.keys(map).filter(function (k) { return map[k] === 'en-' + m[2]; })[0] : m[2];
-      if (tr) a.setAttribute('href', LIVE + '/' + (lang === 'tr' ? tr : map[tr]));
-    }
-  });
+  var NAV = {
+    home: { tr: '/', en: '/en', de: '/de' },
+    about: { tr: '/hakkimizda', en: '/en/about', de: '/de/ueber-uns' },
+    sofas: { tr: '/koltuk-takimlari', en: '/en/sofa-sets', de: '/de/sofagarnituren' },
+    corner: { tr: '/kose-takimlari', en: '/en/corner-sofas', de: '/de/ecksofas' },
+    chairs: { tr: '/sandalyeler', en: '/en/chairs', de: '/de/stuehle' },
+    contact: { tr: '/iletisim', en: '/en/contact', de: '/de/kontakt' }
+  };
+  document.querySelectorAll('[data-nav]').forEach(function (a) { a.setAttribute('href', NAV[a.dataset.nav][lang]); });
+  document.querySelectorAll('[data-i18n="nav_home"], a.brand').forEach(function (a) { a.setAttribute('href', NAV.home[lang]); });
   try { history.replaceState(null, '', '/portal?lang=' + lang + location.hash); } catch (e) {}
 }
 function render() { applyStatic(); app.innerHTML = authed ? viewDashboard() : viewPublic(); }
