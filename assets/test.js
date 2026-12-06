@@ -111,6 +111,7 @@ var qPay = (location.search.match(/[?&]pay=([\w-]+)/) || [])[1];
 var qRev = (location.search.match(/[?&]review=([\w-]+)/) || [])[1];
 var qStars = parseInt((location.search.match(/[?&]stars=([1-5])/) || [])[1], 10) || 0;
 if (/[?&]view=customers/.test(location.search)) S.view = 'cust';
+if (/[?&]apply=1/.test(location.search)) S.stage = 'apply';
 if (qRev) { S.sel = qRev; S.revStars = qStars; S.revOpen = true; }
 if (/[?&]expired=1/.test(location.search)) S.note = { de: 'Der Link ist abgelaufen – bitte melden Sie sich mit einem Code an.', tr: 'Bağlantının süresi doldu – lütfen kodla giriş yapın.', en: 'This link has expired – please sign in with a code.' }[lang];
 function t(k) { return T[lang][k]; }

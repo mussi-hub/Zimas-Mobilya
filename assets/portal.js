@@ -322,7 +322,7 @@ function viewPublic() {
       '<div class="p-demo"><span class="tracked">' + t('l_demo') + '</span><button type="button" class="btn" data-act="demo">' + t('l_demoBtn') + '</button></div>' +
     '</form>' +
     '<div class="p-card p-new"><img src="' + IMG + 'about-armada.webp" alt="" loading="lazy"><div><h2>' + t('n_title') + '</h2><p>' + t('n_text') + '</p><ul class="p-ticks">' +
-      T[lang].n_b.map(function (b) { return '<li>' + ico('check') + b + '</li>'; }).join('') + '</ul><a class="arrow-link" href="#nasil">' + t('n_btn') + ' →</a></div></div>' +
+      T[lang].n_b.map(function (b) { return '<li>' + ico('check') + b + '</li>'; }).join('') + '</ul><p style="margin:18px 0 10px"><a class="btn fill" href="/test?lang=' + lang + '&apply=1">' + ({ de: 'Kundenkonto anfragen', tr: 'Müşteri hesabı isteyin', en: 'Request a customer account' })[lang] + '</a></p><a class="arrow-link" href="#nasil">' + t('n_btn') + ' →</a></div></div>' +
   '</div></section>' +
   '<section class="wrap p-how" id="nasil"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('h_eyebrow') + '</span><h2>' + t('h_h2') + '</h2><p class="lead">' + t('h_lead') + '</p></div><div class="jr-wrap"><div class="jr" id="jrPublic"></div></div><div class="jr-card" id="jrPublicCard"></div></div></section>' +
   '<section class="wrap p-faq"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('f_eyebrow') + '</span><h2>' + t('f_h2') + '</h2></div><div class="faq-grid">' + faq + '</div></div></section>' +
