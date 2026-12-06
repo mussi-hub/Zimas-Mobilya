@@ -90,20 +90,20 @@ en: {
 /* beheer (Zimas): Turks of Engels */
 var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Adet', add: 'Model ekle', rm: 'Kaldır', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
-  nextT: 'Adımı tamamla', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamla ve müşteriye e-posta gönder', back: '← Bir adım geri (e-posta yok)',
-  planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Mümkün', ansNo: 'Mümkün değil', ansText: 'Yanıt', ansCost: 'Ek ücret (örn. €120)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi' },
+  nextT: 'Sonraki adım', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamlandı & müşteriye bildir', back: '← Bir adım geri (e-posta yok)',
+  planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Kabul et', ansNo: 'Reddet', ansText: 'Müşteriye yanıt', ansCost: 'Ek ücret, örn. €120 (isteğe bağlı)', ansB: 'Yanıtla ve e-posta gönder',
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü', custL: 'Müşteri', viaPortal: 'Portaldan sipariş – ödendi', stage: 'Aşama', action: 'Yapılacaklar', chOne: 'Değişiklik talebi', optional: 'isteğe bağlı', tProd: 'Üretim', tDet: 'Sipariş detayları', addInfo: '+ Not veya fotoğraf ekle (isteğe bağlı)', models: 'Modeller', newHint: 'Müşteriye onay için otomatik e-posta gönderilir.' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Quantity', add: 'Add model', rm: 'Remove', create: 'Create and email the customer', all: 'All orders',
-  nextT: 'Complete this step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Complete and email the customer', back: '← One step back (no email)',
-  planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Possible', ansNo: 'Not possible', ansText: 'Reply', ansCost: 'Extra cost (e.g. €120)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid' }
+  nextT: 'Next step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Mark as done & notify customer', back: '← One step back (no email)',
+  planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Accept', ansNo: 'Decline', ansText: 'Reply to customer', ansCost: 'Extra cost, e.g. €120 (optional)', ansB: 'Reply and send email',
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view', custL: 'Customer', viaPortal: 'Ordered via portal – paid', stage: 'Stage', action: 'Action needed', chOne: 'Change request', optional: 'optional', tProd: 'Production', tDet: 'Order details', addInfo: '+ Add a note or photo (optional)', models: 'Models', newHint: 'The customer automatically gets an email to approve the order.' }
 };
 
 /* ---------------- state ---------------- */
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
 var lang = q || ls('zimasTest.lang') || 'en'; if (q) ls('zimasTest.lang', q);
-var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', cart: [], shopType: 'sofa', pay: 'card', done: null };
+var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', atab: 'prod', cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
 var qSend = /[?&]send=1/.test(location.search);
@@ -219,44 +219,70 @@ function viewCustomer() {
 }
 
 function viewZimas() {
+  var nav = '<section class="wrap"><div class="inner z-bar"><button type="button" class="btn' + (S.view === 'orders' ? ' fill' : '') + '" data-act="zorders">' + a('all') + '</button>' +
+    '<button type="button" class="btn' + (S.view === 'new' ? ' fill' : '') + '" data-act="znew">+ ' + a('newT') + '</button>' +
+    '<button type="button" class="btn' + (S.view === 'log' ? ' fill' : '') + '" data-act="zlog">' + a('log') + ' (' + (S.log || []).length + ')</button></div></section>';
+  if (S.view === 'new') return head(t('roleZ')) + nav + zNew();
+  if (S.view === 'log') return head(t('roleZ')) + nav + zLog();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
-  if (o) S.sel = o.id;
-  var lines = S.draft.map(function (d, i) {
-    var c = catBy(d.id) || { img: IMG + 'cover.webp', name: '…', type: 'sofa', fabric: '' };
-    return '<div class="t-line"><div class="t-line-h"><b>' + (i + 1) + '.</b>' + (S.draft.length > 1 ? '<button type="button" class="linkbtn" data-act="rmline" data-i="' + i + '">' + a('rm') + '</button>' : '') + '</div>' +
-      '<div class="t-prev"><img src="' + c.img + '" alt=""><div><strong>' + c.name + '</strong><span>' + typeName(c.type) + ' · ' + c.fabric + '</span></div></div>' +
-      '<label>' + a('mdl') + '<select data-di="' + i + '" data-k="id">' + modelOptions(d.id) + '</select></label>' +
-      '<div class="t-row"><label>' + a('setsN') + '<input type="number" min="1" max="999" data-di="' + i + '" data-k="qty" value="' + d.qty + '"></label><label>' + t('color') + '<input data-di="' + i + '" data-k="color" value="' + esc(d.color) + '" placeholder="Sand"></label></div>' +
-      '<label>' + t('extra') + '<input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div>';
+  if (!o) return head(t('roleZ')) + nav + '<section class="wrap"><div class="inner"><div class="p-card">' + a('empty') + '</div></div></section>';
+  S.sel = o.id;
+  var side = '<aside class="d-side"><span class="tracked">' + a('all') + ' (' + S.orders.length + ')</span>' + orderCards(S.orders) + '</aside>';
+  return head(t('roleZ')) + nav + '<section class="wrap"><div class="inner d-grid">' + side + '<div class="d-main">' + zOrder(o) + '</div></div></section>';
+}
+function zPending(o) { return o.msgs.filter(function (m) { return m.kind === 'change' && m.status === 'pending'; }); }
+function zOrder(o) {
+  var pend = zPending(o);
+  var stateTxt = o.cur >= N ? a('finished') : (o.cur + 1) + '/' + N + ' · ' + stepName(o.cur);
+  var top = '<div class="z-head"><div><p class="z-kick">' + a('custL') + ' · ' + o.id + (o.source === 'portal' ? ' · <span class="badge ok">' + a('viaPortal') + '</span>' : '') + '</p><h2 class="z-company">' + esc(o.customerName) + '</h2>' +
+    '<p class="z-sum">' + (o.items || []).map(function (i) { return '<b>' + i.qty + '×</b> ' + esc(i.model) + (i.type && i.type !== 'sofa' ? ' <span class="t-type">' + typeName(i.type) + '</span>' : ''); }).join(' · ') + '</p></div>' +
+    '<div class="z-state"><span>' + a('stage') + '</span><strong>' + stateTxt + '</strong><span>' + t('load') + ': ' + fmt(o.load) + '</span></div></div>' + payLine(o);
+  /* actie nodig */
+  var todo = '';
+  if (o.needsApproval) todo += '<div class="z-todo wait"><strong>⏳ ' + a('waiting') + '</strong></div>';
+  pend.forEach(function (m) {
+    todo += '<form class="z-todo t-answer" data-change="' + m.id + '"><div class="z-todo-h"><span class="z-tag">' + a('chOne') + '</span><strong>' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + '</strong><span class="m-date">' + fmtT(m.at) + '</span></div>' +
+      '<p class="z-req">“' + esc(m.text) + '”</p>' +
+      '<div class="z-ans"><input name="text" placeholder="' + a('ansText') + ' (' + a('optional') + ')"><input name="cost" placeholder="' + a('ansCost') + '"></div>' +
+      '<div class="z-btns"><button class="btn z-ok" type="submit" name="decision" value="ok">✓ ' + a('ansOk') + '</button><button class="btn z-no" type="submit" name="decision" value="no">✕ ' + a('ansNo') + '</button></div></form>';
+  });
+  if (todo) todo = '<div class="z-todos"><p class="tracked">' + a('action') + '</p>' + todo + '</div>';
+  /* tabs */
+  var unread = pend.length;
+  var tabs = [['prod', a('tProd')], ['det', a('tDet')], ['msg', t('msgs') + ' (' + o.msgs.filter(function (m) { return m.text || m.kind; }).length + ')'], ['plan', a('planT')]].map(function (x) {
+    return '<button type="button" class="tab' + (S.atab === x[0] ? ' on' : '') + '" data-act="atab" data-t="' + x[0] + '">' + x[1] + '</button>';
   }).join('');
-  var create = '<form class="p-card t-form" id="createForm"><h3>' + a('newT') + '</h3>' +
-    '<label>' + a('cust') + '<input name="customerName" value="' + esc(S.custName || 'Testkunde Möbel GmbH') + '" required></label>' +
-    '<label>' + a('lang') + '<select name="lang"><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="en">English</option></select></label>' +
-    lines + '<p><button type="button" class="btn" data-act="addline">+ ' + a('add') + '</button></p>' +
-    '<button class="btn fill" type="submit">' + a('create') + '</button></form>';
-  var side = '<aside class="d-side"><span class="tracked">' + a('all') + '</span>' + orderCards(S.orders) + create + '</aside>';
-  var main = '';
-  if (o) {
-    var pend = o.msgs.filter(function (m) { return m.kind === 'change' && m.status === 'pending'; });
-    var picks = PICKS.concat([[(o.img || '').replace(IMG, ''), o.model]]).filter(function (p) { return p[0]; }).map(function (p) { return '<button type="button" class="t-pick" data-pick="' + IMG + p[0] + '"><img src="' + IMG + p[0] + '" alt=""><span>' + esc(p[1]) + '</span></button>'; }).join('');
+  var body = '';
+  if (S.atab === 'det') body = specHTML(o) + '<p style="margin-top:26px"><button type="button" class="linkbtn" data-act="delete">' + a('del') + '</button></p>';
+  else if (S.atab === 'msg') body = '<form class="t-form" id="msgForm"><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form>' + msgsHTML(o);
+  else if (S.atab === 'plan') body = '<form class="t-form" id="planForm"><div class="t-row"><label>' + t('load') + '<input type="date" name="load" value="' + o.load + '"></label><label>' + t('deliver') + '<input type="date" name="deliver" value="' + o.deliver + '"></label></div><button class="btn fill" type="submit">' + a('planB') + '</button></form>';
+  else {
+    var picks = PICKS.concat([[(o.img || '').replace(IMG, ''), o.items && o.items[0] ? o.items[0].model : '']]).filter(function (p) { return p[0]; }).map(function (p) { return '<button type="button" class="t-pick" data-pick="' + IMG + p[0] + '"><img src="' + IMG + p[0] + '" alt=""><span>' + esc(p[1]) + '</span></button>'; }).join('');
     var next = o.cur >= N ? '<p class="ap-ok">✓ ' + a('finished') + '</p>' :
-      '<form class="p-card t-form" id="advanceForm"><h3>' + a('nextT') + '</h3><p class="o-sub" style="margin:-4px 0 14px">✓ ' + (o.cur + 1) + '. ' + stepName(o.cur) + ' → ' + (o.cur + 1 < N ? (o.cur + 2) + '. ' + stepName(o.cur + 1) : a('finished')) + '</p>' + (o.needsApproval ? '<p class="hw-lock">' + a('waiting') + '</p>' : '') +
-      '<label>' + a('nextNote') + '<input name="note" maxlength="500"></label><label>' + a('nextPhoto') + '<input name="photo" type="url" placeholder="https://…"></label><p class="p-hint">' + a('pick') + '</p><div class="t-picks">' + picks + '</div>' +
-      '<button class="btn fill" type="submit">' + a('nextB') + '</button> <button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></form>';
-    var plan = '<form class="p-card t-form" id="planForm"><h3>' + a('planT') + '</h3><div class="t-row"><label>' + t('load') + '<input type="date" name="load" value="' + o.load + '"></label><label>' + t('deliver') + '<input type="date" name="deliver" value="' + o.deliver + '"></label></div><button class="btn" type="submit">' + a('planB') + '</button></form>';
-    var ch = '<div class="p-card t-form"><h3>' + a('chT') + '</h3>' + (pend.length ? pend.map(function (m) {
-      return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
-        '<label>' + a('ansText') + '<input name="text"></label><label>' + a('ansCost') + '<input name="cost"></label><button class="btn fill" type="submit">' + a('ansB') + '</button></form>';
-    }).join('') : '<p class="p-hint">' + a('noCh') + '</p>') + '</div>';
-    main = '<div class="d-main"><p class="z-kick">' + a('custL') + ' · ' + o.id + (o.source === 'portal' ? ' · <span class="badge ok">' + a('viaPortal') + '</span>' : '') + '</p><h2 class="z-company">' + esc(o.customerName) + '</h2>' + orderHead(o) + payLine(o) + specHTML(o) + '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div>' +
-      '<div class="t-cols">' + next + '<div>' + ch + plan + '</div></div>' +
-
-      '<div class="t-cols"><form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form><div></div></div>' + msgsHTML(o) +
-      '<p style="margin-top:26px"><button type="button" class="linkbtn" data-act="delete">' + a('del') + '</button></p></div>';
-  } else main = '<div class="d-main"><p>' + a('empty') + '</p></div>';
-  var log = '<section class="wrap"><div class="inner"><div class="p-card" style="margin-bottom:80px"><h3 class="dl-h">' + a('log') + '</h3><div style="overflow-x:auto"><table class="sp-table t-log"><thead><tr><th>' + a('logAt') + '</th><th>' + a('logTo') + '</th><th>' + a('logSub') + '</th><th></th></tr></thead><tbody>' +
+      '<form class="z-next t-form" id="advanceForm"><div><p class="z-kick">' + a('nextT') + '</p><p class="z-step"><span>✓ ' + (o.cur + 1) + '. ' + stepName(o.cur) + '</span><span class="z-arrow">→</span><span>' + (o.cur + 1 < N ? (o.cur + 2) + '. ' + stepName(o.cur + 1) : a('finished')) + '</span></p></div>' +
+      '<details class="z-extra"><summary>' + a('addInfo') + '</summary><label>' + a('nextNote') + '<input name="note" maxlength="500"></label><label>' + a('nextPhoto') + '<input name="photo" type="url" placeholder="https://…"></label><div class="t-picks">' + picks + '</div></details>' +
+      '<div class="z-btns"><button class="btn fill" type="submit">' + a('nextB') + '</button><button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></div></form>';
+    body = next + '<div class="jr-wrap" style="margin-top:18px"><div class="jr" id="jrLive"></div></div>';
+  }
+  return top + todo + '<div class="tabs" role="tablist" style="margin-top:22px">' + tabs + '</div><div class="tab-body">' + body + '</div>';
+}
+function zNew() {
+  var lines = S.draft.map(function (d, i) {
+    var c = catBy(d.id) || { img: IMG + 'cover.webp', name: '…', type: 'sofa', fabric: '', price: 0 };
+    return '<div class="z-line"><img src="' + c.img + '" alt=""><div class="z-line-b"><div class="z-line-h"><strong>' + c.name + '</strong><span class="t-type">' + typeName(c.type) + ' · ' + c.fabric + '</span>' + (S.draft.length > 1 ? '<button type="button" class="c-rm" data-act="rmline" data-i="' + i + '">' + a('rm') + '</button>' : '') + '</div>' +
+      '<div class="z-line-f"><label class="c-f c-wide2"><span>' + a('mdl') + '</span><select data-di="' + i + '" data-k="id">' + modelOptions(d.id) + '</select></label>' +
+      '<label class="c-f"><span>' + a('setsN') + '</span><input type="number" min="1" max="999" data-di="' + i + '" data-k="qty" value="' + d.qty + '"></label>' +
+      '<label class="c-f"><span>' + t('color') + '</span><input data-di="' + i + '" data-k="color" value="' + esc(d.color) + '" placeholder="' + t('colorPh') + '"></label>' +
+      '<label class="c-f c-wide2"><span>' + t('extra') + '</span><input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div></div></div>';
+  }).join('');
+  return '<section class="wrap"><div class="inner"><form class="p-card t-form z-new" id="createForm"><h3>' + a('newT') + '</h3>' +
+    '<div class="t-row"><label>' + a('cust') + '<input name="customerName" value="' + esc(S.custName || 'Testkunde Möbel GmbH') + '" required></label><label>' + a('lang') + '<select name="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="tr">Türkçe</option></select></label></div>' +
+    '<p class="t-lbl">' + a('models') + '</p>' + lines + '<p><button type="button" class="btn" data-act="addline">+ ' + a('add') + '</button></p>' +
+    '<button class="btn fill" type="submit">' + a('create') + '</button><p class="p-hint">' + a('newHint') + '</p></form></div></section>';
+}
+function zLog() {
+  return '<section class="wrap"><div class="inner"><div class="p-card" style="margin-bottom:80px"><h3 class="dl-h">' + a('log') + '</h3><div style="overflow-x:auto"><table class="sp-table t-log"><thead><tr><th>' + a('logAt') + '</th><th>' + a('logTo') + '</th><th>' + a('logSub') + '</th><th></th></tr></thead><tbody>' +
     (S.log || []).map(function (m) { return '<tr><td>' + fmtT(m.at) + '</td><td>' + esc(m.to) + '</td><td>' + esc(m.subject) + '</td><td>' + (m.ok ? '✓' : '✗ ' + esc(m.error || '')) + '</td></tr>'; }).join('') + '</tbody></table></div></div></div></section>';
-  return head(t('roleZ')) + '<section class="wrap"><div class="inner d-grid">' + side + main + '</div></section>' + log;
 }
 
 /* ---------------- winkel (klant bestelt zelf) ---------------- */
@@ -308,7 +334,7 @@ function payLine(o) { return o.payment ? '<p class="pay-line">✓ ' + t('paidL')
 function render() {
   applyStatic();
   if (!S.user) { app.innerHTML = viewLogin(); return; }
-  if (S.user.role !== 'zimas' && S.view !== 'orders') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : viewDone(); return; }
+  if (S.user.role !== 'zimas' && S.view !== 'orders' && S.view !== 'new' && S.view !== 'log') { app.innerHTML = S.view === 'shop' ? viewShop() : S.view === 'checkout' ? viewCheckout() : viewDone(); return; }
   app.innerHTML = S.user.role === 'zimas' ? viewZimas() : viewCustomer();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0];
   var el = document.getElementById('jrLive');
@@ -332,7 +358,7 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act],[data-lang],[data-order],[data-photo],[data-pick]');
   if (!el) { if (e.target.id === 'lightbox') closeLb(); return; }
   if (el.dataset.lang) { lang = el.dataset.lang; ls('zimasTest.lang', lang); render(); return; }
-  if (el.dataset.order) { S.sel = el.dataset.order; S.selStep = null; history.replaceState(null, '', '#' + S.sel); render(); return; }
+  if (el.dataset.order) { S.sel = el.dataset.order; S.selStep = null; S.atab = 'prod'; history.replaceState(null, '', '#' + S.sel); render(); return; }
   if (el.dataset.photo) { var lb = document.getElementById('lightbox'); lb.innerHTML = '<figure><img src="' + esc(el.dataset.photo) + '" alt=""></figure><button type="button" class="lb-x" data-act="close">×</button>'; lb.hidden = false; return; }
   if (el.dataset.pick) { var f = document.querySelector('#advanceForm [name=photo]'); if (f) f.value = el.dataset.pick; document.querySelectorAll('.t-pick').forEach(function (b) { b.classList.toggle('on', b === el); }); return; }
   var x = el.dataset.act;
@@ -340,6 +366,10 @@ document.addEventListener('click', function (e) {
   else if (x === 'restart') { S.stage = 'email'; S.note = ''; render(); }
   else if (x === 'close') closeLb();
   else if (x === 'back') act({ id: S.sel, action: 'back' });
+  else if (x === 'zorders') { S.view = 'orders'; render(); }
+  else if (x === 'znew') { S.view = 'new'; render(); }
+  else if (x === 'zlog') { S.view = 'log'; render(); }
+  else if (x === 'atab') { S.atab = el.dataset.t; render(); }
   else if (x === 'vshop') { S.view = 'shop'; render(); scrollTo(0, 0); }
   else if (x === 'vorders') { S.view = 'orders'; render(); scrollTo(0, 0); }
   else if (x === 'checkout') { S.view = 'checkout'; render(); scrollTo(0, 0); }
@@ -387,12 +417,12 @@ document.addEventListener('submit', function (e) {
   else if (f.id === 'msgForm') act({ id: S.sel, action: 'message', text: f.text.value });
   else if (f.id === 'advanceForm') act({ id: S.sel, action: 'advance', note: f.note.value, photo: f.photo.value });
   else if (f.id === 'planForm') act({ id: S.sel, action: 'plan', load: f.load.value, deliver: f.deliver.value });
-  else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (f.querySelector('[name=decision]:checked') || {}).value, text: f.text.value, cost: f.cost.value });
+  else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (e.submitter && e.submitter.value) || 'ok', text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
     if (S.busy) return; S.busy = true;
     api('/api/orders', { customerName: f.customerName.value, lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, extra: d.extra }; }) }).then(function (r) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
-      S.sel = r.order.id; S.draft = [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
+      S.sel = r.order.id; S.view = 'orders'; S.atab = 'prod'; S.draft = [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
     });
   }
 });

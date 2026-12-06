@@ -368,3 +368,47 @@
 .c-total span{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
 .s-cart .p-hint{margin-top:4px}
 .c-f input,.t-form input,.t-form select,.t-form textarea{box-sizing:border-box}
+
+/* ---------- beheer (Zimas) – rustig en overzichtelijk ---------- */
+.z-bar{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 24px}
+.z-bar .btn{padding:10px 18px}
+.z-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+.z-head .z-company{margin-bottom:6px}
+.z-sum{font-size:14.5px;color:var(--body)}
+.z-state{display:grid;gap:2px;text-align:right;padding:12px 16px;border-radius:12px;background:var(--paper);min-width:190px}
+.z-state span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe)}
+.z-state strong{font-family:var(--f-title);font-size:22px;font-weight:500;color:var(--navy);line-height:1.2}
+@media (max-width:700px){.z-head{grid-template-columns:1fr}.z-state{text-align:left}}
+.z-todos{margin-top:22px;display:grid;gap:12px}
+.z-todos .tracked{color:#8a4b2a}
+.z-todo{padding:18px 20px;border-radius:14px;background:#fbf1e3;border:1px solid #efd3ad}
+.z-todo.wait{background:var(--paper);border-color:var(--line);font-size:14px}
+.z-todo-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.z-todo-h strong{font-size:15px}
+.z-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#8a4b2a;color:#fff}
+.z-todo-h .m-date{margin-left:auto;font-size:12px;color:var(--taupe)}
+.z-req{font-family:var(--f-title);font-size:22px;line-height:1.3;margin:10px 0 14px;color:var(--walnut)}
+.z-ans{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:12px}
+.z-ans input{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #e6c9a3;border-radius:10px;background:#fff;font:500 14px var(--f-body);color:var(--walnut)}
+@media (max-width:640px){.z-ans{grid-template-columns:1fr}}
+.z-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.btn.z-ok{background:#1f8f55;border-color:#1f8f55;color:#fff}
+.btn.z-ok:hover{background:#17703f;border-color:#17703f}
+.btn.z-no{border-color:#a1361f;color:#a1361f}
+.btn.z-no:hover{background:#a1361f;color:#fff}
+.z-next{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);display:grid;gap:14px}
+.z-step{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--f-title);font-size:24px;color:var(--walnut)}
+.z-step span:first-child{color:#17703f}
+.z-arrow{color:var(--taupe)}
+.z-extra summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--navy)}
+.z-extra[open] summary{margin-bottom:12px}
+.z-new{max-width:860px;margin:0 auto 90px}
+.z-line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.z-line img{width:150px;height:112px;object-fit:cover;border-radius:10px;background:var(--plaster)}
+.z-line-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.z-line-h strong{font-family:var(--f-title);font-size:24px;font-weight:500}
+.z-line-h .c-rm{margin:0 0 0 auto}
+.z-line-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c-wide2{grid-column:1/-1}
+.c-f select{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 13.5px var(--f-body);color:var(--walnut);text-transform:none;letter-spacing:0}
+@media (max-width:620px){.z-line{grid-template-columns:1fr}.z-line img{width:100%;height:170px}}
