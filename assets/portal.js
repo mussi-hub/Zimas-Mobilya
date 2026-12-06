@@ -265,7 +265,9 @@ function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return
 function ssSet(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
 
 var data = (function () { try { var s = JSON.parse(lsGet(KEY)); if (s && s.orders) return s; } catch (e) {} return seed(); })();
-var lang = lsGet('zimasPortal.lang') || 'de';
+var qLang = (location.search.match(/[?&]lang=(tr|en|de)/) || [])[1];
+var lang = qLang || lsGet('zimasPortal.lang') || 'de';
+if (qLang) lsSet('zimasPortal.lang', qLang);
 if (!T[lang]) lang = 'de';
 var authed = ssGet('zimasPortal.auth') === '1';
 var sel = 0, tab = 'progress', loginErr = false;
@@ -437,6 +439,18 @@ function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = t(el.dataset.i18n); if (v) el.textContent = v; });
   document.querySelectorAll('.plang button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false'); });
   document.title = t('nav_portal') + ' | ZİMAS Mobilya';
+  /* links naar de homepage en de echte site in de juiste taal */
+  var home = lang === 'tr' ? '/' : '/' + lang, LIVE = 'https://www.zimasmobilya.com';
+  var map = { hakkimizda: 'en-about', 'koltuk-takimlari': 'en-sofa-sets', 'kose-takimlari': 'en-corner-sofas', sandalyeler: 'en-chairs', iletisim: 'en-contact' };
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href'), m;
+    if (a.dataset.i18n === 'nav_home' || a.classList.contains('brand')) a.setAttribute('href', home);
+    else if ((m = h.match(/zimasmobilya\.com\/(en-)?([a-z-]+)$/))) {
+      var tr = m[1] ? Object.keys(map).filter(function (k) { return map[k] === 'en-' + m[2]; })[0] : m[2];
+      if (tr) a.setAttribute('href', LIVE + '/' + (lang === 'tr' ? tr : map[tr]));
+    }
+  });
+  try { history.replaceState(null, '', '/portal?lang=' + lang + location.hash); } catch (e) {}
 }
 function render() { applyStatic(); app.innerHTML = authed ? viewDashboard() : viewPublic(); }
 
