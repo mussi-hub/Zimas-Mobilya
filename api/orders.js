@@ -24,7 +24,7 @@ module.exports = C.guard(async (req, res) => {
 
   if (req.method === 'GET') {
     let orders = await C.listOrders();
-    if (s.role !== 'zimas') orders = orders.filter((o) => o.customer === s.email);
+    if (s.role !== 'zimas') orders = orders.filter((o) => s.role === 'klant' || o.customer === s.email);
     const out = { orders };
     if (s.role === 'zimas') out.maillog = ((await C.db().lrange('maillog', 0, 49)) || []).map((x) => (typeof x === 'string' ? JSON.parse(x) : x));
     return C.send(res, 200, out);
@@ -39,7 +39,7 @@ module.exports = C.guard(async (req, res) => {
   let customerName = str(b.customerName, 80);
   if (isCustomer) {
     /* klant bestelt zelf: bedrijfsnaam van eerdere bestellingen overnemen */
-    const prev = (await C.listOrders()).find((o) => o.customer === s.email && o.customerName);
+    const prev = (await C.listOrders()).find((o) => o.customerName);
     customerName = customerName || (prev && prev.customerName) || 'Kunde';
     if (!b.confirm) return C.send(res, 400, { error: 'confirm' });
     if (!METHODS.includes(b.method)) return C.send(res, 400, { error: 'method' });
