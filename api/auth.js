@@ -4,7 +4,7 @@ const C = require('../lib/core');
 module.exports = C.guard(async (req, res) => {
   if (req.method === 'GET') {
     const s = C.readSession(req);
-    return C.send(res, 200, { user: s, configured: { mail: !!(C.env('GMAIL_USER') && C.env('GMAIL_APP_PASSWORD')), db: !!(C.env('UPSTASH_REDIS_REST_URL') || C.env('KV_REST_API_URL')), accounts: !!(C.KLANT() && C.ZIMAS()) } });
+    return C.send(res, 200, { user: s, configured: { mail: !!(C.env('GMAIL_USER') && C.env('GMAIL_APP_PASSWORD')), db: !!(C.dbCreds().url && C.dbCreds().token), accounts: !!(C.KLANT() && C.ZIMAS()) } });
   }
   if (req.method !== 'POST') return C.send(res, 405, { error: 'method' });
   const b = req.body || {};
