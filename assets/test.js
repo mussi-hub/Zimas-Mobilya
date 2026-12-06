@@ -18,6 +18,7 @@ var CAT = [ /* naam, slug, stofcode, maten, type */
 ];
 var TYPE = { sofa: { tr: 'Koltuk takımı', en: 'Sofa set', de: 'Sofagarnitur' }, corner: { tr: 'Köşe takımı', en: 'Corner sofa', de: 'Ecksofa' }, chair: { tr: 'Sandalye', en: 'Chair', de: 'Stuhl' } };
 function itemName(i) { return esc(i.model) + (i.type && i.type !== 'sofa' ? ' <span class="t-type">' + TYPE[i.type][lang] + '</span>' : ''); }
+function itemLabel(o, m) { var it = m.item != null && o.items ? o.items[m.item] : null; return it ? esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty : (m.itemName ? esc(m.itemName) : ''); }
 function catImg(c) { return IMG + (c[4] === 'sofa' ? 'k-' : c[4] === 'corner' ? 'q-' : 'g/s-') + c[1] + (c[4] === 'chair' ? '-2' : '') + '.webp'; }
 function catItem(d) {
   var c = CAT[d.cat] || CAT[0];
@@ -167,7 +168,7 @@ function msgsHTML(o) {
     var me = (S.user.role === 'zimas') === (m.from === 'zimas');
     var who = m.from === 'zimas' ? t('zimas') : (S.user.role === 'zimas' ? esc(o.customerName) : t('you'));
     var body = m.auto === 'approved' ? t('autoApproved') : m.kind === 'answer' ? '<b>' + (m.decision === 'ok' ? t('ok') : t('no')) + '</b>' + (m.text ? ' – ' + esc(m.text) : '') + (m.decision === 'ok' && m.cost ? ' · ' + t('cost') + ': ' + esc(m.cost) : '') : esc(m.text);
-    var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + (m.itemName ? esc(m.itemName) + ' – ' : '') + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
+    var tag = m.kind === 'change' ? '<span class="m-tag">' + t('change') + ': ' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + '</span><span class="m-status ' + m.status + '">' + (m.status === 'pending' ? t('pending') : t('answered')) + '</span>' : '';
     return '<li class="msg ' + (me ? 'me' : 'them') + '"><div class="m-head"><span class="m-from">' + who + '</span><span class="m-date">' + fmtT(m.at) + '</span>' + tag + '</div><p>' + body + '</p></li>';
   }).join('') + '</ul>';
 }
@@ -236,7 +237,7 @@ function viewZimas() {
       '<button class="btn fill" type="submit">' + a('nextB') + '</button> <button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></form>';
     var plan = '<form class="p-card t-form" id="planForm"><h3>' + a('planT') + '</h3><div class="t-row"><label>' + t('load') + '<input type="date" name="load" value="' + o.load + '"></label><label>' + t('deliver') + '<input type="date" name="deliver" value="' + o.deliver + '"></label></div><button class="btn" type="submit">' + a('planB') + '</button></form>';
     var ch = '<div class="p-card t-form"><h3>' + a('chT') + '</h3>' + (pend.length ? pend.map(function (m) {
-      return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + (m.itemName ? esc(m.itemName) + ' – ' : '') + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
+      return '<form class="t-answer" data-change="' + m.id + '"><p><b>' + (itemLabel(o, m) ? itemLabel(o, m) + ' – ' : '') + t('fields')[m.field] + ':</b> ' + esc(m.text) + '</p><div class="t-row"><label class="ap-check"><input type="radio" name="decision" value="ok" checked> ' + a('ansOk') + '</label><label class="ap-check"><input type="radio" name="decision" value="no"> ' + a('ansNo') + '</label></div>' +
         '<label>' + a('ansText') + '<input name="text"></label><label>' + a('ansCost') + '<input name="cost"></label><button class="btn fill" type="submit">' + a('ansB') + '</button></form>';
     }).join('') : '<p class="p-hint">' + a('noCh') + '</p>') + '</div>';
     main = '<div class="d-main">' + orderHead(o) + '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div>' +
