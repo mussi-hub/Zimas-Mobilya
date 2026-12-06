@@ -24,10 +24,11 @@ module.exports = C.guard(async (req, res) => {
     const code = String(crypto.randomInt(100000, 1000000));
     await r.set('code:' + email, code, { ex: 600 });
     await r.set('rate:' + email, 1, { ex: 45 });
-    const lang = role === 'zimas' ? 'tr' : 'de';
+    const ml = C.MAIL_LANG(); const lang = ml === 'auto' ? (role === 'zimas' ? 'tr' : 'de') : (ml === 'tr' ? 'tr' : ml === 'de' ? 'de' : 'en');
     const T = {
       de: ['Ihr Anmeldecode', 'Mit diesem Code melden Sie sich im ZİMAS Kundenportal an. Er ist 10 Minuten gültig.'],
-      tr: ['Giriş kodunuz', 'ZİMAS portalına bu kodla giriş yapabilirsiniz. Kod 10 dakika geçerlidir.']
+      tr: ['Giriş kodunuz', 'ZİMAS portalına bu kodla giriş yapabilirsiniz. Kod 10 dakika geçerlidir.'],
+      en: ['Your sign-in code', 'Use this code to sign in to the ZİMAS portal. It is valid for 10 minutes.']
     }[lang];
     const html = C.layout({ title: T[0], intro: T[1] + `<br><br><span style="font-family:Courier,monospace;font-size:30px;letter-spacing:8px;color:#182446"><b>${code}</b></span>` });
     const m = await C.sendMail(email, `ZİMAS – ${T[0]}: ${code}`, html, 'login');

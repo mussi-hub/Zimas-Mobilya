@@ -35,7 +35,7 @@ de: {
   fields: { fabric: 'Stoff', color: 'Farbe', qty: 'Anzahl', dims: 'Maße', legs: 'Füße', delivery: 'Lieferung / Adresse', other: 'Sonstiges' },
   setup: 'Das Testportal ist noch nicht vollständig eingerichtet:', setupMail: 'E-Mail-Versand (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Datenbank (Upstash)', setupAcc: 'Testkonten (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Zur Demo ohne Anmeldung',
-  shop: 'Neu bestellen', reorder: 'Erneut bestellen', back: '← Zurück zu meinen Bestellungen', shopT: 'Neue Bestellung', shopX: 'Wählen Sie Modelle aus der Kollektion 2026. Die Bestellung geht nach der Zahlung direkt an ZİMAS in Kayseri.',
+  colorPh: 'z. B. Beige', shop: 'Neu bestellen', reorder: 'Erneut bestellen', back: '← Zurück zu meinen Bestellungen', shopT: 'Neue Bestellung', shopX: 'Wählen Sie Modelle aus der Kollektion 2026. Die Bestellung geht nach der Zahlung direkt an ZİMAS in Kayseri.',
   add: 'Hinzufügen', added: 'Im Warenkorb', cart: 'Ihr Warenkorb', cartEmpty: 'Noch keine Modelle gewählt. Klicken Sie links auf „Hinzufügen“.', perUnit: 'pro Stück', perSet: 'pro Garnitur', remove: 'Entfernen',
   total: 'Gesamt', testPrice: 'Testpreise (fiktiv)', toPay: 'Zur Kasse', payT: 'Bezahlen', company: 'Firma', method: 'Zahlungsart', methods: { card: 'Kreditkarte', sepa: 'SEPA-Überweisung', paypal: 'PayPal' },
   confirm: 'Ich habe Modelle, Anzahl, Stoff, Farbe und Maße geprüft. Die Bestellung geht direkt in Produktion.', payB: 'jetzt bezahlen (Test)', payNote: 'Testumgebung: Es wird kein echtes Geld abgebucht und keine Kartendaten werden abgefragt.',
@@ -57,7 +57,7 @@ tr: {
   fields: { fabric: 'Kumaş', color: 'Renk', qty: 'Adet', dims: 'Ölçüler', legs: 'Ayaklar', delivery: 'Teslimat / adres', other: 'Diğer' },
   setup: 'Test portalı henüz tam kurulmadı:', setupMail: 'E-posta gönderimi (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Veritabanı (Upstash)', setupAcc: 'Test hesapları (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Girişsiz demoya git',
-  shop: 'Yeni sipariş', reorder: 'Tekrar sipariş ver', back: '← Siparişlerime dön', shopT: 'Yeni sipariş', shopX: '2026 koleksiyonundan model seçin. Ödemeden sonra sipariş doğrudan Kayseri’deki ZİMAS’a ulaşır.',
+  colorPh: 'örn. bej', shop: 'Yeni sipariş', reorder: 'Tekrar sipariş ver', back: '← Siparişlerime dön', shopT: 'Yeni sipariş', shopX: '2026 koleksiyonundan model seçin. Ödemeden sonra sipariş doğrudan Kayseri’deki ZİMAS’a ulaşır.',
   add: 'Ekle', added: 'Sepette', cart: 'Sepetiniz', cartEmpty: 'Henüz model seçilmedi. Soldan “Ekle”ye tıklayın.', perUnit: 'adet başı', perSet: 'takım başı', remove: 'Kaldır',
   total: 'Toplam', testPrice: 'Test fiyatları (hayali)', toPay: 'Ödemeye geç', payT: 'Ödeme', company: 'Firma', method: 'Ödeme şekli', methods: { card: 'Kredi kartı', sepa: 'SEPA havale', paypal: 'PayPal' },
   confirm: 'Modelleri, adetleri, kumaşı, rengi ve ölçüleri kontrol ettim. Sipariş doğrudan üretime gider.', payB: 'şimdi öde (test)', payNote: 'Test ortamı: gerçek para çekilmez ve kart bilgisi istenmez.',
@@ -79,7 +79,7 @@ en: {
   fields: { fabric: 'Fabric', color: 'Colour', qty: 'Quantity', dims: 'Dimensions', legs: 'Legs', delivery: 'Delivery / address', other: 'Other' },
   setup: 'The test portal is not fully set up yet:', setupMail: 'Email sending (GMAIL_USER / GMAIL_APP_PASSWORD)', setupDb: 'Database (Upstash)', setupAcc: 'Test accounts (KLANT_EMAIL / ZIMAS_EMAIL)',
   demo: 'Go to the demo without login',
-  shop: 'New order', reorder: 'Order again', back: '← Back to my orders', shopT: 'New order', shopX: 'Choose models from the 2026 collection. After payment the order goes straight to ZİMAS in Kayseri.',
+  colorPh: 'e.g. beige', shop: 'New order', reorder: 'Order again', back: '← Back to my orders', shopT: 'New order', shopX: 'Choose models from the 2026 collection. After payment the order goes straight to ZİMAS in Kayseri.',
   add: 'Add', added: 'In cart', cart: 'Your cart', cartEmpty: 'No models chosen yet. Click “Add” on the left.', perUnit: 'per piece', perSet: 'per set', remove: 'Remove',
   total: 'Total', testPrice: 'Test prices (fictional)', toPay: 'Go to checkout', payT: 'Payment', company: 'Company', method: 'Payment method', methods: { card: 'Credit card', sepa: 'SEPA transfer', paypal: 'PayPal' },
   confirm: 'I have checked models, quantities, fabric, colour and dimensions. The order goes straight into production.', payB: 'pay now (test)', payNote: 'Test environment: no real money is charged and no card details are requested.',
@@ -102,7 +102,7 @@ en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer langua
 /* ---------------- state ---------------- */
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
-var lang = q || ls('zimasPortal.lang') || 'de'; if (q) ls('zimasPortal.lang', q);
+var lang = q || ls('zimasTest.lang') || 'en'; if (q) ls('zimasTest.lang', q);
 var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
 var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
@@ -268,8 +268,10 @@ function cartHTML(checkout) {
     return '<div class="c-line"><img src="' + c.img + '" alt=""><div class="c-body"><div class="c-top"><strong>' + c.name + '</strong><span class="t-type">' + typeName(c.type) + '</span><b class="c-sum">' + eur(c.price * l.qty) + '</b></div>' +
       '<p class="o-sub">' + t('fabric') + ': ' + c.fabric + ' · ' + eur(c.price) + ' ' + (c.type === 'sofa' ? t('perSet') : t('perUnit')) + '</p>' +
       (checkout ? '<p><b>' + l.qty + ' ×</b>' + (l.color ? ' · ' + t('color') + ': ' + esc(l.color) : '') + (l.extra ? ' · ' + t('extra') + ': ' + esc(l.extra) : '') + '</p>' :
-      '<div class="t-row c-in"><label>' + t('qty') + '<input type="number" min="1" max="999" data-ci="' + i + '" data-k="qty" value="' + l.qty + '"></label><label>' + t('color') + '<input data-ci="' + i + '" data-k="color" value="' + esc(l.color) + '"></label></div>' +
-      '<label class="c-in">' + t('extra') + '<input data-ci="' + i + '" data-k="extra" value="' + esc(l.extra) + '" placeholder="+20 cm …"></label><button type="button" class="linkbtn" data-act="rmcart" data-i="' + i + '">' + t('remove') + '</button>') +
+      '<div class="c-fields"><label class="c-f c-qty"><span>' + t('qty') + '</span><input type="number" min="1" max="999" data-ci="' + i + '" data-k="qty" value="' + l.qty + '"></label>' +
+      '<label class="c-f"><span>' + t('color') + '</span><input data-ci="' + i + '" data-k="color" value="' + esc(l.color) + '" placeholder="' + t('colorPh') + '"></label>' +
+      '<label class="c-f c-wide"><span>' + t('extra') + '</span><input data-ci="' + i + '" data-k="extra" value="' + esc(l.extra) + '" placeholder="+20 cm …"></label></div>' +
+      '<button type="button" class="c-rm" data-act="rmcart" data-i="' + i + '" aria-label="' + t('remove') + '">' + t('remove') + '</button>') +
       '</div></div>';
   }).join('') + '</div><p class="c-total"><span>' + t('total') + '</span><b>' + eur(cartTotal()) + '</b></p><p class="p-hint">' + t('testPrice') + '</p>';
 }
@@ -329,7 +331,7 @@ function act(body) {
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-act],[data-lang],[data-order],[data-photo],[data-pick]');
   if (!el) { if (e.target.id === 'lightbox') closeLb(); return; }
-  if (el.dataset.lang) { lang = el.dataset.lang; ls('zimasPortal.lang', lang); render(); return; }
+  if (el.dataset.lang) { lang = el.dataset.lang; ls('zimasTest.lang', lang); render(); return; }
   if (el.dataset.order) { S.sel = el.dataset.order; S.selStep = null; history.replaceState(null, '', '#' + S.sel); render(); return; }
   if (el.dataset.photo) { var lb = document.getElementById('lightbox'); lb.innerHTML = '<figure><img src="' + esc(el.dataset.photo) + '" alt=""></figure><button type="button" class="lb-x" data-act="close">×</button>'; lb.hidden = false; return; }
   if (el.dataset.pick) { var f = document.querySelector('#advanceForm [name=photo]'); if (f) f.value = el.dataset.pick; document.querySelectorAll('.t-pick').forEach(function (b) { b.classList.toggle('on', b === el); }); return; }
