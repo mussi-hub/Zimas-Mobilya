@@ -70,11 +70,11 @@ var A = {
 tr: { newT: 'Yeni sipariş oluştur', cust: 'Müşteri firma adı', lang: 'Müşteri dili', mdl: 'Model', setsN: 'Takım adedi', create: 'Oluştur ve müşteriye e-posta gönder', all: 'Tüm siparişler',
   nextT: 'Adımı tamamla', nextNote: 'Bu adım için not (isteğe bağlı)', nextPhoto: 'Bu adımın fotoğrafı – URL (isteğe bağlı)', pick: 'Örnek fotoğraf seç:', nextB: 'Tamamla ve müşteriye e-posta gönder', back: '← Bir adım geri (e-posta yok)',
   planT: 'Planlama', planB: 'Kaydet ve müşteriye bildir', chT: 'Değişiklik talepleri', noCh: 'Açık talep yok.', ansOk: 'Mümkün', ansNo: 'Mümkün değil', ansText: 'Yanıt', ansCost: 'Ek ücret (örn. €120)', ansB: 'Yanıtla ve e-posta gönder',
-  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', finished: 'Teslim edildi', toCust: 'Müşteri görünümü' },
+  del: 'Siparişi sil', delQ: 'Bu siparişi silmek istediğinizden emin misiniz?', log: 'Gönderilen e-postalar', logTo: 'Alıcı', logSub: 'Konu', logAt: 'Zaman', waiting: 'Müşteri onayı bekleniyor', empty: 'Henüz sipariş yok. Soldaki formla ilk test siparişini oluşturun – müşteri hesabına otomatik e-posta gider.', finished: 'Teslim edildi', toCust: 'Müşteri görünümü' },
 en: { newT: 'Create new order', cust: 'Customer company', lang: 'Customer language', mdl: 'Model', setsN: 'Number of sets', create: 'Create and email the customer', all: 'All orders',
   nextT: 'Complete this step', nextNote: 'Note for this step (optional)', nextPhoto: 'Photo of this step – URL (optional)', pick: 'Pick a sample photo:', nextB: 'Complete and email the customer', back: '← One step back (no email)',
   planT: 'Planning', planB: 'Save and notify the customer', chT: 'Change requests', noCh: 'No open requests.', ansOk: 'Possible', ansNo: 'Not possible', ansText: 'Reply', ansCost: 'Extra cost (e.g. €120)', ansB: 'Reply and send email',
-  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', finished: 'Delivered', toCust: 'Customer view' }
+  del: 'Delete order', delQ: 'Are you sure you want to delete this order?', log: 'Emails sent', logTo: 'To', logSub: 'Subject', logAt: 'Time', waiting: 'Waiting for customer approval', empty: 'No orders yet. Create the first test order with the form on the left – the customer account gets an email automatically.', finished: 'Delivered', toCust: 'Customer view' }
 };
 
 /* ---------------- state ---------------- */
@@ -217,7 +217,7 @@ function viewZimas() {
       '<details class="jr-all"><summary>' + t('model') + ' / ' + t('fabric') + '</summary>' + specHTML(o) + '</details>' +
       '<div class="t-cols"><form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form><div></div></div>' + msgsHTML(o) +
       '<p style="margin-top:26px"><button type="button" class="linkbtn" data-act="delete">' + a('del') + '</button></p></div>';
-  } else main = '<div class="d-main"><p>' + t('none') + '</p></div>';
+  } else main = '<div class="d-main"><p>' + a('empty') + '</p></div>';
   var log = '<section class="wrap"><div class="inner"><div class="p-card" style="margin-bottom:80px"><h3 class="dl-h">' + a('log') + '</h3><div style="overflow-x:auto"><table class="sp-table t-log"><thead><tr><th>' + a('logAt') + '</th><th>' + a('logTo') + '</th><th>' + a('logSub') + '</th><th></th></tr></thead><tbody>' +
     (S.log || []).map(function (m) { return '<tr><td>' + fmtT(m.at) + '</td><td>' + esc(m.to) + '</td><td>' + esc(m.subject) + '</td><td>' + (m.ok ? '✓' : '✗ ' + esc(m.error || '')) + '</td></tr>'; }).join('') + '</tbody></table></div></div></div></section>';
   return head(t('roleZ')) + '<section class="wrap"><div class="inner d-grid">' + side + main + '</div></section>' + log;
