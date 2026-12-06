@@ -21,7 +21,7 @@ de: {
   eyebrow: 'Kundenportal', h1: 'Ihre Bestellung, <em>Schritt für Schritt</em> sichtbar.',
   lead: 'Vom Entwurf bis zur Verladung in den LKW: Sie sehen, wo Ihre Möbel in unserer Fabrik in Kayseri gerade sind – mit Fotos, Terminen und der Möglichkeit, rechtzeitig Änderungen mitzuteilen.',
   l_title: 'Anmelden', l_email: 'E-Mail-Adresse', l_code: 'Zugangscode', l_submit: 'Anmelden',
-  l_hint: 'Ihren Zugangscode erhalten Sie mit der Auftragsbestätigung.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
+  l_hint: 'Echtes Konto? Geben Sie nur Ihre E-Mail-Adresse ein – Sie erhalten einen Code per E-Mail.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
   l_demo: 'Demo-Zugang', l_demoBtn: 'Mit Demo-Konto ansehen',
   n_title: 'Noch kein Kunde?', n_text: 'So begleitet Sie ZİMAS bei Ihrer ersten Bestellung:',
   n_b: ['Sie geben Maße, Stoff und Farbe vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen anfragen, solange es noch möglich ist.'],
@@ -81,7 +81,7 @@ tr: {
   eyebrow: 'Müşteri Portalı', h1: 'Siparişiniz, <em>adım adım</em> görünür.',
   lead: "Tasarımdan tıra yüklemeye kadar: mobilyalarınızın Kayseri'deki fabrikamızda hangi aşamada olduğunu fotoğraflar ve tarihlerle görün, değişiklikleri zamanında bildirin.",
   l_title: 'Giriş yap', l_email: 'E-posta adresi', l_code: 'Erişim kodu', l_submit: 'Giriş yap',
-  l_hint: 'Erişim kodunuz sipariş onayıyla birlikte gönderilir.', l_err: 'E-posta veya erişim kodu hatalı.',
+  l_hint: 'Gerçek hesap mı? Sadece e-posta adresinizi girin – kod e-postayla gelir.', l_err: 'E-posta veya erişim kodu hatalı.',
   l_demo: 'Demo erişimi', l_demoBtn: 'Demo hesabıyla incele',
   n_title: 'Henüz müşterimiz değil misiniz?', n_text: 'ZİMAS ilk siparişinizde size şöyle eşlik eder:',
   n_b: ['Üretimden önce ölçü, kumaş ve rengi yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Mümkün olduğu sürece değişiklik talep edebilirsiniz.'],
@@ -141,7 +141,7 @@ en: {
   eyebrow: 'Customer portal', h1: 'Your order, visible <em>step by step</em>.',
   lead: 'From design to loading onto the truck: see where your furniture is in our Kayseri factory, with photos, dates and the option to request changes in time.',
   l_title: 'Sign in', l_email: 'Email address', l_code: 'Access code', l_submit: 'Sign in',
-  l_hint: 'You receive your access code with the order confirmation.', l_err: 'Email or access code is incorrect.',
+  l_hint: 'Real account? Just enter your email address – you will receive a code by email.', l_err: 'Email or access code is incorrect.',
   l_demo: 'Demo access', l_demoBtn: 'View with demo account',
   n_title: 'Not a customer yet?', n_text: 'This is how ZİMAS supports your first order:',
   n_b: ['You approve dimensions, fabric and colour in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Request changes while they are still possible.'],
@@ -316,7 +316,7 @@ function viewPublic() {
   '<section class="wrap"><div class="inner p-entry">' +
     '<form class="p-card p-login" id="loginForm" novalidate><h2>' + t('l_title') + '</h2>' +
       '<label>' + t('l_email') + '<input type="email" name="email" autocomplete="username" required></label>' +
-      '<label>' + t('l_code') + '<input type="password" name="code" autocomplete="current-password" required></label>' +
+      '<label>' + t('l_code') + '<input type="password" name="code" autocomplete="current-password"></label>' +
       (loginErr ? '<p class="p-err" role="alert">' + t('l_err') + '</p>' : '') +
       '<button class="btn fill" type="submit">' + t('l_submit') + '</button><p class="p-hint">' + t('l_hint') + '</p>' +
       '<div class="p-demo"><span class="tracked">' + t('l_demo') + '</span><code>' + DEMO.email + ' · ' + DEMO.code + '</code><button type="button" class="btn" data-act="demo">' + t('l_demoBtn') + '</button></div>' +
@@ -524,6 +524,7 @@ document.addEventListener('submit', function (e) {
   if (f.id === 'loginForm') {
     var em = (f.email.value || '').trim().toLowerCase(), cd = (f.code.value || '').trim();
     if (em === DEMO.email && cd === DEMO.code) { authed = true; loginErr = false; ssSet('zimasPortal.auth', '1'); render(); scrollTo(0, 0); }
+    else if (/@/.test(em) && em !== DEMO.email) { location.href = '/test?lang=' + lang + '&email=' + encodeURIComponent(em); }
     else { loginErr = true; render(); }
   } else if (f.id === 'approveForm') {
     o.needsApproval = false; o.approvedOn = today(); o.cur = 1;

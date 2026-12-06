@@ -105,6 +105,7 @@ var q = (location.search.match(/[?&]lang=(de|tr|en)/) || [])[1];
 var lang = q || ls('zimasPortal.lang') || 'de'; if (q) ls('zimasPortal.lang', q);
 var S = { user: null, cfg: null, orders: [], log: [], sel: (location.hash || '').slice(1) || null, selStep: null, stage: 'email', email: '', note: '', busy: false, draft: [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }], view: 'orders', cart: [], shopType: 'sofa', pay: 'card', done: null };
 var app = document.getElementById('app');
+var qMail = (location.search.match(/[?&]email=([^&#]+)/) || [])[1]; if (qMail) S.email = decodeURIComponent(qMail);
 function t(k) { return T[lang][k]; }
 function a(k) { return (A[lang] || A.en)[k]; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
