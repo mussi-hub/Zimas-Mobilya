@@ -2,6 +2,14 @@ const crypto = require('crypto');
 const C = require('../lib/core');
 
 module.exports = C.guard(async (req, res) => {
+  if (req.method === 'GET' && req.query && req.query.magic) {
+    const email = C.readMagic(req.query.magic), role = C.roleFor(email);
+    const to = /^\/test(\?[\w=&%-]*)?(#[\w-]*)?$/.test(String(req.query.to || '')) ? String(req.query.to) : '/test';
+    if (!role) { res.setHeader('Location', '/test?expired=1'); return res.status(302).end(); }
+    res.setHeader('Set-Cookie', `zt=${C.makeSession(email, role)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 86400}`);
+    res.setHeader('Location', to);
+    return res.status(302).end();
+  }
   if (req.method === 'GET') {
     const s = C.readSession(req);
     return C.send(res, 200, { user: s, configured: { mail: !!(C.env('GMAIL_USER') && C.env('GMAIL_APP_PASSWORD')), db: !!(C.dbCreds().url && C.dbCreds().token), accounts: !!(C.KLANT() && C.ZIMAS()) } });
