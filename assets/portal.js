@@ -31,7 +31,7 @@ de: {
   },
   ct_title: 'Ihr Ansprechpartner', ct_name: 'Melike · Vertrieb ZİMAS', ct_wa: 'WhatsApp', ct_call: 'Anrufen',
   ct_open: 'Noch änderbar: {f}. Änderungen einfach per WhatsApp oder Telefon.', ct_msg: 'Hallo Melike, Frage zu Bestellung {id} ({m}): ',
-  ap_inline: 'Prüfen und direkt hier freigeben:', d_phase: 'Phase {a} von {b}',
+  ap_inline: 'Prüfen und direkt hier freigeben:', ap_wait: 'Wartet auf Ihre Freigabe:', ap_now: 'Jetzt prüfen', d_phase: 'Phase {a} von {b}',
   nav_home: 'Startseite', nav_about: 'Über uns', nav_sofas: 'Sofagarnituren', nav_corner: 'Ecksofas', nav_chairs: 'Stühle', nav_contact: 'Kontakt', nav_portal: 'Kundenportal',
   foot_tag: 'Sofagarnituren, Ecksofas und Stühle – hergestellt in Kayseri.', foot_coll: 'Kollektion', foot_corp: 'Unternehmen', foot_proto: 'Kundenportal: Prototyp (Praktikumsprojekt)',
   eyebrow: 'Kundenportal', h1: 'Ihre Bestellung, <em>Schritt für Schritt</em> sichtbar.',
@@ -102,7 +102,7 @@ tr: {
   },
   ct_title: 'Muhatabınız', ct_name: 'Melike · ZİMAS Satış', ct_wa: 'WhatsApp', ct_call: 'Ara',
   ct_open: 'Hâlâ değiştirilebilir: {f}. Değişiklikleri WhatsApp veya telefonla iletin.', ct_msg: 'Merhaba Melike, {id} ({m}) siparişi hakkında: ',
-  ap_inline: 'Kontrol edin ve buradan onaylayın:', d_phase: 'Aşama {a} / {b}',
+  ap_inline: 'Kontrol edin ve buradan onaylayın:', ap_wait: 'Onayınızı bekliyor:', ap_now: 'Şimdi kontrol et', d_phase: 'Aşama {a} / {b}',
   nav_home: 'Anasayfa', nav_about: 'Hakkımızda', nav_sofas: 'Koltuk Takımları', nav_corner: 'Köşe Takımları', nav_chairs: 'Sandalyeler', nav_contact: 'İletişim', nav_portal: 'Müşteri Portalı',
   foot_tag: "Kayseri'de üretilen koltuk takımları, köşe takımları ve sandalyeler.", foot_coll: 'Koleksiyon', foot_corp: 'Kurumsal', foot_proto: 'Müşteri portalı: prototip (staj projesi)',
   eyebrow: 'Müşteri Portalı', h1: 'Siparişiniz, <em>adım adım</em> görünür.',
@@ -173,7 +173,7 @@ en: {
   },
   ct_title: 'Your contact', ct_name: 'Melike · ZİMAS Sales', ct_wa: 'WhatsApp', ct_call: 'Call',
   ct_open: 'Still changeable: {f}. Just send changes via WhatsApp or phone.', ct_msg: 'Hi Melike, about order {id} ({m}): ',
-  ap_inline: 'Check and approve right here:', d_phase: 'Phase {a} of {b}',
+  ap_inline: 'Check and approve right here:', ap_wait: 'Waiting for your approval:', ap_now: 'Check now', d_phase: 'Phase {a} of {b}',
   nav_home: 'Home', nav_about: 'About us', nav_sofas: 'Sofa sets', nav_corner: 'Corner sofas', nav_chairs: 'Chairs', nav_contact: 'Contact', nav_portal: 'Customer portal',
   foot_tag: 'Sofa sets, corner sofas and chairs – made in Kayseri.', foot_coll: 'Collection', foot_corp: 'Company', foot_proto: 'Customer portal: prototype (internship project)',
   eyebrow: 'Customer portal', h1: 'Your order, visible <em>step by step</em>.',
@@ -421,12 +421,12 @@ function tabSpec(o) {
   var approve = o.needsApproval ?
     '<form class="ap-box" id="approveForm"><h3>' + t('ap_title') + '</h3><p>' + t('ap_text') + '</p><label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></form>' :
     '<p class="ap-ok">' + ico('check') + t('ap_done') + ' ' + fmt(o.approvedOn) + '</p>';
-  return '<div class="sp-grid"><div><dl class="sp-dl">' +
+  return (o.needsApproval ? approve.replace('class="ap-box"', 'class="ap-box ap-top"') : '') + '<div class="sp-grid"><div><dl class="sp-dl">' +
     '<dt>' + t('sp_model') + '</dt><dd>' + o.model + '</dd>' +
     '<dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
     '<dt>' + t('sp_legs') + '</dt><dd>' + L(o.legs) + '</dd>' +
     (o.extra ? '<dt>' + t('sp_extra') + '</dt><dd>' + L(o.extra) + '</dd>' : '') +
-    '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + approve + '</div>' +
+    '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + (o.needsApproval ? '' : approve) + '</div>' +
     '<figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure></div>';
 }
 
@@ -460,6 +460,14 @@ function tabMessages(o) {
   return '<form class="m-form" id="msgForm"><textarea name="text" rows="2" placeholder="' + t('m_ph') + '" required></textarea><button class="btn fill" type="submit">' + t('m_send') + '</button></form><ul class="msgs">' + list + '</ul>';
 }
 
+function firstWaiting() { for (var i = 0; i < data.orders.length; i++) if (data.orders[i].needsApproval) return i; return 0; }
+function apAlert(o) {
+  var w = data.orders.map(function (x, i) { return x.needsApproval ? i : -1; }).filter(function (i) { return i >= 0; });
+  if (!w.length) return '';
+  var cur = data.orders.indexOf(o), target = w.indexOf(cur) >= 0 ? null : w[0];
+  return '<div class="ap-alert"><span class="ap-dot">!</span><p><strong>' + t('ap_wait') + '</strong> ' + w.map(function (i) { return data.orders[i].model + ' (' + data.orders[i].id + ')'; }).join(', ') + '</p>' +
+    (target === null ? '' : '<button type="button" class="btn fill" data-act="goapprove" data-i="' + target + '">' + t('ap_now') + ' →</button>') + '</div>';
+}
 function apInline(o) {
   var P = T[lang].pieces;
   return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline') + '</p>' +
@@ -484,7 +492,7 @@ function viewDashboard() {
     '<div class="d-acts"><button type="button" class="linkbtn" data-act="reset">' + t('d_reset') + '</button><button type="button" class="btn" data-act="logout">' + t('d_logout') + '</button></div></div></section>' +
   '<section class="wrap"><div class="inner d-grid">' +
     '<aside class="d-side"><span class="tracked">' + t('d_orders') + '</span>' + data.orders.map(orderCard).join('') + '</aside>' +
-    '<div class="d-main">' +
+    '<div class="d-main">' + apAlert(o) +
       '<div class="o-head"><img src="' + IMG + o.img + '" alt="' + o.model + '"><div><span class="o-id">' + o.id + '</span><h2>' + o.model + ' <em>· ' + o.sets + ' ' + t('d_sets') + '</em></h2>' +
         '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
       '<div class="o-when"><div class="ow-box">' + ico('cal') + '<div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong><em>' + t('d_week') + ' ' + week(o.load) + '</em></div></div>' +
@@ -565,10 +573,11 @@ document.addEventListener('click', function (e) {
   if (el.dataset.tab) { tab = el.dataset.tab; selStep = null; render(); return; }
   if (el.dataset.photo) { openPhoto(el.dataset.photo, el.dataset.cap); return; }
   var a = el.dataset.act;
-  if (a === 'demo') { authed = true; ssSet('zimasPortal.auth', '1'); sel = 0; tab = 'progress'; render(); scrollTo(0, 0); }
+  if (a === 'demo') { authed = true; ssSet('zimasPortal.auth', '1'); sel = firstWaiting(); tab = 'progress'; render(); scrollTo(0, 0); }
   else if (a === 'logout') { authed = false; ssSet('zimasPortal.auth', null); render(); scrollTo(0, 0); }
   else if (a === 'reset') { lsDel(KEY); data = seed(); sel = 0; tab = 'progress'; render(); }
   else if (a === 'change') openModal();
+  else if (a === 'goapprove') { sel = +el.dataset.i; tab = 'progress'; selStep = null; render(); var f = document.getElementById('approveForm'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (a === 'close') closeOverlays();
   else if (a === 'doc') toast(t('dl_docToast'));
 });

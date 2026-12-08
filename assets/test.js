@@ -237,7 +237,15 @@ function delivBox(o) {
   }
   return '<div class="dv-box" id="delivBox"><div class="dv-top"><span class="dv-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><strong>' + t('delivered') + '</strong><span>' + (d ? t('delivOn') + ' ' + fmt(d) + ' · ' : '') + t('delivX') + '</span></div></div>' + rev + '</div>';
 }
+function apAlertT(o) {
+  var w = S.orders.filter(function (x) { return x.needsApproval; });
+  if (!w.length) return '';
+  var lbl = { de: ['Wartet auf Ihre Freigabe:', 'Jetzt prüfen'], tr: ['Onayınızı bekliyor:', 'Şimdi kontrol et'], en: ['Waiting for your approval:', 'Check now'] }[lang] || ['Waiting for your approval:', 'Check now'];
+  return '<div class="ap-alert"><span class="ap-dot">!</span><p><strong>' + lbl[0] + '</strong> ' + w.map(function (x) { return esc(x.model) + ' (' + x.id + ')'; }).join(', ') + '</p>' +
+    (o.needsApproval ? '' : '<button type="button" class="btn fill" data-order="' + w[0].id + '">' + lbl[1] + ' →</button>') + '</div>';
+}
 function viewCustomer() {
+  if (!S.sel) { var wt = S.orders.filter(function (x) { return x.needsApproval; })[0]; if (wt) S.sel = wt.id; }
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0] || S.orders[0];
   var shopBtn = '<section class="wrap"><div class="inner"><p><button type="button" class="btn fill" data-act="vshop">+ ' + t('shop') + '</button></p></div></section>';
   if (!o) return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner"><div class="p-card">' + t('none') + '</div></div></section>';
@@ -250,11 +258,10 @@ function viewCustomer() {
   var change = open.length
     ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3>' + ((o.items || []).length > 1 ? '<label>' + t('item') + '<select name="item"><option value="">' + t('allItems') + '</option>' + o.items.map(function (it, n) { return '<option value="' + n + '">' + esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty + '</option>'; }).join('') + '</select></label>' : '') + '<label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
-  return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + orderHead(o) + payLine(o) +
+  return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + apAlertT(o) + orderHead(o) + (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') + payLine(o) +
     (!o.payment ? '<div class="b-pay due"><div><strong>' + t('due') + ': ' + eur(orderTotal(o)) + '</strong><span>' + (o.payReq ? t('dueX') : t('dueOpen')) + '</span></div><button type="button" class="btn fill" data-act="paynow" data-id="' + o.id + '">' + t('payNow') + '</button></div>' : '') +
     delivBox(o) +
     '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
-    (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') +
     '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
     '<div class="t-cols">' + change + '<form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form></div>' + msgsHTML(o) +
     '</div></div></section>';
