@@ -9,7 +9,7 @@ var DEMO = { email: 'demo@zimas.com', code: '2026' };
 var KEY = 'zimasPortal.v2';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
-var FIELDS = { qty: 1, dims: 1, fabric: 3, color: 3, legs: 4, delivery: 8, other: 8 };
+var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
 var NSTEP = 9;
 /* V2: 9 productiestappen samengevoegd tot 5 fases (testronde 1: "te veel stappen") */
 var PH = [[0], [1, 2, 3, 4], [5, 6], [7], [8]];
@@ -57,7 +57,8 @@ de: {
   lockFrom: 'Ab hier nicht mehr änderbar:',
   f_eyebrow: 'Häufige Fragen', f_h2: 'Was Kunden vor der <em>ersten Bestellung</em> wissen wollen.',
   faq: [
-    ['Bekomme ich genau das, was ich bestellt habe?', 'Vor der Produktion geben Sie Zeichnung, Maße, Stoffcode und Farbe frei. Erst danach starten wir. So gibt es keine Missverständnisse.'],
+    ['Wie wähle ich den Stoff?', 'Mit unserer Stoffkarte (Kartela) fühlen Sie alle ZİMAS-Stoffe vorab, zum Beispiel SKY, İPEK oder POİNT. Den gewählten Stoffcode geben Sie vor der Produktion frei. Die Kartela fragen Sie per WhatsApp an.'],
+    ['Bekomme ich genau das, was ich bestellt habe?', 'Vor der Produktion geben Sie Zeichnung, Maße und Stoffcode frei. Erst danach starten wir. So gibt es keine Missverständnisse.'],
     ['Wann wird meine Bestellung geliefert?', 'Im Portal sehen Sie den geplanten Verladetag und die geschätzte Lieferwoche. Ändert sich etwas, sehen Sie es sofort.'],
     ['Kann ich noch etwas ändern?', 'Ja, solange der betreffende Produktionsschritt noch nicht begonnen hat. Das Portal zeigt pro Schritt, was noch geht. Änderungen besprechen Sie per WhatsApp mit Ihrem Ansprechpartner.'],
     ['Wie sieht die Qualität aus?', 'Sie erhalten Fotos aus unserer Fabrik: Stoff, Gestell, Zwischenstand und fertiges Produkt.'],
@@ -72,11 +73,11 @@ de: {
   st_done: 'Erledigt', st_current: 'In Arbeit', st_next: 'Geplant', st_since: 'fertig ca.', st_plan: 'geplant ca.',
   ch_btn: 'Änderung anfragen', ch_none: 'Für diese Bestellung sind keine Änderungen mehr möglich. Sprechen Sie uns bei Fragen gern an.',
   ch_open: 'Noch änderbar:',
-  ap_title: 'Bitte geben Sie Ihre Bestellung frei', ap_text: 'Prüfen Sie Maße, Stoff und Farbe. Erst nach Ihrer Freigabe beginnt die Produktion.',
-  ap_check: 'Ich habe Zeichnung, Maße, Stoffcode und Farbe geprüft und gebe sie für die Produktion frei.',
+  ap_title: 'Bitte geben Sie Ihre Bestellung frei', ap_text: 'Prüfen Sie Maße und Stoff. Erst nach Ihrer Freigabe beginnt die Produktion.',
+  ap_check: 'Ich habe Zeichnung, Maße und Stoff geprüft und gebe sie für die Produktion frei.',
   ap_btn: 'Freigeben', ap_go: 'Zur Spezifikation', ap_done: 'Freigegeben am', ap_toast: 'Danke! Ihre Freigabe ist bei ZİMAS eingegangen.',
   ap_reply: 'Danke für Ihre Freigabe! Wir bestellen jetzt den Stoff und planen die Produktion ein.',
-  sp_model: 'Modell', sp_fabric: 'Stoffcode', sp_color: 'Farbe', sp_legs: 'Füße', sp_extra: 'Sonderwunsch', sp_piece: 'Teil', sp_qty: 'Anzahl', sp_size: 'Maße B × T × H (cm)',
+  sp_model: 'Modell', sp_fabric: 'Stoff (Kartela)', sp_color: 'Farbe', sp_legs: 'Füße', sp_extra: 'Sonderwunsch', sp_piece: 'Teil', sp_qty: 'Anzahl', sp_size: 'Maße B × T × H (cm)',
   sp_drawing: 'Zeichnung & Maße', pieces: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel' },
   dl_route: 'Transport', dl_factory: 'Werk Kayseri', dl_atFactory: 'Ihre Möbel sind noch im Werk.', dl_onWay: 'Unterwegs', dl_carrier: 'Spedition', dl_address: 'Lieferadresse',
   dl_pack: 'Packstücke', dl_vol: 'Volumen', dl_docs: 'Dokumente', dl_docToast: 'Demo: hier wird das echte Dokument heruntergeladen.', dl_tbd: 'wird bei Verladung bekannt',
@@ -127,7 +128,8 @@ tr: {
   lockFrom: 'Bu adımdan itibaren değiştirilemez:',
   f_eyebrow: 'Sık sorulan sorular', f_h2: 'Müşterilerin <em>ilk siparişten</em> önce sorduğu sorular.',
   faq: [
-    ['Sipariş ettiğim ürünün aynısını mı alacağım?', 'Üretimden önce çizim, ölçü, kumaş kodu ve rengi siz onaylarsınız. Üretim ancak bundan sonra başlar.'],
+    ['Kumaşı nasıl seçerim?', 'Kartelamızla tüm ZİMAS kumaşlarını (örneğin SKY, İPEK veya POİNT) önceden elinizle hissedersiniz. Seçtiğiniz kumaş kodunu üretimden önce onaylarsınız. Kartelayı WhatsApp’tan isteyebilirsiniz.'],
+    ['Sipariş ettiğim ürünün aynısını mı alacağım?', 'Üretimden önce çizim, ölçü ve kumaş kodunu siz onaylarsınız. Üretim ancak bundan sonra başlar.'],
     ['Siparişim ne zaman teslim edilir?', 'Portalda planlanan yükleme gününü ve tahmini teslim haftasını görürsünüz. Bir değişiklik olursa hemen görünür.'],
     ['Hâlâ değişiklik yapabilir miyim?', 'Evet, ilgili üretim adımı başlamadığı sürece. Portal her adımda neyin hâlâ mümkün olduğunu gösterir. Değişiklikleri WhatsApp’tan muhatabınızla konuşursunuz.'],
     ['Kalite nasıl?', 'Fabrikamızdan fotoğraflar alırsınız: kumaş, iskelet, ara aşama ve bitmiş ürün.'],
@@ -142,11 +144,11 @@ tr: {
   st_done: 'Tamamlandı', st_current: 'Devam ediyor', st_next: 'Planlandı', st_since: 'tahmini bitiş', st_plan: 'planlanan',
   ch_btn: 'Değişiklik talep et', ch_none: 'Bu sipariş için artık değişiklik yapılamaz. Sorularınız için bize ulaşabilirsiniz.',
   ch_open: 'Hâlâ değiştirilebilir:',
-  ap_title: 'Lütfen siparişinizi onaylayın', ap_text: 'Ölçüleri, kumaşı ve rengi kontrol edin. Üretim ancak onayınızdan sonra başlar.',
-  ap_check: 'Çizimi, ölçüleri, kumaş kodunu ve rengi kontrol ettim ve üretim için onaylıyorum.',
+  ap_title: 'Lütfen siparişinizi onaylayın', ap_text: 'Ölçüleri ve kumaşı kontrol edin. Üretim ancak onayınızdan sonra başlar.',
+  ap_check: 'Çizimi, ölçüleri ve kumaşı kontrol ettim ve üretim için onaylıyorum.',
   ap_btn: 'Onayla', ap_go: 'Spesifikasyona git', ap_done: 'Onay tarihi', ap_toast: "Teşekkürler! Onayınız ZİMAS'a ulaştı.",
   ap_reply: 'Onayınız için teşekkürler! Şimdi kumaşı sipariş edip üretimi planlıyoruz.',
-  sp_model: 'Model', sp_fabric: 'Kumaş kodu', sp_color: 'Renk', sp_legs: 'Ayaklar', sp_extra: 'Özel istek', sp_piece: 'Parça', sp_qty: 'Adet', sp_size: 'Ölçü G × D × Y (cm)',
+  sp_model: 'Model', sp_fabric: 'Kumaş (kartela)', sp_color: 'Renk', sp_legs: 'Ayaklar', sp_extra: 'Özel istek', sp_piece: 'Parça', sp_qty: 'Adet', sp_size: 'Ölçü G × D × Y (cm)',
   sp_drawing: 'Çizim ve ölçüler', pieces: { triple: 'Üçlü', double: 'İkili', arm: 'Berjer' },
   dl_route: 'Nakliye', dl_factory: 'Kayseri fabrika', dl_atFactory: 'Mobilyalarınız henüz fabrikada.', dl_onWay: 'Yolda', dl_carrier: 'Nakliye firması', dl_address: 'Teslimat adresi',
   dl_pack: 'Koli', dl_vol: 'Hacim', dl_docs: 'Belgeler', dl_docToast: 'Demo: burada gerçek belge indirilir.', dl_tbd: 'yüklemede belli olur',
@@ -197,7 +199,8 @@ en: {
   lockFrom: 'From here on no longer changeable:',
   f_eyebrow: 'FAQ', f_h2: 'What customers want to know before their <em>first order</em>.',
   faq: [
-    ['Will I get exactly what I ordered?', 'Before production you approve drawing, dimensions, fabric code and colour. Only then do we start.'],
+    ['How do I choose the fabric?', 'With our swatch card (kartela) you can feel every ZİMAS fabric first, for example SKY, İPEK or POİNT. You approve the chosen fabric code before production. Request the swatch card on WhatsApp.'],
+    ['Will I get exactly what I ordered?', 'Before production you approve drawing, dimensions and fabric code. Only then do we start.'],
     ['When will my order be delivered?', 'The portal shows the planned loading day and the estimated delivery week. If anything changes, you see it straight away.'],
     ['Can I still change something?', 'Yes, as long as the relevant production step has not started. The portal shows per step what is still possible. You discuss changes with your contact on WhatsApp.'],
     ['What about quality?', 'You receive photos from our factory: fabric, frame, progress and finished product.'],
@@ -212,11 +215,11 @@ en: {
   st_done: 'Done', st_current: 'In progress', st_next: 'Planned', st_since: 'ready approx.', st_plan: 'planned approx.',
   ch_btn: 'Request a change', ch_none: 'No more changes are possible for this order. Feel free to contact us with questions.',
   ch_open: 'Still changeable:',
-  ap_title: 'Please approve your order', ap_text: 'Check dimensions, fabric and colour. Production only starts after your approval.',
-  ap_check: 'I have checked the drawing, dimensions, fabric code and colour and approve them for production.',
+  ap_title: 'Please approve your order', ap_text: 'Check dimensions and fabric. Production only starts after your approval.',
+  ap_check: 'I have checked the drawing, dimensions and fabric and approve them for production.',
   ap_btn: 'Approve', ap_go: 'Go to specification', ap_done: 'Approved on', ap_toast: 'Thank you! Your approval has reached ZİMAS.',
   ap_reply: 'Thank you for your approval! We are now ordering the fabric and scheduling production.',
-  sp_model: 'Model', sp_fabric: 'Fabric code', sp_color: 'Colour', sp_legs: 'Legs', sp_extra: 'Custom request', sp_piece: 'Piece', sp_qty: 'Qty', sp_size: 'Size W × D × H (cm)',
+  sp_model: 'Model', sp_fabric: 'Fabric (swatch card)', sp_color: 'Colour', sp_legs: 'Legs', sp_extra: 'Custom request', sp_piece: 'Piece', sp_qty: 'Qty', sp_size: 'Size W × D × H (cm)',
   sp_drawing: 'Drawing & dimensions', pieces: { triple: 'Three-seater', double: 'Two-seater', arm: 'Armchair' },
   dl_route: 'Transport', dl_factory: 'Kayseri factory', dl_atFactory: 'Your furniture is still at the factory.', dl_onWay: 'On the way', dl_carrier: 'Carrier', dl_address: 'Delivery address',
   dl_pack: 'Packages', dl_vol: 'Volume', dl_docs: 'Documents', dl_docToast: 'Demo: the real document would download here.', dl_tbd: 'known at loading',
@@ -277,7 +280,7 @@ function seed() {
       },
       {
         id: 'ZM-26-0119', model: 'Nova', img: 'k-nova.webp', drawing: 'c-nova.webp', sets: 5,
-        fabric: 'POİNT 807-802', color: tx('Creme / Taupe', 'Krem / vizon', 'Cream / taupe'), swatch: '#cbbfae',
+        fabric: 'POİNT 807', color: tx('Creme / Taupe', 'Krem / vizon', 'Cream / taupe'), swatch: '#cbbfae',
         legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'), extra: null,
         pieces: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
         cur: 8, needsApproval: false, approvedOn: '2026-10-21',
@@ -420,8 +423,7 @@ function tabSpec(o) {
     '<p class="ap-ok">' + ico('check') + t('ap_done') + ' ' + fmt(o.approvedOn) + '</p>';
   return '<div class="sp-grid"><div><dl class="sp-dl">' +
     '<dt>' + t('sp_model') + '</dt><dd>' + o.model + '</dd>' +
-    '<dt>' + t('sp_fabric') + '</dt><dd>' + o.fabric + '</dd>' +
-    '<dt>' + t('sp_color') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + L(o.color) + '</dd>' +
+    '<dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
     '<dt>' + t('sp_legs') + '</dt><dd>' + L(o.legs) + '</dd>' +
     (o.extra ? '<dt>' + t('sp_extra') + '</dt><dd>' + L(o.extra) + '</dd>' : '') +
     '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + approve + '</div>' +
@@ -461,7 +463,7 @@ function tabMessages(o) {
 function apInline(o) {
   var P = T[lang].pieces;
   return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline') + '</p>' +
-    '<dl class="ap-sum"><dt>' + t('sp_fabric') + '</dt><dd>' + o.fabric + '</dd><dt>' + t('sp_color') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + L(o.color) + '</dd>' +
+    '<dl class="ap-sum"><dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
     '<dt>' + t('sp_size') + '</dt><dd>' + o.pieces.map(function (p) { return P[p[0]] + ' ' + p[2]; }).join('<br>') + '</dd></dl>' +
     '<label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></div>' +
     '<button type="button" class="ph-img fit ap-draw" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"><span>' + t('sp_drawing') + '</span></button></form>';
