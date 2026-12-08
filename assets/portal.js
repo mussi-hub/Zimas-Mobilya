@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '903525031905';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v2';
+var KEY = 'zimasPortal.v2b';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -266,8 +266,9 @@ function seed() {
         load: '2026-12-18', deliver: '2026-12-23', transit: 0, carrier: null, packages: null, volume: null,
         photos: {
           0: [{ src: 'c-rolex.webp', cap: tx('Zeichnung Rolex', 'Rolex çizimi', 'Rolex drawing') }],
-          1: [{ ph: 'cutting' }], 2: [{ ph: 'frame' }],
-          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }, { src: 'k-rolex-2.webp', cap: tx('Zwischenstand Bezug', 'Döşeme ara aşama', 'Upholstery progress') }]
+          1: [{ src: '/assets/fabriek/cnc.webp', cap: tx('CNC-Zuschnitt der Gestellteile', 'İskelet parçalarının CNC kesimi', 'CNC cutting of frame parts') }],
+          2: [{ src: '/assets/fabriek/gestelle.webp', cap: tx('Holzgestelle in der Werkstatt', 'Atölyede ahşap iskeletler', 'Wooden frames in the workshop') }, { src: '/assets/fabriek/metall.webp', cap: tx('Metallwerkstatt', 'Metal atölyesi', 'Metal workshop') }],
+          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }, { src: '/assets/fabriek/werkstatt.webp', cap: tx('Polsterei – Garnituren vor dem Bezug', 'Döşemehane – kaplama öncesi takımlar', 'Upholstery – sets before covering') }]
         },
         notes: {
           0: tx('Sonderwunsch +20 cm am Dreisitzer übernommen.', 'Üçlüde +20 cm özel istek eklendi.', 'Custom +20 cm on the three-seater added.'),
@@ -288,8 +289,9 @@ function seed() {
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
         carrier: 'Demo Lojistik (TIR 38 ABC 123)', packages: 15, volume: '21 m³',
         photos: {
-          5: [{ src: 'k-nova.webp', cap: tx('Fertige Garnitur Nova', 'Bitmiş Nova takımı', 'Finished Nova set') }, { src: 'g/k-nova-1t.webp', cap: tx('Detail', 'Detay', 'Detail') }],
-          8: [{ ph: 'transit' }]
+          5: [{ src: '/assets/fabriek/qc-sofa.webp', cap: tx('Endkontrolle fertiger Sofa', 'Bitmiş kanepe son kontrol', 'Final check of finished sofa') }, { src: '/assets/fabriek/qc-ecke.webp', cap: tx('Kontrolle Ecksofa', 'Köşe koltuk kontrolü', 'Corner sofa check') }],
+          7: [{ src: '/assets/fabriek/verpackt.webp', cap: tx('Verpackt in Luftpolsterfolie', 'Balonlu naylonla paketlendi', 'Packed in bubble wrap') }, { src: '/assets/fabriek/kartons.webp', cap: tx('Kleinteile in ZİMAS-Kartons', 'Küçük parçalar ZİMAS kolilerinde', 'Small parts in ZİMAS boxes') }],
+          8: [{ src: '/assets/fabriek/verladen.webp', cap: tx('Bereit am Verladetor', 'Yükleme kapısında hazır', 'Ready at the loading door') }]
         },
         notes: { 8: tx('15 Packstücke verladen, Ankunft in Köln ca. 09.12.', '15 koli yüklendi, Köln’e varış yaklaşık 09.12.', '15 packages loaded, arrival in Cologne approx. 9 Dec.') },
         msgs: [{ from: 'zimas', date: '2026-12-02', text: tx('Ihre Nova-Garnituren sind heute verladen worden. Dokumente stehen im Portal.', 'Nova takımlarınız bugün yüklendi. Belgeler portalda.', 'Your Nova sets were loaded today. Documents are in the portal.') }]
@@ -386,7 +388,8 @@ function orderCard(o, i) {
 
 function photoHTML(p) {
   if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'transit' ? 'truck' : 'frame') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
-  return '<button type="button" class="ph-img' + (/^c-/.test(p.src) ? ' fit' : '') + '" data-photo="' + IMG + p.src + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + IMG + p.src + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
+  var u = /^(\/|https?:)/.test(p.src) ? p.src : IMG + p.src;
+  return '<button type="button" class="ph-img' + (/^c-/.test(p.src) ? ' fit' : '') + '" data-photo="' + u + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + u + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
 }
 
 function stepItem(o, i) {
