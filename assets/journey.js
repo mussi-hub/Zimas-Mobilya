@@ -158,7 +158,19 @@ var ICO = {
   qc: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', ready: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   transit: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'
 };
+function phaseOf(ph, i) { for (var p = 0; p < ph.length; p++) if (ph[p].indexOf(i) >= 0) return p; return 0; }
+function phaseState(ph, p, cur) { if (cur == null) return 'all'; var a = ph[p][0], b = ph[p][ph[p].length - 1]; return cur > b ? 'done' : cur >= a ? 'current' : 'next'; }
+function renderPhaseList(el, o, lang, cur, sel) {
+  var ph = o.phases, selP = sel == null ? null : phaseOf(ph, sel);
+  el.innerHTML = '<ol class="jr-list">' + ph.map(function (st, p) {
+    var state = phaseState(ph, p, cur), k = KEYS[st[st.length - 1]];
+    var dot = state === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
+    return '<li class="jr-li ' + state + (selP === p ? ' sel' : '') + '" data-step="' + st[0] + '" tabindex="0" role="button"><span class="jr-ld">' + dot + '</span><span class="jr-lt"><b>' + (p + 1) + '. ' + o.titles[p] + '</b>' +
+      (state === 'current' ? '<em>' + (o.here || HERE[lang]) + '</em>' : '') + '</span></li>';
+  }).join('') + '</ol>';
+}
 function renderList(el, o, lang, cur, sel) {
+  if (o.phases) return renderPhaseList(el, o, lang, cur, sel);
   var html = '<ol class="jr-list">' + KEYS.map(function (k, i) {
     var state = cur == null ? 'all' : i < cur ? 'done' : i === cur ? 'current' : 'next';
     var dot = state === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
@@ -190,10 +202,15 @@ function render(el, o) {
     var tile = '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + base[1].toFixed(1) + '" rx="' + (1.05 * S).toFixed(1) + '" ry="' + (0.6 * S).toFixed(1) + '" class="jr-tile"/>';
     body += '<g class="jr-st ' + state + (sel === i ? ' sel' : '') + '" data-step="' + i + '" tabindex="0" role="button" aria-label="' + (i + 1) + '. ' + TXT[lang][k][0] + '">' + tile + ILL[k](s[0], s[1]) + '</g>';
     var lp = P(s[0], s[1], 2.05);
-    var title = TXT[lang][k][0];
-    labels += '<g class="jr-lab ' + state + (sel === i ? ' sel' : '') + '" data-step="' + i + '" transform="translate(' + lp[0].toFixed(1) + ',' + lp[1].toFixed(1) + ')">' +
-      (state === 'current' ? '<circle r="22" class="jr-pulse"/>' : '') +
-      '<circle r="13" class="jr-num"/><text class="jr-n" text-anchor="middle" dy="4.5">' + (state === 'done' ? '✓' : i + 1) + '</text>' +
+    var title = TXT[lang][k][0], num = i + 1, lstate = state, lsel = sel === i, show = true;
+    if (o.phases) {
+      var pi = phaseOf(o.phases, i);
+      show = o.phases[pi][0] === i; title = o.titles[pi]; num = pi + 1; lstate = phaseState(o.phases, pi, cur);
+      lsel = sel != null && phaseOf(o.phases, sel) === pi;
+    }
+    if (show) labels += '<g class="jr-lab ' + lstate + (lsel ? ' sel' : '') + '" data-step="' + i + '" transform="translate(' + lp[0].toFixed(1) + ',' + lp[1].toFixed(1) + ')">' +
+      (lstate === 'current' ? '<circle r="22" class="jr-pulse"/>' : '') +
+      '<circle r="13" class="jr-num"/><text class="jr-n" text-anchor="middle" dy="4.5">' + (lstate === 'done' ? '✓' : num) + '</text>' +
       '<text class="jr-t" x="20" dy="4.5">' + title + '</text></g>';
     if (state === 'current') {
       var hp = P(s[0], s[1], 2.05), txt = o.here || HERE[lang], wdt = txt.length * 7.2 + 26;
@@ -230,5 +247,5 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* bij draaien/verkleinen opnieuw tekenen */
 var rzT; addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { document.querySelectorAll('.jr').forEach(function (el) { if (el._jr) render(el, el._jr); }); }, 200); });
-window.ZJ = { KEYS: KEYS, TXT: TXT, render: render };
+window.ZJ = { KEYS: KEYS, TXT: TXT, render: render, phaseOf: phaseOf };
 })();

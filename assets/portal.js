@@ -6,16 +6,32 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '903525031905';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v1';
+var KEY = 'zimasPortal.v2';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, color: 3, legs: 4, delivery: 8, other: 8 };
 var NSTEP = 9;
+/* V2: 9 productiestappen samengevoegd tot 5 fases (testronde 1: "te veel stappen") */
+var PH = [[0], [1, 2, 3, 4], [5, 6], [7], [8]];
+var PHK = ['order', 'production', 'qc', 'ready', 'transit'];
+var PHICO = ['order', 'frame', 'search', 'qc', 'truck'];
+var NPH = 5;
+var TEL = '+903525031905';
 
 /* ---------------- teksten ---------------- */
 var T = {
 de: {
-  ribbon: 'Prototyp – alle Bestellungen sind Demo-Daten',
+  ribbon: 'Prototyp V2 – alle Bestellungen sind Demo-Daten',
+  ph: {
+    order: ['Bestellung & Freigabe', 'Ihre Bestellung ist da. Sie prüfen Maße, Stoff und Farbe und geben alles frei – erst dann startet die Produktion.'],
+    production: ['Produktion', 'Gestell, Polsterung, Bezug und Montage in unserer Fabrik in Kayseri – mit Fotos aus der Werkstatt.'],
+    qc: ['Qualitätskontrolle', 'Wir prüfen Maße, Nähte, Stoff und Stabilität jedes Teils. Sie sehen ein Foto des fertigen Produkts.'],
+    ready: ['Verpackt & bereit', 'Transportsicher verpackt und bereit zur Verladung in den LKW.'],
+    transit: ['Verladen & unterwegs', 'Ihre Möbel sind im LKW auf dem Weg zu Ihnen. Sie sehen Lieferwoche, Packstücke und Dokumente.']
+  },
+  ct_title: 'Ihr Ansprechpartner', ct_name: 'Melike · Vertrieb ZİMAS', ct_wa: 'WhatsApp', ct_call: 'Anrufen',
+  ct_open: 'Noch änderbar: {f}. Änderungen einfach per WhatsApp oder Telefon.', ct_msg: 'Hallo Melike, Frage zu Bestellung {id} ({m}): ',
+  ap_inline: 'Prüfen und direkt hier freigeben:', d_phase: 'Phase {a} von {b}',
   nav_home: 'Startseite', nav_about: 'Über uns', nav_sofas: 'Sofagarnituren', nav_corner: 'Ecksofas', nav_chairs: 'Stühle', nav_contact: 'Kontakt', nav_portal: 'Kundenportal',
   foot_tag: 'Sofagarnituren, Ecksofas und Stühle – hergestellt in Kayseri.', foot_coll: 'Kollektion', foot_corp: 'Unternehmen', foot_proto: 'Kundenportal: Prototyp (Praktikumsprojekt)',
   eyebrow: 'Kundenportal', h1: 'Ihre Bestellung, <em>Schritt für Schritt</em> sichtbar.',
@@ -24,9 +40,9 @@ de: {
   l_hint: 'Sie erhalten einen 6-stelligen Code per E-Mail. Kein Passwort nötig.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
   l_demo: 'Nur anschauen?', l_demoBtn: 'Mit Demo-Konto ansehen',
   n_title: 'Noch kein Kunde?', n_text: 'So begleitet Sie ZİMAS bei Ihrer ersten Bestellung:',
-  n_b: ['Sie geben Maße, Stoff und Farbe vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen anfragen, solange es noch möglich ist.'],
+  n_b: ['Sie geben Maße, Stoff und Farbe vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen direkt per WhatsApp mit Ihrem festen Ansprechpartner.'],
   n_btn: 'So funktioniert es',
-  h_eyebrow: 'Von Entwurf bis LKW', h_h2: '8 Schritte, <em>keine</em> Überraschungen.',
+  h_eyebrow: 'Von Entwurf bis LKW', h_h2: '5 Schritte, <em>keine</em> Überraschungen.',
   h_lead: 'Bei jedem Schritt sehen Sie den Stand, das Datum und – wo möglich – ein Foto. Pro Schritt steht dabei, was ab dann nicht mehr geändert werden kann.',
   s: {
     order: ['Bestellung eingegangen', 'Ihre Bestellung ist registriert. Sie erhalten die Auftragsbestätigung mit Bestellnummer.'],
@@ -43,7 +59,7 @@ de: {
   faq: [
     ['Bekomme ich genau das, was ich bestellt habe?', 'Vor der Produktion geben Sie Zeichnung, Maße, Stoffcode und Farbe frei. Erst danach starten wir. So gibt es keine Missverständnisse.'],
     ['Wann wird meine Bestellung geliefert?', 'Im Portal sehen Sie den geplanten Verladetag und die geschätzte Lieferwoche. Ändert sich etwas, sehen Sie es sofort.'],
-    ['Kann ich noch etwas ändern?', 'Ja, solange der betreffende Produktionsschritt noch nicht begonnen hat. Das Portal zeigt pro Schritt, was noch geht.'],
+    ['Kann ich noch etwas ändern?', 'Ja, solange der betreffende Produktionsschritt noch nicht begonnen hat. Das Portal zeigt pro Schritt, was noch geht. Änderungen besprechen Sie per WhatsApp mit Ihrem Ansprechpartner.'],
     ['Wie sieht die Qualität aus?', 'Sie erhalten Fotos aus unserer Fabrik: Stoff, Gestell, Zwischenstand und fertiges Produkt.'],
     ['Sind Sonderwünsche möglich?', 'Zum Beispiel ein längerer Dreisitzer gegen Aufpreis. Der Aufpreis steht vor der Freigabe in Ihrer Spezifikation.'],
     ['Wie läuft der Transport?', 'Nach der Verladung sehen Sie Packstücke, Volumen, Spedition und die Transportdokumente.']
@@ -75,7 +91,17 @@ de: {
   close: 'Schließen', allSteps: 'Alle Schritte als Liste', play: 'Ablauf abspielen'
 },
 tr: {
-  ribbon: 'Prototip – tüm siparişler demo verisidir',
+  ribbon: 'Prototip V2 – tüm siparişler demo verisidir',
+  ph: {
+    order: ['Sipariş ve onay', 'Siparişiniz geldi. Ölçü, kumaş ve rengi kontrol edip onaylarsınız – üretim ancak bundan sonra başlar.'],
+    production: ['Üretim', 'İskelet, sünger, döşeme ve montaj Kayseri’deki fabrikamızda – atölyeden fotoğraflarla.'],
+    qc: ['Kalite kontrol', 'Her parçanın ölçüsünü, dikişini, kumaşını ve sağlamlığını kontrol ederiz. Bitmiş ürünün fotoğrafını görürsünüz.'],
+    ready: ['Paketlendi, hazır', 'Taşımaya uygun paketlendi ve tıra yüklenmeye hazır.'],
+    transit: ['Yüklendi, yolda', 'Mobilyalarınız tırda, size doğru yolda. Teslim haftasını, koli sayısını ve belgeleri görürsünüz.']
+  },
+  ct_title: 'Muhatabınız', ct_name: 'Melike · ZİMAS Satış', ct_wa: 'WhatsApp', ct_call: 'Ara',
+  ct_open: 'Hâlâ değiştirilebilir: {f}. Değişiklikleri WhatsApp veya telefonla iletin.', ct_msg: 'Merhaba Melike, {id} ({m}) siparişi hakkında: ',
+  ap_inline: 'Kontrol edin ve buradan onaylayın:', d_phase: 'Aşama {a} / {b}',
   nav_home: 'Anasayfa', nav_about: 'Hakkımızda', nav_sofas: 'Koltuk Takımları', nav_corner: 'Köşe Takımları', nav_chairs: 'Sandalyeler', nav_contact: 'İletişim', nav_portal: 'Müşteri Portalı',
   foot_tag: "Kayseri'de üretilen koltuk takımları, köşe takımları ve sandalyeler.", foot_coll: 'Koleksiyon', foot_corp: 'Kurumsal', foot_proto: 'Müşteri portalı: prototip (staj projesi)',
   eyebrow: 'Müşteri Portalı', h1: 'Siparişiniz, <em>adım adım</em> görünür.',
@@ -84,9 +110,9 @@ tr: {
   l_hint: '6 haneli kod e-postanıza gelir. Şifre gerekmez.', l_err: 'E-posta veya erişim kodu hatalı.',
   l_demo: 'Sadece bakmak mı?', l_demoBtn: 'Demo hesabıyla incele',
   n_title: 'Henüz müşterimiz değil misiniz?', n_text: 'ZİMAS ilk siparişinizde size şöyle eşlik eder:',
-  n_b: ['Üretimden önce ölçü, kumaş ve rengi yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Mümkün olduğu sürece değişiklik talep edebilirsiniz.'],
+  n_b: ['Üretimden önce ölçü, kumaş ve rengi yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Değişiklikleri sabit muhatabınızla doğrudan WhatsApp’tan konuşun.'],
   n_btn: 'Nasıl çalışır?',
-  h_eyebrow: 'Tasarımdan tıra', h_h2: '8 adım, <em>sürpriz</em> yok.',
+  h_eyebrow: 'Tasarımdan tıra', h_h2: '5 adım, <em>sürpriz</em> yok.',
   h_lead: 'Her adımda durumu, tarihi ve mümkünse bir fotoğrafı görürsünüz. Her adımda, o andan itibaren neyin değiştirilemeyeceği de yazılıdır.',
   s: {
     order: ['Sipariş alındı', 'Siparişiniz kaydedildi. Sipariş numaralı onay belgesini alırsınız.'],
@@ -103,7 +129,7 @@ tr: {
   faq: [
     ['Sipariş ettiğim ürünün aynısını mı alacağım?', 'Üretimden önce çizim, ölçü, kumaş kodu ve rengi siz onaylarsınız. Üretim ancak bundan sonra başlar.'],
     ['Siparişim ne zaman teslim edilir?', 'Portalda planlanan yükleme gününü ve tahmini teslim haftasını görürsünüz. Bir değişiklik olursa hemen görünür.'],
-    ['Hâlâ değişiklik yapabilir miyim?', 'Evet, ilgili üretim adımı başlamadığı sürece. Portal her adımda neyin hâlâ mümkün olduğunu gösterir.'],
+    ['Hâlâ değişiklik yapabilir miyim?', 'Evet, ilgili üretim adımı başlamadığı sürece. Portal her adımda neyin hâlâ mümkün olduğunu gösterir. Değişiklikleri WhatsApp’tan muhatabınızla konuşursunuz.'],
     ['Kalite nasıl?', 'Fabrikamızdan fotoğraflar alırsınız: kumaş, iskelet, ara aşama ve bitmiş ürün.'],
     ['Özel istekler mümkün mü?', 'Örneğin ek ücretle daha uzun bir üçlü koltuk. Ek ücret, onaydan önce spesifikasyonunuzda yazar.'],
     ['Nakliye nasıl işliyor?', 'Yüklemeden sonra koli sayısını, hacmi, nakliye firmasını ve belgeleri görürsünüz.']
@@ -135,7 +161,17 @@ tr: {
   close: 'Kapat', allSteps: 'Tüm adımlar liste halinde', play: 'Süreci oynat'
 },
 en: {
-  ribbon: 'Prototype – all orders are demo data',
+  ribbon: 'Prototype V2 – all orders are demo data',
+  ph: {
+    order: ['Order & approval', 'Your order is in. You check dimensions, fabric and colour and approve them – only then does production start.'],
+    production: ['Production', 'Frame, foam, upholstery and assembly in our factory in Kayseri – with photos from the workshop.'],
+    qc: ['Quality check', 'We check the dimensions, seams, fabric and stability of every piece. You see a photo of the finished product.'],
+    ready: ['Packed & ready', 'Packed for transport and ready to be loaded onto the truck.'],
+    transit: ['Loaded & on the way', 'Your furniture is on the truck, on its way to you. You see the delivery week, packages and documents.']
+  },
+  ct_title: 'Your contact', ct_name: 'Melike · ZİMAS Sales', ct_wa: 'WhatsApp', ct_call: 'Call',
+  ct_open: 'Still changeable: {f}. Just send changes via WhatsApp or phone.', ct_msg: 'Hi Melike, about order {id} ({m}): ',
+  ap_inline: 'Check and approve right here:', d_phase: 'Phase {a} of {b}',
   nav_home: 'Home', nav_about: 'About us', nav_sofas: 'Sofa sets', nav_corner: 'Corner sofas', nav_chairs: 'Chairs', nav_contact: 'Contact', nav_portal: 'Customer portal',
   foot_tag: 'Sofa sets, corner sofas and chairs – made in Kayseri.', foot_coll: 'Collection', foot_corp: 'Company', foot_proto: 'Customer portal: prototype (internship project)',
   eyebrow: 'Customer portal', h1: 'Your order, visible <em>step by step</em>.',
@@ -144,9 +180,9 @@ en: {
   l_hint: 'You will receive a 6-digit code by email. No password needed.', l_err: 'Email or access code is incorrect.',
   l_demo: 'Just looking?', l_demoBtn: 'View with demo account',
   n_title: 'Not a customer yet?', n_text: 'This is how ZİMAS supports your first order:',
-  n_b: ['You approve dimensions, fabric and colour in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Request changes while they are still possible.'],
+  n_b: ['You approve dimensions, fabric and colour in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Discuss changes directly on WhatsApp with your fixed contact.'],
   n_btn: 'How it works',
-  h_eyebrow: 'From design to truck', h_h2: '8 steps, <em>no</em> surprises.',
+  h_eyebrow: 'From design to truck', h_h2: '5 steps, <em>no</em> surprises.',
   h_lead: 'At every step you see the status, the date and, where possible, a photo. Each step also shows what can no longer be changed from then on.',
   s: {
     order: ['Order received', 'Your order is registered. You receive the order confirmation with your order number.'],
@@ -163,7 +199,7 @@ en: {
   faq: [
     ['Will I get exactly what I ordered?', 'Before production you approve drawing, dimensions, fabric code and colour. Only then do we start.'],
     ['When will my order be delivered?', 'The portal shows the planned loading day and the estimated delivery week. If anything changes, you see it straight away.'],
-    ['Can I still change something?', 'Yes, as long as the relevant production step has not started. The portal shows per step what is still possible.'],
+    ['Can I still change something?', 'Yes, as long as the relevant production step has not started. The portal shows per step what is still possible. You discuss changes with your contact on WhatsApp.'],
     ['What about quality?', 'You receive photos from our factory: fabric, frame, progress and finished product.'],
     ['Are custom requests possible?', 'For example a longer three-seater at extra cost. The surcharge is in your specification before you approve.'],
     ['How does transport work?', 'After loading you see packages, volume, carrier and the transport documents.']
@@ -291,6 +327,10 @@ function week(iso) {
 }
 function openFields(o) { return Object.keys(FIELDS).filter(function (f) { return o.cur < FIELDS[f]; }); }
 function stepState(o, k) { return k < o.cur ? 'done' : k === o.cur ? 'current' : 'next'; }
+function phaseOf(i) { return window.ZJ.phaseOf(PH, i); }
+function phState(o, p) { var a = PH[p][0], b = PH[p][PH[p].length - 1]; return o.cur > b ? 'done' : o.cur >= a ? 'current' : 'next'; }
+function phTitles() { return PHK.map(function (k) { return T[lang].ph[k][0]; }); }
+function phLocks(p) { return Object.keys(FIELDS).filter(function (f) { return PH[p].indexOf(FIELDS[f]) >= 0; }).map(function (f) { return T[lang].fields[f]; }); }
 function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
 /* ---------------- iconen ---------------- */
@@ -303,6 +343,10 @@ var ICON = {
   upholstery: '<path d="M4 20 18 6M15 4l5 5M6 14l4 4"/><circle cx="18" cy="6" r="1"/>',
   qc: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   truck: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>',
+  wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-1-2z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   check: '<path d="M5 12l5 5 9-10"/>', chat: '<path d="M4 5h16v11H8l-4 4z"/>', doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
 };
 function ico(n, cls) { return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
@@ -331,9 +375,9 @@ function viewPublic() {
 
 function orderCard(o, i) {
   var pct = Math.round(Math.min(o.cur + (o.cur >= 8 ? 0.5 : 0), NSTEP) / NSTEP * 100);
-  var badge = o.needsApproval ? '<span class="badge warn">' + t('d_action') + '</span>' : o.cur >= 8 ? '<span class="badge ok">' + t('d_loaded') + '</span>' : '<span class="badge">' + T[lang].s[STEPS[o.cur]][0] + '</span>';
+  var badge = o.needsApproval ? '<span class="badge warn">' + t('d_action') + '</span>' : o.cur >= 8 ? '<span class="badge ok">' + t('d_loaded') + '</span>' : '<span class="badge">' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</span>';
   return '<button type="button" class="o-card' + (i === sel ? ' on' : '') + '" data-order="' + i + '"><img src="' + IMG + o.img + '" alt="" loading="lazy">' +
-    '<span class="o-meta"><span class="o-id">' + o.id + '</span><strong>' + o.model + '</strong><span class="o-sub">' + o.sets + ' ' + t('d_sets') + ' · ' + t('d_load') + ': ' + fmt(o.load) + '</span>' +
+    '<span class="o-meta"><span class="o-id">' + o.id + '</span><strong>' + o.model + '</strong><span class="o-sub">' + o.sets + ' ' + t('d_sets') + '</span><span class="o-load">' + ico('cal') + t('d_load') + ': <b>' + fmt(o.load) + '</b></span>' +
     '<span class="o-bar"><i style="width:' + pct + '%"></i></span>' + badge + '</span></button>';
 }
 
@@ -346,25 +390,24 @@ function stepItem(o, i) {
   return tabList(o, [i]);
 }
 function tabProgress(o) {
-  var i = selStep == null ? Math.min(o.cur, NSTEP - 1) : selStep;
+  var i = selStep == null ? phaseOf(o.cur) : selStep;
   return '<div class="jr-wrap"><div class="jr" id="jrOrder"></div></div><div class="jr-detail">' + stepItem(o, i) + '</div>' +
     '<details class="jr-all"><summary>' + t('allSteps') + '</summary>' + tabList(o) + '</details>';
 }
 function tabList(o, only) {
-  var s = T[lang].s;
-  return '<ol class="tl">' + STEPS.map(function (k, i) {
-    if (only && only.indexOf(i) < 0) return '';
-    var st = stepState(o, i);
-    var when = st === 'done' ? '✓ ' + fmt(o.dates[i]) : st === 'current' ? t('st_since') + ' ' + fmt(o.dates[i]) : t('st_plan') + ' ' + fmt(o.dates[i]);
-    var locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === i; }).map(function (f) { return T[lang].fields[f]; });
-    var photos = (o.photos[i] || []).map(photoHTML).join('');
+  return '<ol class="tl">' + PH.map(function (st, p) {
+    if (only && only.indexOf(p) < 0) return '';
+    var k = PHK[p], ps = phState(o, p), last = st[st.length - 1];
+    var when = ps === 'done' ? '✓ ' + fmt(o.dates[last]) : ps === 'current' ? t('st_since') + ' ' + fmt(o.dates[last]) : t('st_plan') + ' ' + fmt(o.dates[last]);
+    var locks = phLocks(p);
+    var photos = st.map(function (i) { return (o.photos[i] || []).map(photoHTML).join(''); }).join('');
+    var note = ''; st.forEach(function (i) { if (o.notes[i]) note = o.notes[i]; });
     var extra = '';
-    if (st === 'current' && k === 'order' && o.needsApproval) extra = '<div class="tl-action"><strong>' + t('ap_title') + '</strong><button type="button" class="btn fill" data-tab="spec">' + t('ap_go') + ' →</button></div>';
-    return '<li class="tl-step ' + st + '"><div class="tl-dot">' + (st === 'done' ? ico('check') : ico(k)) + '</div><div class="tl-body">' +
-      '<div class="tl-top"><h3>' + s[k][0] + '</h3><span class="tl-st">' + t('st_' + st) + '</span><span class="tl-date">' + when + '</span></div>' +
-      '<p>' + s[k][1] + '</p>' + (o.notes[i] ? '<p class="tl-note">' + ico('chat') + esc(L(o.notes[i])) + '</p>' : '') + extra +
+    return '<li class="tl-step ' + ps + '"><div class="tl-dot">' + (ps === 'done' ? ico('check') : ico(PHICO[p])) + '</div><div class="tl-body">' +
+      '<div class="tl-top"><h3>' + (p + 1) + '. ' + T[lang].ph[k][0] + '</h3><span class="tl-st">' + t('st_' + ps) + '</span><span class="tl-date">' + when + '</span></div>' +
+      '<p>' + T[lang].ph[k][1] + '</p>' + (note ? '<p class="tl-note">' + ico('chat') + esc(L(note)) + '</p>' : '') + extra +
       (photos ? '<div class="tl-photos">' + photos + '</div>' : '') +
-      (locks.length && st !== 'done' ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') +
+      (locks.length && ps !== 'done' ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') +
       '</div></li>';
   }).join('') + '</ol>';
 }
@@ -415,14 +458,24 @@ function tabMessages(o) {
   return '<form class="m-form" id="msgForm"><textarea name="text" rows="2" placeholder="' + t('m_ph') + '" required></textarea><button class="btn fill" type="submit">' + t('m_send') + '</button></form><ul class="msgs">' + list + '</ul>';
 }
 
+function apInline(o) {
+  var P = T[lang].pieces;
+  return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline') + '</p>' +
+    '<dl class="ap-sum"><dt>' + t('sp_fabric') + '</dt><dd>' + o.fabric + '</dd><dt>' + t('sp_color') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + L(o.color) + '</dd>' +
+    '<dt>' + t('sp_size') + '</dt><dd>' + o.pieces.map(function (p) { return P[p[0]] + ' ' + p[2]; }).join('<br>') + '</dd></dl>' +
+    '<label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></div>' +
+    '<button type="button" class="ph-img fit ap-draw" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"><span>' + t('sp_drawing') + '</span></button></form>';
+}
 function viewDashboard() {
   var o = data.orders[sel];
   var fields = openFields(o);
-  var tabs = ['progress', 'spec', 'delivery', 'msg'].map(function (k) {
+  var tabs = ['progress', 'spec', 'delivery'].map(function (k) {
     var dot = (k === 'spec' && o.needsApproval) ? '<i class="dot"></i>' : '';
     return '<button type="button" role="tab" aria-selected="' + (tab === k) + '" class="tab' + (tab === k ? ' on' : '') + '" data-tab="' + k + '">' + t('tab_' + k) + dot + '</button>';
   }).join('');
-  var body = tab === 'spec' ? tabSpec(o) : tab === 'delivery' ? tabDelivery(o) : tab === 'msg' ? tabMessages(o) : tabProgress(o);
+  if (tab === 'msg') tab = 'progress';
+  var body = tab === 'spec' ? tabSpec(o) : tab === 'delivery' ? tabDelivery(o) : tabProgress(o);
+  var loaded = o.cur >= 8;
   var pct = Math.round(Math.min(o.cur + (o.cur >= 8 ? 0.5 : 0), NSTEP) / NSTEP * 100);
   return '' +
   '<section class="p-hero p-hero-sm wrap"><div class="inner d-top"><div><span class="eyebrow">' + t('eyebrow') + '</span><h1>' + t('d_welcome') + ', <em>' + esc(data.customer.contact) + '</em></h1><p class="o-sub">' + esc(data.customer.name) + '</p></div>' +
@@ -431,10 +484,13 @@ function viewDashboard() {
     '<aside class="d-side"><span class="tracked">' + t('d_orders') + '</span>' + data.orders.map(orderCard).join('') + '</aside>' +
     '<div class="d-main">' +
       '<div class="o-head"><img src="' + IMG + o.img + '" alt="' + o.model + '"><div><span class="o-id">' + o.id + '</span><h2>' + o.model + ' <em>· ' + o.sets + ' ' + t('d_sets') + '</em></h2>' +
-        '<p class="o-sub">' + (o.cur >= 8 ? t('d_loaded') : t('d_step').replace('{a}', o.cur + 1).replace('{b}', NSTEP) + ' · ' + T[lang].s[STEPS[o.cur]][0]) + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div>' +
-        '<div class="o-dates"><div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong></div><div><span>' + t('d_deliver') + '</span><strong>' + t('d_week') + ' ' + week(o.deliver) + '</strong></div></div></div>' +
-      (o.needsApproval && tab !== 'spec' ? '<div class="ap-banner"><div><strong>' + t('ap_title') + '</strong><p>' + t('ap_text') + '</p></div><button type="button" class="btn fill" data-tab="spec">' + t('ap_go') + ' →</button></div>' : '') +
-      '<div class="ch-bar">' + (fields.length ? '<p>' + t('ch_open') + ' <strong>' + fields.map(function (f) { return T[lang].fields[f]; }).join(', ') + '</strong></p><button type="button" class="btn" data-act="change">' + t('ch_btn') + '</button>' : '<p>' + t('ch_none') + '</p>') + '</div>' +
+        '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
+      '<div class="o-when"><div class="ow-box">' + ico('cal') + '<div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong><em>' + t('d_week') + ' ' + week(o.load) + '</em></div></div>' +
+        '<div class="ow-box">' + ico('truck') + '<div><span>' + t('d_deliver') + '</span><strong>' + t('d_week') + ' ' + week(o.deliver) + '</strong><em>' + (loaded ? t('dl_onWay') : fmt(o.deliver)) + '</em></div></div></div>' +
+      (o.needsApproval && tab !== 'spec' ? apInline(o) : '') +
+      '<div class="ct-bar"><div class="ct-who"><span class="ct-av">M</span><div><span>' + t('ct_title') + '</span><strong>' + t('ct_name') + '</strong></div></div>' +
+        '<p>' + (fields.length ? t('ct_open').replace('{f}', '<strong>' + fields.map(function (f) { return T[lang].fields[f]; }).join(', ') + '</strong>') : t('ch_none')) + '</p>' +
+        '<div class="ct-btns"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(t('ct_msg').replace('{id}', o.id).replace('{m}', o.model)) + '">' + ico('wa') + t('ct_wa') + '</a><a class="btn" href="tel:' + TEL + '">' + ico('phone') + t('ct_call') + '</a></div></div>' +
       '<div class="tabs" role="tablist">' + tabs + '</div><div class="tab-body">' + body + '</div>' +
     '</div></div></section>';
 }
@@ -463,18 +519,18 @@ function mountJourney() {
   if (jp) {
     var showPub = function (n) {
       pubStep = n;
-      window.ZJ.render(jp, { lang: lang, selected: n, onSelect: function (k) { clearInterval(pubTimer); showPub(k); } });
-      var k = STEPS[n], locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === n; }).map(function (f) { return T[lang].fields[f]; });
-      document.getElementById('jrPublicCard').innerHTML = '<span class="jr-cn">' + ('0' + (n + 1)).slice(-2) + '</span><div><h3>' + T[lang].s[k][0] + '</h3><p>' + T[lang].s[k][1] + '</p>' +
+      window.ZJ.render(jp, { lang: lang, phases: PH, titles: phTitles(), selected: PH[n][0], onSelect: function (k) { clearInterval(pubTimer); showPub(phaseOf(k)); } });
+      var k = PHK[n], locks = phLocks(n);
+      document.getElementById('jrPublicCard').innerHTML = '<span class="jr-cn">' + ('0' + (n + 1)).slice(-2) + '</span><div><h3>' + T[lang].ph[k][0] + '</h3><p>' + T[lang].ph[k][1] + '</p>' +
         (locks.length ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</div>';
     };
     clearInterval(pubTimer); showPub(pubStep);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pubTimer = setInterval(function () { if (document.getElementById('jrPublic')) showPub((pubStep + 1) % NSTEP); else clearInterval(pubTimer); }, 2800);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pubTimer = setInterval(function () { if (document.getElementById('jrPublic')) showPub((pubStep + 1) % NPH); else clearInterval(pubTimer); }, 2800);
   }
   var jo = document.getElementById('jrOrder');
   if (jo) {
     var o = data.orders[sel];
-    window.ZJ.render(jo, { lang: lang, cur: o.cur, selected: selStep == null ? Math.min(o.cur, NSTEP - 1) : selStep, onSelect: function (k) { selStep = k; render(); } });
+    window.ZJ.render(jo, { lang: lang, cur: o.cur, phases: PH, titles: phTitles(), selected: PH[selStep == null ? phaseOf(o.cur) : selStep][0], onSelect: function (k) { selStep = phaseOf(k); render(); } });
   }
 }
 function render() { applyStatic(); app.innerHTML = authed ? viewDashboard() : viewPublic(); mountJourney(); }
