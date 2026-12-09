@@ -62,14 +62,16 @@ module.exports = C.guard(async (req, res) => {
       const note = clean(b.note, 500), photos = photoList(b);
       if (note) o.notes[done] = note;
       if (photos.length) o.photos[done] = (o.photos[done] || []).concat(photos);
-      o.dates[done] = t;
-      o.cur += 1; o.needsApproval = false; if (!o.approvedOn) o.approvedOn = t;
+      /* V2: één klik = hele fase afronden; alle stappen van de fase krijgen de datum */
+      const ph = C.PH[C.phaseOf(o.cur)];
+      for (let k = o.cur; k <= ph[ph.length - 1]; k++) o.dates[k] = t;
+      o.cur = ph[ph.length - 1] + 1; o.needsApproval = false; if (!o.approvedOn) o.approvedOn = t;
       await C.saveOrder(o); mail = await M.toCustomer(req, o, 'step', { note });
       break;
     }
     case 'back': {
       if (!zimas) return C.send(res, 403, { error: 'role' });
-      if (o.cur > 0) o.cur -= 1;
+      { const p = C.phaseOf(o.cur); o.cur = p >= C.PH.length ? C.PH[C.PH.length - 1][0] : (p > 0 ? C.PH[p - 1][0] : 0); }
       if (o.cur === 0) { o.needsApproval = true; o.approvedOn = null; }
       await C.saveOrder(o);
       break;

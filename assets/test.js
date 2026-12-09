@@ -120,7 +120,13 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 function fmt(iso) { if (!iso) return '–'; return new Date(iso.length > 10 ? iso : iso + 'T12:00:00').toLocaleDateString(lang === 'tr' ? 'tr-TR' : lang === 'en' ? 'en-GB' : 'de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
 function fmtT(iso) { return new Date(iso).toLocaleString(lang === 'tr' ? 'tr-TR' : lang === 'en' ? 'en-GB' : 'de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
 function week(iso) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 4 - (d.getDay() || 7)); var y = new Date(d.getFullYear(), 0, 1); return Math.ceil(((d - y) / 864e5 + 1) / 7); }
-function stepName(i) { return window.ZJ.TXT[lang][window.ZJ.KEYS[Math.min(i, N - 1)]][0]; }
+/* V2: 5 fases voor de klant; intern 9 stappen */
+var PH = [[0], [1, 2, 3, 4], [5, 6], [7], [8]], NP = 5;
+var PHASE = {"de": [["Bestellung & Freigabe", "Ihre Bestellung ist da. Sie prüfen Maße und Stoff und geben alles frei – erst dann startet die Produktion."], ["Produktion", "Gestell, Polsterung, Bezug und Montage in unserer Fabrik in Kayseri – mit Fotos aus der Werkstatt."], ["Qualitätskontrolle", "Wir prüfen Maße, Nähte, Stoff und Stabilität jedes Teils. Sie sehen ein Foto des fertigen Produkts."], ["Verpackt & bereit", "Transportsicher verpackt und bereit zur Verladung in den LKW."], ["Verladen & unterwegs", "Ihre Möbel sind im LKW auf dem Weg zu Ihnen."]], "tr": [["Sipariş ve onay", "Siparişiniz geldi. Ölçüleri ve kumaşı kontrol edip onaylarsınız – üretim ancak bundan sonra başlar."], ["Üretim", "İskelet, sünger, döşeme ve montaj Kayseri’deki fabrikamızda – atölyeden fotoğraflarla."], ["Kalite kontrol", "Her parçanın ölçüsünü, dikişini, kumaşını ve sağlamlığını kontrol ederiz. Bitmiş ürünün fotoğrafını görürsünüz."], ["Paketlendi, hazır", "Taşımaya uygun paketlendi ve tıra yüklenmeye hazır."], ["Yüklendi, yolda", "Mobilyalarınız tırda, size doğru yolda."]], "en": [["Order & approval", "Your order is in. You check dimensions and fabric and approve them – only then does production start."], ["Production", "Frame, foam, upholstery and assembly in our factory in Kayseri – with photos from the workshop."], ["Quality check", "We check the dimensions, seams, fabric and stability of every piece. You see a photo of the finished product."], ["Packed & ready", "Packed for transport and ready to be loaded onto the truck."], ["Loaded & on the way", "Your furniture is on the truck, on its way to you."]]};
+function phaseOf(cur) { if (cur >= N) return NP; for (var p = 0; p < NP; p++) if (PH[p].indexOf(cur) >= 0) return p; return 0; }
+function phTitles() { return (PHASE[lang] || PHASE.en).map(function (x) { return x[0]; }); }
+function stepName(i) { return (PHASE[lang] || PHASE.en)[Math.min(phaseOf(i), NP - 1)][0]; }
+function nextPhaseName(cur) { var p = phaseOf(cur); return p + 1 < NP ? (PHASE[lang] || PHASE.en)[p + 1][0] : ''; }
 function api(path, body) {
   return fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin', cache: 'no-store' })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
@@ -193,14 +199,15 @@ function viewLogin() {
     '<p class="p-hint"><a class="arrow-link" href="/portal?lang=' + lang + '">' + t('demo') + ' →</a></p></form></div></section>';
 }
 
-function stepBlock(o, i) {
-  var st = i < o.cur ? 'done' : i === o.cur ? 'current' : 'next';
-  var dateTxt = st === 'done' ? '✓ ' + fmt(o.dates[i]) : (st === 'current' ? '' : '') + fmt(o.dates[i]);
-  var photos = (o.photos[i] || []).map(function (u) { return '<button type="button" class="ph-img" data-photo="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('');
-  var locks = Object.keys(FIELDS).filter(function (f) { return FIELDS[f] === i; }).map(function (f) { return t('fields')[f]; });
-  var k = window.ZJ.KEYS[i];
-  return '<ol class="tl"><li class="tl-step ' + st + '"><div class="tl-dot">' + (st === 'done' ? '✓' : i + 1) + '</div><div class="tl-body"><div class="tl-top"><h3>' + window.ZJ.TXT[lang][k][0] + '</h3><span class="tl-st">' + t('st_' + st) + '</span><span class="tl-date">' + dateTxt + '</span></div>' +
-    '<p>' + window.ZJ.TXT[lang][k][1] + '</p>' + (o.notes[i] ? '<p class="tl-note">' + esc(o.notes[i]) + '</p>' : '') + (photos ? '<div class="tl-photos">' + photos + '</div>' : '') +
+function stepBlock(o, p) {
+  var P = phaseOf(o.cur), st = p < P ? 'done' : p === P ? 'current' : 'next', steps = PH[p], last = steps[steps.length - 1];
+  var dateTxt = st === 'done' ? '✓ ' + fmt(o.dates[last]) : fmt(o.dates[last]);
+  var photos = [].concat.apply([], steps.map(function (k) { return o.photos[k] || []; })).map(function (u) { return '<button type="button" class="ph-img" data-photo="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('');
+  var notes = steps.map(function (k) { return o.notes[k]; }).filter(Boolean).map(function (n) { return '<p class="tl-note">' + esc(n) + '</p>'; }).join('');
+  var locks = Object.keys(FIELDS).filter(function (f) { return steps.indexOf(FIELDS[f]) >= 0; }).map(function (f) { return t('fields')[f]; });
+  var ph = (PHASE[lang] || PHASE.en)[p];
+  return '<ol class="tl"><li class="tl-step ' + st + '"><div class="tl-dot">' + (st === 'done' ? '✓' : p + 1) + '</div><div class="tl-body"><div class="tl-top"><h3>' + esc(ph[0]) + '</h3><span class="tl-st">' + t('st_' + st) + '</span><span class="tl-date">' + dateTxt + '</span></div>' +
+    '<p>' + esc(ph[1]) + '</p>' + notes + (photos ? '<div class="tl-photos">' + photos + '</div>' : '') +
     (locks.length && st !== 'done' ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</div></li></ol>';
 }
 function specHTML(o) {
@@ -222,14 +229,14 @@ function msgsHTML(o) {
   }).join('') + '</ul>';
 }
 function orderHead(o) {
-  var pct = Math.round(Math.min(o.cur, N) / N * 100);
+  var pct = Math.round(Math.min(phaseOf(o.cur), NP) / NP * 100);
   return '<div class="o-head"><img src="' + esc(o.img || IMG + 'cover.webp') + '" alt=""><div><span class="o-id">' + o.id + (S.user.role === 'zimas' ? ' · ' + esc(o.customerName) : '') + '</span><h2>' + esc(o.model) + ' <em>· ' + o.sets + ' ' + t('sets') + '</em></h2>' +
-    '<p class="o-sub">' + (o.cur >= N ? t('delivered') : t('step') + ' ' + (o.cur + 1) + ' ' + t('of') + ' ' + N + ' · ' + stepName(o.cur)) + '</p>' + segBar(Math.min(o.cur, N)) + '</div>' +
+    '<p class="o-sub">' + (o.cur >= N ? t('delivered') : t('step') + ' ' + (phaseOf(o.cur) + 1) + ' ' + t('of') + ' ' + NP + ' · ' + stepName(o.cur)) + '</p>' + segBar(o.cur) + '</div>' +
     '<div class="o-dates"><div><span>' + t('load') + '</span><strong>' + fmt(o.load) + '</strong></div><div><span>' + t('deliver') + '</span><strong>' + t('week') + ' ' + week(o.deliver) + '</strong></div></div></div>';
 }
 function orderCards(list) {
   return list.map(function (o) {
-    var pct = Math.round(Math.min(o.cur, N) / N * 100);
+    var pct = Math.round(Math.min(phaseOf(o.cur), NP) / NP * 100);
     var unpaid = !o.payment ? ' <span class="badge bad">' + t('unpaidB') + '</span>' : '';
     var badge = o.needsApproval ? '<span class="badge warn">' + t('apT').split(' ').slice(0, 2).join(' ') + '</span>' : '<span class="badge">' + (o.cur >= N ? t('delivered') : stepName(o.cur)) + '</span>';
     var open = o.msgs.filter(function (m) { return m.kind === 'change' && m.status === 'pending'; }).length;
@@ -265,7 +272,7 @@ function viewCustomer() {
   var shopBtn = '<section class="wrap"><div class="inner"><p><button type="button" class="btn fill" data-act="vshop">+ ' + t('shop') + '</button></p></div></section>';
   if (!o) return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner"><div class="p-card">' + t('none') + '</div></div></section>';
   S.sel = o.id;
-  var i = S.selStep == null ? Math.min(o.cur, N - 1) : S.selStep;
+  var i = S.selStep == null ? Math.min(phaseOf(o.cur), NP - 1) : S.selStep;
   var open = Object.keys(FIELDS).filter(function (f) { return o.cur < FIELDS[f]; });
   var approve = o.needsApproval
     ? '<form class="ap-box" id="approveForm"><h3>' + t('apT') + '</h3><p>' + t('apX') + '</p>' + specHTML(o) + '<label class="ap-check"><input type="checkbox" required> <span>' + t('apC') + '</span></label><button class="btn fill" type="submit" disabled>' + t('apB') + '</button></form>'
@@ -298,8 +305,8 @@ function viewZimas() {
 }
 function zPending(o) { return o.msgs.filter(function (m) { return m.kind === 'change' && m.status === 'pending'; }); }
 function segBar(cur) {
-  var h = '';
-  for (var i = 0; i < N; i++) h += '<i class="' + (i < cur ? 'd' : i === cur ? 'c' : '') + '"></i>';
+  var h = '', P = phaseOf(cur);
+  for (var i = 0; i < NP; i++) h += '<i class="' + (i < P ? 'd' : i === P ? 'c' : '') + '"></i>';
   return '<div class="b-seg">' + h + '</div>';
 }
 function zOrder(o) {
@@ -309,7 +316,7 @@ function zOrder(o) {
   /* hoofdkaart */
   var card = '<form class="b-card" id="advanceForm">' +
     '<div class="b-top"><div><h2 class="b-co">' + esc(o.customerName) + '</h2><p class="b-meta">' + o.id + ' · ' + summary + '</p></div>' + (o.payment ? '<span class="pill ok">' + a('paidShort') + '</span>' : '<span class="pill bad">' + a('unpaid') + '</span>') + '</div>' +
-    '<div class="b-big"><span class="b-num">' + Math.min(o.cur + 1, N) + '<small>/' + N + '</small></span><span class="b-step">' + (done ? a('finished') : stepName(o.cur)) + '</span></div>' + segBar(done ? N : o.cur) +
+    '<div class="b-big"><span class="b-num">' + Math.min(phaseOf(o.cur) + 1, NP) + '<small>/' + NP + '</small></span><span class="b-step">' + (done ? a('finished') : stepName(o.cur)) + '</span></div>' + segBar(o.cur) +
     '<p class="b-meta">' + t('load') + ': ' + fmt(o.load) + '</p>' +
     (o.payment ? '' : '<div class="b-pay"><div><strong>' + a('unpaid') + (orderTotal(o) ? ' · ' + eur(orderTotal(o)) : '') + '</strong><span>' + (o.payReq ? (o.payReq.count > 1 ? a('reqSentN').replace('{n}', o.payReq.count) : a('reqSent1')) + ' · ' + a('last') + ' ' + fmtT(o.payReq.last) : a('noReq')) + '</span></div>' +
       (S.paySent && S.paySent.id === o.id ? '<span class="b-sent' + (S.paySent.ok ? '' : ' err') + '">' + (S.paySent.ok ? '✓ ' + (o.payReq && o.payReq.count > 1 ? a('sentAgain') : a('sentOk')) : '✗ ' + a('sentFail')) + '</span>' : '') +
@@ -318,7 +325,7 @@ function zOrder(o) {
       (S.upl.length ? '<div class="up-row">' + S.upl.map(function (u, i) { return '<div class="up-th"><img src="' + esc(u) + '" alt=""><button type="button" class="up-x" data-act="rmupl" data-i="' + i + '" aria-label="' + a('rm') + '">×</button></div>'; }).join('') + '</div>' : '') +
       '<input class="b-note" name="note" maxlength="500" placeholder="' + a('notePh') + '" value="' + esc(S.noteDraft || '') + '">' +
       '<div class="b-act"><label class="btn b-cam' + (S.uploading ? ' busy' : '') + '"><input type="file" accept="image/*" capture="environment" hidden id="upCam"><svg class="b-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> ' + (S.uploading ? a('uploading') : a('takePhoto')) + '</label>' +
-      '<button class="btn fill b-done" type="submit">' + a('doneTo') + ' ' + (o.cur + 1 < N ? stepName(o.cur + 1) : a('finished')) + '</button></div>' +
+      '<button class="btn fill b-done" type="submit">' + a('doneTo') + ' ' + (nextPhaseName(o.cur) || a('finished')) + '</button></div>' +
       '<div class="b-small"><label class="linkbtn"><input type="file" accept="image/*" multiple hidden id="upFile">' + a('addPhotos') + '</label><span>·</span><details class="b-demo"><summary class="linkbtn">' + a('samplesShort') + '</summary><div class="t-picks">' + picks + '</div></details><span>·</span><button type="button" class="linkbtn" data-act="back">' + a('back') + '</button></div>') +
     '</form>';
   if (done) card += '<div class="dv-box z"><div class="dv-top"><span class="dv-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><strong>' + a('finished') + '</strong><span>' + ((o.dates || [])[N - 1] ? t('delivOn') + ' ' + fmt(o.dates[N - 1]) : '') + '</span></div></div><div class="dv-rev"><span class="tracked">' + t('revL') + '</span>' + (o.review ? starsHTML(o.review.stars) + (o.review.text ? '<p>“' + esc(o.review.text) + '”</p>' : '') + '<p class="p-hint">' + fmtT(o.review.at) + '</p>' : '<p class="p-hint">' + t('revNone') + '</p>') + '</div></div>';
@@ -444,7 +451,7 @@ function render() {
   app.innerHTML = S.user.role === 'zimas' ? viewZimas() : viewCustomer();
   var o = S.orders.filter(function (x) { return x.id === S.sel; })[0];
   var el = document.getElementById('jrLive');
-  if (o && el) window.ZJ.render(el, { lang: lang, cur: Math.min(o.cur, N), selected: S.selStep == null ? Math.min(o.cur, N - 1) : S.selStep, onSelect: function (k) { S.selStep = k; render(); } });
+  if (o && el) window.ZJ.render(el, { lang: lang, cur: Math.min(o.cur, N), phases: PH, titles: phTitles(), selected: PH[S.selStep == null ? Math.min(phaseOf(o.cur), NP - 1) : S.selStep][0], onSelect: function (k) { S.selStep = Math.min(phaseOf(k), NP - 1); render(); } });
 }
 
 /* ---------------- data ---------------- */
