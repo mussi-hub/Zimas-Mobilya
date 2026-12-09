@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v2b';
+var KEY = 'zimasPortal.v2c';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -267,8 +267,7 @@ function seed() {
         photos: {
           0: [{ src: 'c-rolex.webp', cap: tx('Zeichnung Rolex', 'Rolex çizimi', 'Rolex drawing') }],
           1: [{ src: '/assets/fabriek/cnc.webp', cap: tx('CNC-Zuschnitt der Gestellteile', 'İskelet parçalarının CNC kesimi', 'CNC cutting of frame parts') }],
-          2: [{ src: '/assets/fabriek/gestelle.webp', cap: tx('Holzgestelle in der Werkstatt', 'Atölyede ahşap iskeletler', 'Wooden frames in the workshop') }, { src: '/assets/fabriek/metall.webp', cap: tx('Metallwerkstatt', 'Metal atölyesi', 'Metal workshop') }],
-          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }, { src: '/assets/fabriek/werkstatt.webp', cap: tx('Polsterei – Garnituren vor dem Bezug', 'Döşemehane – kaplama öncesi takımlar', 'Upholstery – sets before covering') }]
+          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }]
         },
         notes: {
           0: tx('Sonderwunsch +20 cm am Dreisitzer übernommen.', 'Üçlüde +20 cm özel istek eklendi.', 'Custom +20 cm on the three-seater added.'),
@@ -289,9 +288,9 @@ function seed() {
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
         carrier: 'Demo Lojistik (TIR 38 ABC 123)', packages: 15, volume: '21 m³',
         photos: {
-          5: [{ src: '/assets/fabriek/qc-sofa.webp', cap: tx('Endkontrolle fertiger Sofa', 'Bitmiş kanepe son kontrol', 'Final check of finished sofa') }, { src: '/assets/fabriek/qc-ecke.webp', cap: tx('Kontrolle Ecksofa', 'Köşe koltuk kontrolü', 'Corner sofa check') }],
-          7: [{ src: '/assets/fabriek/verpackt.webp', cap: tx('Verpackt in Luftpolsterfolie', 'Balonlu naylonla paketlendi', 'Packed in bubble wrap') }, { src: '/assets/fabriek/kartons.webp', cap: tx('Kleinteile in ZİMAS-Kartons', 'Küçük parçalar ZİMAS kolilerinde', 'Small parts in ZİMAS boxes') }],
-          8: [{ src: '/assets/fabriek/verladen.webp', cap: tx('Bereit am Verladetor', 'Yükleme kapısında hazır', 'Ready at the loading door') }]
+          5: [{ src: '/assets/fabriek/sofa.webp', cap: tx('Endkontrolle fertiges Sofa', 'Bitmiş kanepe son kontrol', 'Final check of finished sofa') }],
+          7: [{ src: '/assets/fabriek/verpackt.webp', cap: tx('Verpackt in Luftpolsterfolie', 'Balonlu naylonla paketlendi', 'Packed in bubble wrap') }],
+          8: [{ src: '/assets/fabriek/kartons.webp', cap: tx('Packstücke bereit zur Verladung', 'Koliler yüklemeye hazır', 'Packages ready for loading') }]
         },
         notes: { 8: tx('15 Packstücke verladen, Ankunft in Köln ca. 09.12.', '15 koli yüklendi, Köln’e varış yaklaşık 09.12.', '15 packages loaded, arrival in Cologne approx. 9 Dec.') },
         msgs: [{ from: 'zimas', date: '2026-12-02', text: tx('Ihre Nova-Garnituren sind heute verladen worden. Dokumente stehen im Portal.', 'Nova takımlarınız bugün yüklendi. Belgeler portalda.', 'Your Nova sets were loaded today. Documents are in the portal.') }]
