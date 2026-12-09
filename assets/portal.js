@@ -59,7 +59,7 @@ de: {
   faq: [
     ['Wie wähle ich den Stoff?', 'Mit unserer Stoffkarte (Kartela) fühlen Sie alle ZİMAS-Stoffe vorab, zum Beispiel SKY, İPEK oder POİNT. Den gewählten Stoffcode geben Sie vor der Produktion frei. Die Kartela fragen Sie per WhatsApp an.'],
     ['Bekomme ich genau das, was ich bestellt habe?', 'Vor der Produktion geben Sie Zeichnung, Maße und Stoffcode frei. Erst danach starten wir. So gibt es keine Missverständnisse.'],
-    ['Wann wird meine Bestellung geliefert?', 'Im Portal sehen Sie den geplanten Verladetag und die geschätzte Lieferwoche. Ändert sich etwas, sehen Sie es sofort.'],
+    ['Wann wird meine Bestellung geliefert?', 'Spätestens 3 Wochen nach Ihrer Bestellung verlässt Ihre Ware unsere Fabrik. Im Portal sehen Sie den geplanten Verladetag und die geschätzte Lieferwoche. Ändert sich etwas, sehen Sie es sofort.'],
     ['Kann ich noch etwas ändern?', 'Ja, solange der betreffende Produktionsschritt noch nicht begonnen hat. Das Portal zeigt pro Schritt, was noch geht. Änderungen besprechen Sie per WhatsApp mit Ihrem Ansprechpartner.'],
     ['Wie sieht die Qualität aus?', 'Sie erhalten Fotos aus unserer Fabrik: Stoff, Gestell, Zwischenstand und fertiges Produkt.'],
     ['Sind Sonderwünsche möglich?', 'Ja, eine Verlängerung um +80 cm oder +90 cm gegen Aufpreis. Andere Maße nach Absprache per WhatsApp. Der Aufpreis steht vor der Freigabe in Ihrer Spezifikation.'],
@@ -130,7 +130,7 @@ tr: {
   faq: [
     ['Kumaşı nasıl seçerim?', 'Kartelamızla tüm ZİMAS kumaşlarını (örneğin SKY, İPEK veya POİNT) önceden elinizle hissedersiniz. Seçtiğiniz kumaş kodunu üretimden önce onaylarsınız. Kartelayı WhatsApp’tan isteyebilirsiniz.'],
     ['Sipariş ettiğim ürünün aynısını mı alacağım?', 'Üretimden önce çizim, ölçü ve kumaş kodunu siz onaylarsınız. Üretim ancak bundan sonra başlar.'],
-    ['Siparişim ne zaman teslim edilir?', 'Portalda planlanan yükleme gününü ve tahmini teslim haftasını görürsünüz. Bir değişiklik olursa hemen görünür.'],
+    ['Siparişim ne zaman teslim edilir?', 'Siparişiniz en geç 3 hafta içinde fabrikamızdan çıkar. Portalda planlanan yükleme gününü ve tahmini teslim haftasını görürsünüz. Bir değişiklik olursa hemen görünür.'],
     ['Hâlâ değişiklik yapabilir miyim?', 'Evet, ilgili üretim adımı başlamadığı sürece. Portal her adımda neyin hâlâ mümkün olduğunu gösterir. Değişiklikleri WhatsApp’tan muhatabınızla konuşursunuz.'],
     ['Kalite nasıl?', 'Fabrikamızdan fotoğraflar alırsınız: kumaş, iskelet, ara aşama ve bitmiş ürün.'],
     ['Özel istekler mümkün mü?', 'Evet, ek ücretle +80 cm veya +90 cm uzatma. Diğer ölçüler WhatsApp üzerinden görüşülür. Ek ücret, onaydan önce spesifikasyonunuzda yazar.'],
@@ -201,7 +201,7 @@ en: {
   faq: [
     ['How do I choose the fabric?', 'With our swatch card (kartela) you can feel every ZİMAS fabric first, for example SKY, İPEK or POİNT. You approve the chosen fabric code before production. Request the swatch card on WhatsApp.'],
     ['Will I get exactly what I ordered?', 'Before production you approve drawing, dimensions and fabric code. Only then do we start.'],
-    ['When will my order be delivered?', 'The portal shows the planned loading day and the estimated delivery week. If anything changes, you see it straight away.'],
+    ['When will my order be delivered?', 'Your order leaves our factory no later than 3 weeks after you place it. The portal shows the planned loading day and the estimated delivery week. If anything changes, you see it straight away.'],
     ['Can I still change something?', 'Yes, as long as the relevant production step has not started. The portal shows per step what is still possible. You discuss changes with your contact on WhatsApp.'],
     ['What about quality?', 'You receive photos from our factory: fabric, frame, progress and finished product.'],
     ['Are custom requests possible?', 'Yes, an extension of +80 cm or +90 cm at extra cost. Other sizes by arrangement via WhatsApp. The surcharge is in your specification before you approve.'],
