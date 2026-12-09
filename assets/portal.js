@@ -204,7 +204,7 @@ en: {
     ['When will my order be delivered?', 'The portal shows the planned loading day and the estimated delivery week. If anything changes, you see it straight away.'],
     ['Can I still change something?', 'Yes, as long as the relevant production step has not started. The portal shows per step what is still possible. You discuss changes with your contact on WhatsApp.'],
     ['What about quality?', 'You receive photos from our factory: fabric, frame, progress and finished product.'],
-    ['Are custom requests possible?', 'For example a longer three-seater at extra cost. The surcharge is in your specification before you approve.'],
+    ['Are custom requests possible?', 'Yes, an extension of +80 cm or +90 cm at extra cost. Other sizes by arrangement via WhatsApp. The surcharge is in your specification before you approve.'],
     ['How does transport work?', 'After loading you see packages, volume, carrier and the transport documents.']
   ],
   c_title: 'See for yourself.', c_text: 'Open the demo account with three sample orders in different stages.', c_demo: 'Open demo', c_wa: 'Ask on WhatsApp',
