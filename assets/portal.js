@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v2c';
+var KEY = 'zimasPortal.v2d';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -251,7 +251,7 @@ function seed() {
         cur: 0, needsApproval: true, approvedOn: null,
         dates: ['2026-12-09', '2026-12-15', '2026-12-21', '2026-12-29', '2027-01-05', '2027-01-08', '2027-01-12', '2027-01-14', '2027-01-21'],
         load: '2027-01-15', deliver: '2027-01-21', transit: 0, carrier: null, packages: null, volume: null,
-        photos: { 0: [{ src: 'c-otto.webp', cap: tx('Zeichnung Otto', 'Otto çizimi', 'Otto drawing') }] },
+        photos: { 0: [{ src: 'c-otto.webp', cap: tx('Zeichnung Otto', 'Otto çizimi', 'Otto drawing') }, { src: '/assets/fabriek/cnc.webp', cap: tx('Einblick in unsere Fabrik: CNC-Zuschnitt', 'Fabrikamızdan: CNC kesim', 'Inside our factory: CNC cutting') }] },
         notes: { 0: tx('Auftragsbestätigung per E-Mail gesendet.', 'Sipariş onayı e-postayla gönderildi.', 'Order confirmation sent by email.') },
         msgs: [{ from: 'zimas', date: '2026-12-04', text: tx('Guten Tag Herr Demir, Ihre Spezifikation für Otto steht bereit. Bitte prüfen und freigeben.', 'Merhaba Ahmet Bey, Otto spesifikasyonunuz hazır. Lütfen kontrol edip onaylayın.', 'Hello Mr Demir, your Otto specification is ready. Please check and approve.') }]
       },
