@@ -140,13 +140,18 @@ var ILL = {
 var ST = [[1, 0], [3.5, 0], [6, 0], [6, 4], [3.5, 4], [1, 4], [1, 8], [3.5, 8], [6, 8]];
 var STRIPS = [[-0.2, -1.1, 7.4, 2.2], [4.9, 0, 2.3, 4], [-0.2, 2.9, 7.4, 2.2], [-0.2, 4, 2.3, 4], [-0.2, 6.9, 7.4, 2.2]];
 var PATH_C = '#e3d6c6';
-function ground() {
-  return STRIPS.map(function (r) { return box(r[0], r[1], -0.28, r[2], r[3], 0.28, PATH_C); }).join('');
+/* compacte route met 5 fases (V2) */
+var ST5 = [[1, 0], [3.8, 0], [6.6, 0], [6.6, 4.8], [3.4, 4.8]];
+var STRIPS5 = [[-0.2, -1.1, 8.1, 2.2], [5.5, 0, 2.3, 4.8], [1.6, 3.7, 6.2, 2.2]];
+var K5 = ['order', 'upholstery', 'qc', 'ready', 'transit'];
+function ground(strips) {
+  return (strips || STRIPS).map(function (r) { return box(r[0], r[1], -0.28, r[2], r[3], 0.28, PATH_C); }).join('');
 }
-function routeLine(cur) {
-  var all = ST.map(function (s) { var p = P(s[0], s[1], 0.01); return p[0].toFixed(1) + ',' + p[1].toFixed(1); });
+function routeLine(cur, st) {
+  st = st || ST;
+  var all = st.map(function (s) { var p = P(s[0], s[1], 0.01); return p[0].toFixed(1) + ',' + p[1].toFixed(1); });
   var out = '<polyline points="' + all.join(' ') + '" fill="none" stroke="#a7927b" stroke-width="2" stroke-dasharray="6 7"/>';
-  if (cur != null && cur > 0) out += '<polyline class="jr-done" points="' + all.slice(0, Math.min(cur, 8) + 1).join(' ') + '" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  if (cur != null && cur > 0) out += '<polyline class="jr-done" points="' + all.slice(0, Math.min(cur, st.length - 1) + 1).join(' ') + '" fill="none" stroke="' + NAVY + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   return out;
 }
 
@@ -158,7 +163,19 @@ var ICO = {
   qc: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', ready: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   transit: '<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>'
 };
+function phaseOf(ph, i) { for (var p = 0; p < ph.length; p++) if (ph[p].indexOf(i) >= 0) return p; return 0; }
+function phaseState(ph, p, cur) { if (cur == null) return 'all'; var a = ph[p][0], b = ph[p][ph[p].length - 1]; return cur > b ? 'done' : cur >= a ? 'current' : 'next'; }
+function renderPhaseList(el, o, lang, cur, sel) {
+  var ph = o.phases, selP = sel == null ? null : phaseOf(ph, sel);
+  el.innerHTML = '<ol class="jr-list">' + ph.map(function (st, p) {
+    var state = phaseState(ph, p, cur), k = KEYS[st[st.length - 1]];
+    var dot = state === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
+    return '<li class="jr-li ' + state + (selP === p ? ' sel' : '') + '" data-step="' + st[0] + '" tabindex="0" role="button"><span class="jr-ld">' + dot + '</span><span class="jr-lt"><b>' + (p + 1) + '. ' + o.titles[p] + '</b>' +
+      (state === 'current' ? '<em>' + (o.here || HERE[lang]) + '</em>' : '') + '</span></li>';
+  }).join('') + '</ol>';
+}
 function renderList(el, o, lang, cur, sel) {
+  if (o.phases) return renderPhaseList(el, o, lang, cur, sel);
   var html = '<ol class="jr-list">' + KEYS.map(function (k, i) {
     var state = cur == null ? 'all' : i < cur ? 'done' : i === cur ? 'current' : 'next';
     var dot = state === 'done' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
@@ -180,18 +197,21 @@ function render(el, o) {
     }
     return;
   }
-  var body = ground() + routeLine(cur);
-  var order = ST.map(function (s, i) { return i; }).sort(function (a, b) { return (ST[a][0] + ST[a][1]) - (ST[b][0] + ST[b][1]); });
+  var ph = o.phases, st = ph ? ST5 : ST, strips = ph ? STRIPS5 : STRIPS, keys = ph ? K5 : KEYS;
+  var curI = cur == null ? null : ph ? phaseOf(ph, cur) : cur;
+  var selI = sel == null ? null : ph ? phaseOf(ph, sel) : sel;
+  var body = ground(strips) + routeLine(curI, st);
+  var order = st.map(function (s, i) { return i; }).sort(function (a, b) { return (st[a][0] + st[a][1]) - (st[b][0] + st[b][1]); });
   var labels = '';
   order.forEach(function (i) {
-    var s = ST[i], k = KEYS[i];
-    var state = cur == null ? 'all' : i < cur ? 'done' : i === cur ? 'current' : 'next';
+    var s = st[i], k = keys[i];
+    var state = curI == null ? 'all' : ph ? phaseState(ph, i, cur) : i < curI ? 'done' : i === curI ? 'current' : 'next';
+    var stepAttr = ph ? ph[i][0] : i, title = ph ? o.titles[i] : TXT[lang][k][0];
     var base = P(s[0], s[1], 0);
     var tile = '<ellipse cx="' + base[0].toFixed(1) + '" cy="' + base[1].toFixed(1) + '" rx="' + (1.05 * S).toFixed(1) + '" ry="' + (0.6 * S).toFixed(1) + '" class="jr-tile"/>';
-    body += '<g class="jr-st ' + state + (sel === i ? ' sel' : '') + '" data-step="' + i + '" tabindex="0" role="button" aria-label="' + (i + 1) + '. ' + TXT[lang][k][0] + '">' + tile + ILL[k](s[0], s[1]) + '</g>';
+    body += '<g class="jr-st ' + state + (selI === i ? ' sel' : '') + '" data-step="' + stepAttr + '" tabindex="0" role="button" aria-label="' + (i + 1) + '. ' + title + '">' + tile + ILL[k](s[0], s[1]) + '</g>';
     var lp = P(s[0], s[1], 2.05);
-    var title = TXT[lang][k][0];
-    labels += '<g class="jr-lab ' + state + (sel === i ? ' sel' : '') + '" data-step="' + i + '" transform="translate(' + lp[0].toFixed(1) + ',' + lp[1].toFixed(1) + ')">' +
+    labels += '<g class="jr-lab ' + state + (selI === i ? ' sel' : '') + '" data-step="' + stepAttr + '" transform="translate(' + lp[0].toFixed(1) + ',' + lp[1].toFixed(1) + ')">' +
       (state === 'current' ? '<circle r="22" class="jr-pulse"/>' : '') +
       '<circle r="13" class="jr-num"/><text class="jr-n" text-anchor="middle" dy="4.5">' + (state === 'done' ? '✓' : i + 1) + '</text>' +
       '<text class="jr-t" x="20" dy="4.5">' + title + '</text></g>';
@@ -202,7 +222,7 @@ function render(el, o) {
   });
   /* viewBox op basis van de route + ruimte voor labels */
   var xs = [], ys = [];
-  STRIPS.forEach(function (r) { [[r[0], r[1]], [r[0] + r[2], r[1]], [r[0], r[1] + r[3]], [r[0] + r[2], r[1] + r[3]]].forEach(function (c) { var p = P(c[0], c[1], 0); xs.push(p[0]); ys.push(p[1]); }); });
+  strips.forEach(function (r) { [[r[0], r[1]], [r[0] + r[2], r[1]], [r[0], r[1] + r[3]], [r[0] + r[2], r[1] + r[3]]].forEach(function (c) { var p = P(c[0], c[1], 0); xs.push(p[0]); ys.push(p[1]); }); });
   var minX = Math.min.apply(0, xs) - 40, maxX = Math.max.apply(0, xs) + 120, minY = Math.min.apply(0, ys) - 80, maxY = Math.max.apply(0, ys) + 20;
   el.innerHTML = '<svg class="jr-svg" viewBox="' + [minX, minY, maxX - minX, maxY - minY].map(Math.round).join(' ') + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZİMAS">' + body + labels + '</svg>';
   if (o.onSelect) {
@@ -230,5 +250,5 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* bij draaien/verkleinen opnieuw tekenen */
 var rzT; addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { document.querySelectorAll('.jr').forEach(function (el) { if (el._jr) render(el, el._jr); }); }, 200); });
-window.ZJ = { KEYS: KEYS, TXT: TXT, render: render };
+window.ZJ = { KEYS: KEYS, TXT: TXT, render: render, phaseOf: phaseOf };
 })();
