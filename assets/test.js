@@ -148,6 +148,12 @@ function applyStatic() {
 }
 
 /* ---------------- weergaven ---------------- */
+/* Özel istek: alleen vaste opties (+80 / +90 cm) – andere maten in overleg via WhatsApp */
+var EXTRA_OPTS = ['+80 cm', '+90 cm'];
+function extraSel(attr, val) {
+  var none = { de: 'Keine', tr: 'Yok', en: 'None' }[lang] || 'None';
+  return '<select ' + attr + ' data-k="extra"><option value="">' + none + '</option>' + EXTRA_OPTS.map(function (o) { return '<option' + (val === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+}
 function custCompany() {
   if (S.user && S.user.company) return S.user.company;
   var os = (S.orders || []).filter(function (o) { return o.customerName; });
@@ -343,7 +349,7 @@ function zNew() {
       '<div class="z-line-f"><label class="c-f c-wide2"><span>' + a('mdl') + '</span><select data-di="' + i + '" data-k="id">' + modelOptions(d.id) + '</select></label>' +
       '<label class="c-f"><span>' + a('setsN') + '</span><input type="number" min="1" max="999" data-di="' + i + '" data-k="qty" value="' + d.qty + '"></label>' +
       '<label class="c-f"><span>' + t('color') + '</span><select data-di="' + i + '" data-k="color">' + window.kartelaOptions(d.color, t('colorPh') + (c.fabric ? ' (' + c.fabric + ')' : '')) + '</select></label>' +
-      '<label class="c-f c-wide2"><span>' + t('extra') + '</span><input data-di="' + i + '" data-k="extra" value="' + esc(d.extra) + '" placeholder="+20 cm …"></label></div></div></div>';
+      '<label class="c-f c-wide2"><span>' + t('extra') + '</span>' + extraSel('data-di="' + i + '"', d.extra) + '</label></div></div></div>';
   }).join('');
   return '<section class="wrap"><div class="inner"><form class="p-card t-form z-new" id="createForm"><h3>' + a('newT') + '</h3>' +
     ((S.apps || []).some(function (x) { return x.status === 'approved'; }) ? '<label>' + a('forCust') + '<select name="customer" data-act-change="pickcust"><option value="">' + a('mainCust') + '</option>' + S.apps.filter(function (x) { return x.status === 'approved'; }).map(function (x) { return '<option value="' + esc(x.email) + '"' + (S.newCust === x.email ? ' selected' : '') + '>' + esc(x.company) + ' · ' + esc(x.email) + '</option>'; }).join('') + '</select></label>' : '') +
@@ -380,7 +386,7 @@ function cartHTML(checkout) {
       (checkout ? '<p><b>' + l.qty + ' ×</b>' + (l.color ? ' · ' + t('color') + ': ' + esc(l.color) : '') + (l.extra ? ' · ' + t('extra') + ': ' + esc(l.extra) : '') + '</p>' :
       '<div class="c-fields"><label class="c-f c-qty"><span>' + t('qty') + '</span><input type="number" min="1" max="999" data-ci="' + i + '" data-k="qty" value="' + l.qty + '"></label>' +
       '<label class="c-f"><span>' + t('color') + '</span><select data-ci="' + i + '" data-k="color">' + window.kartelaOptions(l.color, t('colorPh') + ' (' + c.fabric + ')') + '</select></label>' +
-      '<label class="c-f c-wide"><span>' + t('extra') + '</span><input data-ci="' + i + '" data-k="extra" value="' + esc(l.extra) + '" placeholder="+20 cm …"></label></div>' +
+      '<label class="c-f c-wide"><span>' + t('extra') + '</span>' + extraSel('data-ci="' + i + '"', l.extra) + '</label></div>' +
       '<button type="button" class="c-rm" data-act="rmcart" data-i="' + i + '" aria-label="' + t('remove') + '">' + t('remove') + '</button>') +
       '</div></div>';
   }).join('') + '</div><p class="c-total"><span>' + t('total') + '</span><b>' + eur(cartTotal()) + '</b></p><p class="p-hint">' + t('testPrice') + '</p>';

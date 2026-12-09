@@ -259,7 +259,7 @@ function seed() {
         id: 'ZM-26-0142', model: 'Rolex', img: 'k-rolex.webp', drawing: 'c-rolex.webp', sets: 4,
         fabric: 'SKY 20', color: tx('Steingrau', 'Taş grisi', 'Stone grey'), swatch: '#8f8b85',
         legs: tx('Metall, Gold', 'Metal, altın', 'Metal, gold'),
-        extra: tx('Dreisitzer 20 cm verlängert (280 cm) – Aufpreis bestätigt', 'Üçlü koltuk 20 cm uzatıldı (280 cm) – ek ücret onaylandı', 'Three-seater extended by 20 cm (280 cm) – surcharge approved'),
+        extra: tx('Dreisitzer +80 cm (280 cm) – Aufpreis bestätigt', 'Üçlü koltuk +80 cm (280 cm) – ek ücret onaylandı', 'Three-seater +80 cm (280 cm) – surcharge approved'),
         pieces: [['triple', 4, '280 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
         cur: 3, needsApproval: false, approvedOn: '2026-11-18',
         dates: ['2026-11-18', '2026-11-22', '2026-11-29', '2026-12-09', '2026-12-12', '2026-12-14', '2026-12-16', '2026-12-17', '2026-12-23'],
@@ -270,7 +270,7 @@ function seed() {
           3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }]
         },
         notes: {
-          0: tx('Sonderwunsch +20 cm am Dreisitzer übernommen.', 'Üçlüde +20 cm özel istek eklendi.', 'Custom +20 cm on the three-seater added.'),
+          0: tx('Sonderwunsch +80 cm am Dreisitzer übernommen.', 'Üçlüde +80 cm özel istek eklendi.', 'Custom +80 cm on the three-seater added.'),
           3: tx('Bezug läuft, 2 von 4 Garnituren sind fertig bezogen.', 'Döşeme devam ediyor, 4 takımdan 2’si bitti.', 'Upholstery in progress, 2 of 4 sets done.')
         },
         msgs: [
