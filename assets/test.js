@@ -148,9 +148,18 @@ function applyStatic() {
 }
 
 /* ---------------- weergaven ---------------- */
+function custCompany() {
+  if (S.user && S.user.company) return S.user.company;
+  var os = (S.orders || []).filter(function (o) { return o.customerName; });
+  return os.length ? os[0].customerName : '';
+}
+function whoHTML() {
+  var c = custCompany();
+  return '<div class="who"><span class="who-l">' + t('roleK') + '</span>' + (c ? '<strong class="who-c">' + esc(c) + '</strong>' : '') + '<span class="who-e">' + esc(S.user.email) + '</span></div>';
+}
 function head(extra) {
   return '<section class="p-hero p-hero-sm wrap"><div class="inner d-top"><div><span class="eyebrow">' + t('title') + '</span><h1>' + (extra || t('title')) + '</h1><p class="o-sub">' + t('sub') + '</p></div>' +
-    (S.user ? '<div class="d-acts"><span class="badge">' + (S.user.role === 'zimas' ? t('roleZ') : t('roleK')) + ' · ' + esc(S.user.email) + '</span><button type="button" class="btn" data-act="logout">' + t('logout') + '</button></div>' : '') + '</div></section>';
+    (S.user ? '<div class="d-acts">' + (S.user.role === 'zimas' ? '<span class="badge">' + t('roleZ') + ' · ' + esc(S.user.email) + '</span>' : whoHTML()) + '<button type="button" class="btn" data-act="logout">' + t('logout') + '</button></div>' : '') + '</div></section>';
 }
 function setupNote() {
   var c = S.cfg || {}, miss = [];

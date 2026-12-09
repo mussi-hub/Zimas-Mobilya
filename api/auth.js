@@ -1,6 +1,12 @@
 const crypto = require('crypto');
 const C = require('../lib/core');
 
+async function withCompany(u) {
+  if (!u || u.role === 'zimas') return u;
+  try { const a = await C.db().get('app:' + u.email); const o = typeof a === 'string' ? JSON.parse(a) : a; if (o && o.company) return Object.assign({}, u, { company: o.company }); } catch (e) {}
+  return u;
+}
+
 module.exports = C.guard(async (req, res) => {
   if (req.method === 'GET' && req.query && req.query.magic) {
     const email = C.readMagic(req.query.magic), role = email ? await C.roleOf(email) : null;
@@ -12,7 +18,7 @@ module.exports = C.guard(async (req, res) => {
   }
   if (req.method === 'GET') {
     const s = C.readSession(req);
-    return C.send(res, 200, { user: s, configured: { mail: !!(C.env('GMAIL_USER') && C.env('GMAIL_APP_PASSWORD')), db: !!(C.dbCreds().url && C.dbCreds().token), accounts: !!(C.KLANT() && C.ZIMAS()) }, reviewUrl: C.reviewUrl() });
+    return C.send(res, 200, { user: await withCompany(s), configured: { mail: !!(C.env('GMAIL_USER') && C.env('GMAIL_APP_PASSWORD')), db: !!(C.dbCreds().url && C.dbCreds().token), accounts: !!(C.KLANT() && C.ZIMAS()) }, reviewUrl: C.reviewUrl() });
   }
   if (req.method !== 'POST') return C.send(res, 405, { error: 'method' });
   const b = req.body || {};
@@ -68,7 +74,7 @@ module.exports = C.guard(async (req, res) => {
     if (!code || String(code) !== String(b.code || '').trim()) return C.send(res, 401, { error: 'code' });
     await r.del(key); await r.del(tries);
     res.setHeader('Set-Cookie', `zt=${C.makeSession(email, role)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 86400}`);
-    return C.send(res, 200, { user: { email, role } });
+    return C.send(res, 200, { user: await withCompany({ email, role }) });
   }
   return C.send(res, 400, { error: 'action' });
 });
