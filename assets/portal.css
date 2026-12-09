@@ -590,3 +590,8 @@
 .ap-dot{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:#fff;color:#b5541f;font-weight:700}
 .ap-top{margin:0 0 26px!important;border:2px solid #e7b77d}
 @media (max-width:640px){.ap-alert{flex-wrap:wrap}}
+/* winkelwagen: foto klikbaar voor vergroting */
+.c-img{display:block;position:relative;padding:0;border:0;background:none;cursor:zoom-in;align-self:start;border-radius:8px;overflow:hidden}
+.c-img img{display:block;transition:transform .2s}
+.c-img:hover img{transform:scale(1.05)}
+.c-img::after{content:'';position:absolute;right:5px;bottom:5px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23182446' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/13px no-repeat}

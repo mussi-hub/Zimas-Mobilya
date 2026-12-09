@@ -366,7 +366,7 @@ function cartHTML(checkout) {
   if (!S.cart.length) return '<p class="p-hint">' + t('cartEmpty') + '</p>';
   return '<div class="c-lines">' + S.cart.map(function (l, i) {
     var c = catBy(l.id);
-    return '<div class="c-line"><img src="' + c.img + '" alt=""><div class="c-body"><div class="c-top"><strong>' + c.name + '</strong><span class="t-type">' + typeName(c.type) + '</span><b class="c-sum">' + eur(c.price * l.qty) + '</b></div>' +
+    return '<div class="c-line"><button type="button" class="c-img" data-photo="' + c.img + '" aria-label="' + esc(c.name) + '"><img src="' + c.img + '" alt="' + esc(c.name) + '"></button><div class="c-body"><div class="c-top"><strong>' + c.name + '</strong><span class="t-type">' + typeName(c.type) + '</span><b class="c-sum">' + eur(c.price * l.qty) + '</b></div>' +
       '<p class="o-sub">' + t('fabric') + ': ' + c.fabric + ' · ' + eur(c.price) + ' ' + (c.type === 'sofa' ? t('perSet') : t('perUnit')) + '</p>' +
       (checkout ? '<p><b>' + l.qty + ' ×</b>' + (l.color ? ' · ' + t('color') + ': ' + esc(l.color) : '') + (l.extra ? ' · ' + t('extra') + ': ' + esc(l.extra) : '') + '</p>' :
       '<div class="c-fields"><label class="c-f c-qty"><span>' + t('qty') + '</span><input type="number" min="1" max="999" data-ci="' + i + '" data-k="qty" value="' + l.qty + '"></label>' +
