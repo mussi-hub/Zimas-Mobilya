@@ -601,3 +601,16 @@
 .who-c{font-size:22px;font-weight:600;color:var(--navy)}
 .who-e{font-size:13px;opacity:.65}
 @media (max-width:700px){.who{align-items:flex-start;text-align:left}}
+/* FAQ beter zichtbaar: vraagteken-icoon, pijl omlaag, knop bovenaan */
+.faq-q{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--navy,#182446);color:#fff;font-family:var(--f-body,inherit);font-size:14px;font-weight:700;line-height:1}
+.faq summary{display:flex;align-items:center;gap:14px}
+.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--navy,#182446);border-bottom:2px solid var(--navy,#182446);transform:rotate(45deg);top:50%;margin-top:-8px;right:8px;font-size:0}
+.faq[open] summary::after{transform:rotate(225deg);margin-top:-2px}
+.faq p{padding-left:40px}
+.faq-jump{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px 10px 10px;border:1px solid var(--navy,#182446);border-radius:999px;color:var(--navy,#182446);font-weight:600;font-size:15px;text-decoration:none;background:#fff;transition:background .2s,color .2s}
+.faq-jump:hover{background:var(--navy,#182446);color:#fff}
+.faq-jump:hover .faq-q{background:#fff;color:var(--navy,#182446)}
+.faq-down{display:inline-block;animation:faqBob 1.6s ease-in-out infinite}
+@keyframes faqBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.faq-down{animation:none}}
+html{scroll-behavior:smooth}

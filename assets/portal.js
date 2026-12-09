@@ -358,9 +358,9 @@ function ico(n, cls) { return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 
 /* ---------------- views ---------------- */
 function viewPublic() {
   var s = T[lang].s;
-  var faq = T[lang].faq.map(function (q) { return '<details class="faq"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('');
+  var faq = T[lang].faq.map(function (q) { return '<details class="faq"><summary><span class="faq-q">?</span>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('');
   return '' +
-  '<section class="p-hero wrap"><div class="inner"><span class="eyebrow">' + t('eyebrow') + '</span><h1>' + t('h1') + '</h1><p class="lead">' + t('lead') + '</p></div></section>' +
+  '<section class="p-hero wrap"><div class="inner"><span class="eyebrow">' + t('eyebrow') + '</span><h1>' + t('h1') + '</h1><p class="lead">' + t('lead') + '</p><a class="faq-jump" href="#sss"><span class="faq-q">?</span>' + t('f_eyebrow') + '<span class="faq-down" aria-hidden="true">↓</span></a></div></section>' +
   '<section class="wrap"><div class="inner p-entry">' +
     '<form class="p-card p-login" id="loginForm" novalidate><h2>' + t('l_title') + '</h2>' +
       '<label>' + t('l_email') + '<input type="email" name="email" autocomplete="username" required></label>' +
@@ -373,7 +373,7 @@ function viewPublic() {
       T[lang].n_b.map(function (b) { return '<li>' + ico('check') + b + '</li>'; }).join('') + '</ul><p style="margin:18px 0 10px"><a class="btn fill" href="/test?lang=' + lang + '&apply=1">' + ({ de: 'Kundenkonto anfragen', tr: 'Müşteri hesabı isteyin', en: 'Request a customer account' })[lang] + '</a></p><a class="arrow-link" href="#nasil">' + t('n_btn') + ' →</a></div></div>' +
   '</div></section>' +
   '<section class="wrap p-how" id="nasil"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('h_eyebrow') + '</span><h2>' + t('h_h2') + '</h2><p class="lead">' + t('h_lead') + '</p></div><div class="jr-wrap"><div class="jr" id="jrPublic"></div></div><div class="jr-card" id="jrPublicCard"></div></div></section>' +
-  '<section class="wrap p-faq"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('f_eyebrow') + '</span><h2>' + t('f_h2') + '</h2></div><div class="faq-grid">' + faq + '</div></div></section>' +
+  '<section class="wrap p-faq" id="sss"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('f_eyebrow') + '</span><h2>' + t('f_h2') + '</h2></div><div class="faq-grid">' + faq + '</div></div></section>' +
   '<section class="cta wrap"><div class="inner"><div><h2>' + t('c_title') + '</h2><p>' + t('c_text') + '</p></div><div class="btns"><button type="button" class="btn light" data-act="demo">' + t('c_demo') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink('ZİMAS – ' + t('nav_portal')) + '">' + t('c_wa') + '</a></div></div></section>';
 }
 
