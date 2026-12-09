@@ -160,6 +160,19 @@ function extraSel(attr, val) {
   var none = { de: 'Keine', tr: 'Yok', en: 'None' }[lang] || 'None';
   return '<select ' + attr + ' data-k="extra"><option value="">' + none + '</option>' + EXTRA_OPTS.map(function (o) { return '<option' + (val === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
 }
+/* V2: vaste contactpersoon met WhatsApp i.p.v. berichten en wijzigingsformulier */
+var CT = {
+  de: { t: 'Ihr Ansprechpartner', n: 'Melike · Vertrieb ZİMAS', wa: 'WhatsApp', call: 'Anrufen', open: 'Noch änderbar: {f}. Änderungen einfach per WhatsApp oder Telefon.', none: 'Ihre Bestellung ist in Produktion. Bei Fragen erreichen Sie uns per WhatsApp oder Telefon.', msg: 'Hallo Melike, Frage zu Bestellung {id} ({m}): ' },
+  tr: { t: 'Muhatabınız', n: 'Melike · ZİMAS Satış', wa: 'WhatsApp', call: 'Ara', open: 'Hâlâ değiştirilebilir: {f}. Değişiklikleri WhatsApp veya telefonla iletin.', none: 'Siparişiniz üretimde. Sorularınız için WhatsApp veya telefonla bize ulaşabilirsiniz.', msg: 'Merhaba Melike, {id} ({m}) siparişi hakkında: ' },
+  en: { t: 'Your contact', n: 'Melike · ZİMAS Sales', wa: 'WhatsApp', call: 'Call', open: 'Still changeable: {f}. Just send changes via WhatsApp or phone.', none: 'Your order is in production. For questions, reach us via WhatsApp or phone.', msg: 'Hi Melike, about order {id} ({m}): ' }
+};
+function ctBar(o, open) {
+  var c = CT[lang] || CT.en;
+  var shown = open.filter(function (f) { return f !== 'color'; });
+  var txt = shown.length ? c.open.replace('{f}', '<strong>' + shown.map(function (f) { return t('fields')[f]; }).join(', ') + '</strong>') : c.none;
+  return '<div class="ct-bar"><div class="ct-who"><span class="ct-av">M</span><div><span>' + c.t + '</span><strong>' + c.n + '</strong></div></div><p>' + txt + '</p>' +
+    '<div class="ct-btns"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/905303075815?text=' + encodeURIComponent(c.msg.replace('{id}', o.id).replace('{m}', o.model || '')) + '">' + c.wa + '</a><a class="btn" href="tel:+903525031905">' + c.call + '</a></div></div>';
+}
 function custCompany() {
   if (S.user && S.user.company) return S.user.company;
   var os = (S.orders || []).filter(function (o) { return o.customerName; });
@@ -204,7 +217,7 @@ function stepBlock(o, p) {
   var dateTxt = st === 'done' ? '✓ ' + fmt(o.dates[last]) : fmt(o.dates[last]);
   var photos = [].concat.apply([], steps.map(function (k) { return o.photos[k] || []; })).map(function (u) { return '<button type="button" class="ph-img" data-photo="' + esc(u) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join('');
   var notes = steps.map(function (k) { return o.notes[k]; }).filter(Boolean).map(function (n) { return '<p class="tl-note">' + esc(n) + '</p>'; }).join('');
-  var locks = Object.keys(FIELDS).filter(function (f) { return steps.indexOf(FIELDS[f]) >= 0; }).map(function (f) { return t('fields')[f]; });
+  var locks = Object.keys(FIELDS).filter(function (f) { return f !== 'color' && steps.indexOf(FIELDS[f]) >= 0; }).map(function (f) { return t('fields')[f]; });
   var ph = (PHASE[lang] || PHASE.en)[p];
   return '<ol class="tl"><li class="tl-step ' + st + '"><div class="tl-dot">' + (st === 'done' ? '✓' : p + 1) + '</div><div class="tl-body"><div class="tl-top"><h3>' + esc(ph[0]) + '</h3><span class="tl-st">' + t('st_' + st) + '</span><span class="tl-date">' + dateTxt + '</span></div>' +
     '<p>' + esc(ph[1]) + '</p>' + notes + (photos ? '<div class="tl-photos">' + photos + '</div>' : '') +
@@ -280,12 +293,11 @@ function viewCustomer() {
   var change = open.length
     ? '<form class="p-card t-form" id="changeForm"><h3>' + t('chT') + '</h3>' + ((o.items || []).length > 1 ? '<label>' + t('item') + '<select name="item"><option value="">' + t('allItems') + '</option>' + o.items.map(function (it, n) { return '<option value="' + n + '">' + esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty + '</option>'; }).join('') + '</select></label>' : '') + '<label>' + t('chField') + '<select name="field">' + open.map(function (f) { return '<option value="' + f + '">' + t('fields')[f] + '</option>'; }).join('') + '</select></label><label>' + t('chText') + '<textarea name="text" rows="3" required></textarea></label><button class="btn fill" type="submit">' + t('chB') + '</button></form>'
     : '<div class="p-card t-form"><h3>' + t('chT') + '</h3><p class="p-hint">' + t('chNone') + '</p></div>';
-  return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + apAlertT(o) + orderHead(o) + (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') + payLine(o) +
+  return head(t('roleK')) + shopBtn + '<section class="wrap"><div class="inner d-grid"><aside class="d-side"><span class="tracked">' + t('orders') + '</span>' + orderCards(S.orders) + '</aside><div class="d-main">' + apAlertT(o) + orderHead(o) + (o.needsApproval ? '<div style="margin-top:20px">' + approve + '</div>' : '') + ctBar(o, open) + payLine(o) +
     (!o.payment ? '<div class="b-pay due"><div><strong>' + t('due') + ': ' + eur(orderTotal(o)) + '</strong><span>' + (o.payReq ? t('dueX') : t('dueOpen')) + '</span></div><button type="button" class="btn fill" data-act="paynow" data-id="' + o.id + '">' + t('payNow') + '</button></div>' : '') +
     delivBox(o) +
     '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
     '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
-    '<div class="t-cols">' + change + '<form class="p-card t-form" id="msgForm"><h3>' + t('msgs') + '</h3><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form></div>' + msgsHTML(o) +
     '</div></div></section>';
 }
 
