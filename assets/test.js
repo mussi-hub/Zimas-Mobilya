@@ -386,7 +386,7 @@ function viewShop() {
   }).join('');
   return head(t('shopT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p><p class="lead" style="margin:10px 0 18px">' + t('shopX') + '</p></div></section>' +
     '<section class="wrap"><div class="inner s-grid"><div><div class="tabs" role="tablist">' + tabs + '</div><div class="s-cards">' + grid + '</div></div>' +
-    '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + '<div class="kart-note"><strong>' + t('kartT') + '</strong><p>' + t('kartX') + '</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/903525031905?text=' + encodeURIComponent('ZİMAS – Kartela') + '">' + t('kartB') + '</a></div>' + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
+    '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + '<div class="kart-note"><strong>' + t('kartT') + '</strong><p>' + t('kartX') + '</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/905303075815?text=' + encodeURIComponent('ZİMAS – Kartela') + '">' + t('kartB') + '</a></div>' + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
 }
 function viewCheckout() {
   var prev = S.orders[0] ? S.orders[0].customerName : '';

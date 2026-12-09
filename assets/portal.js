@@ -4,7 +4,7 @@
 'use strict';
 
 var IMG = 'https://www.zimasmobilya.com/img/';
-var WA = '903525031905';
+var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
 var KEY = 'zimasPortal.v2b';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
