@@ -23,7 +23,7 @@ var T = {
 de: {
   ribbon: 'Prototyp V2 – alle Bestellungen sind Demo-Daten',
   ph: {
-    order: ['Bestellung & Freigabe', 'Ihre Bestellung ist da. Sie prüfen Maße, Stoff und Farbe und geben alles frei – erst dann startet die Produktion.'],
+    order: ['Bestellung & Freigabe', 'Ihre Bestellung ist da. Sie prüfen Maße und Stoff und geben alles frei – erst dann startet die Produktion.'],
     production: ['Produktion', 'Gestell, Polsterung, Bezug und Montage in unserer Fabrik in Kayseri – mit Fotos aus der Werkstatt.'],
     qc: ['Qualitätskontrolle', 'Wir prüfen Maße, Nähte, Stoff und Stabilität jedes Teils. Sie sehen ein Foto des fertigen Produkts.'],
     ready: ['Verpackt & bereit', 'Transportsicher verpackt und bereit zur Verladung in den LKW.'],
@@ -40,13 +40,13 @@ de: {
   l_hint: 'Sie erhalten einen 6-stelligen Code per E-Mail. Kein Passwort nötig.', l_err: 'E-Mail oder Zugangscode ist nicht korrekt.',
   l_demo: 'Nur anschauen?', l_demoBtn: 'Mit Demo-Konto ansehen',
   n_title: 'Noch kein Kunde?', n_text: 'So begleitet Sie ZİMAS bei Ihrer ersten Bestellung:',
-  n_b: ['Sie geben Maße, Stoff und Farbe vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen direkt per WhatsApp mit Ihrem festen Ansprechpartner.'],
+  n_b: ['Sie geben Maße und Stoff vor der Produktion schriftlich frei.', 'Fotos aus der Fabrik bei jedem wichtigen Schritt.', 'Klare Termine: geplante Verladung und Lieferwoche.', 'Änderungen direkt per WhatsApp mit Ihrem festen Ansprechpartner.'],
   n_btn: 'So funktioniert es',
   h_eyebrow: 'Von Entwurf bis LKW', h_h2: '5 Schritte, <em>keine</em> Überraschungen.',
   h_lead: 'Bei jedem Schritt sehen Sie den Stand, das Datum und – wo möglich – ein Foto. Pro Schritt steht dabei, was ab dann nicht mehr geändert werden kann.',
   s: {
     order: ['Bestellung eingegangen', 'Ihre Bestellung ist registriert. Sie erhalten die Auftragsbestätigung mit Bestellnummer.'],
-    confirm: ['Entwurf & Maße freigeben', 'Sie prüfen Zeichnung, Maße, Stoffcode und Farbe und geben alles digital frei.'],
+    confirm: ['Entwurf & Maße freigeben', 'Sie prüfen Zeichnung, Maße und Stoffcode und geben alles digital frei.'],
     material: ['Stoff & Material bereit', 'Der freigegebene Stoff und alle Materialien liegen bereit. Sie sehen ein Foto des Stoffs.'],
     frame: ['Gestell', 'Das Holzgestell wird nach Ihren Maßen gebaut. Foto vom Gestell.'],
     foam: ['Polsterung & Federung', 'Schaum und Federung werden eingesetzt – die Basis für den Sitzkomfort.'],
@@ -62,7 +62,7 @@ de: {
     ['Wann wird meine Bestellung geliefert?', 'Im Portal sehen Sie den geplanten Verladetag und die geschätzte Lieferwoche. Ändert sich etwas, sehen Sie es sofort.'],
     ['Kann ich noch etwas ändern?', 'Ja, solange der betreffende Produktionsschritt noch nicht begonnen hat. Das Portal zeigt pro Schritt, was noch geht. Änderungen besprechen Sie per WhatsApp mit Ihrem Ansprechpartner.'],
     ['Wie sieht die Qualität aus?', 'Sie erhalten Fotos aus unserer Fabrik: Stoff, Gestell, Zwischenstand und fertiges Produkt.'],
-    ['Sind Sonderwünsche möglich?', 'Zum Beispiel ein längerer Dreisitzer gegen Aufpreis. Der Aufpreis steht vor der Freigabe in Ihrer Spezifikation.'],
+    ['Sind Sonderwünsche möglich?', 'Ja, eine Verlängerung um +80 cm oder +90 cm gegen Aufpreis. Andere Maße nach Absprache per WhatsApp. Der Aufpreis steht vor der Freigabe in Ihrer Spezifikation.'],
     ['Wie läuft der Transport?', 'Nach der Verladung sehen Sie Packstücke, Volumen, Spedition und die Transportdokumente.']
   ],
   c_title: 'Sehen Sie es selbst.', c_text: 'Öffnen Sie das Demo-Konto mit drei Beispielbestellungen in verschiedenen Phasen.', c_demo: 'Demo öffnen', c_wa: 'Per WhatsApp fragen',
@@ -94,7 +94,7 @@ de: {
 tr: {
   ribbon: 'Prototip V2 – tüm siparişler demo verisidir',
   ph: {
-    order: ['Sipariş ve onay', 'Siparişiniz geldi. Ölçü, kumaş ve rengi kontrol edip onaylarsınız – üretim ancak bundan sonra başlar.'],
+    order: ['Sipariş ve onay', 'Siparişiniz geldi. Ölçüleri ve kumaşı kontrol edip onaylarsınız – üretim ancak bundan sonra başlar.'],
     production: ['Üretim', 'İskelet, sünger, döşeme ve montaj Kayseri’deki fabrikamızda – atölyeden fotoğraflarla.'],
     qc: ['Kalite kontrol', 'Her parçanın ölçüsünü, dikişini, kumaşını ve sağlamlığını kontrol ederiz. Bitmiş ürünün fotoğrafını görürsünüz.'],
     ready: ['Paketlendi, hazır', 'Taşımaya uygun paketlendi ve tıra yüklenmeye hazır.'],
@@ -111,13 +111,13 @@ tr: {
   l_hint: '6 haneli kod e-postanıza gelir. Şifre gerekmez.', l_err: 'E-posta veya erişim kodu hatalı.',
   l_demo: 'Sadece bakmak mı?', l_demoBtn: 'Demo hesabıyla incele',
   n_title: 'Henüz müşterimiz değil misiniz?', n_text: 'ZİMAS ilk siparişinizde size şöyle eşlik eder:',
-  n_b: ['Üretimden önce ölçü, kumaş ve rengi yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Değişiklikleri sabit muhatabınızla doğrudan WhatsApp’tan konuşun.'],
+  n_b: ['Üretimden önce ölçüleri ve kumaşı yazılı olarak onaylarsınız.', 'Her önemli aşamada fabrikadan fotoğraf.', 'Net tarihler: planlanan yükleme ve teslim haftası.', 'Değişiklikleri sabit muhatabınızla doğrudan WhatsApp’tan konuşun.'],
   n_btn: 'Nasıl çalışır?',
   h_eyebrow: 'Tasarımdan tıra', h_h2: '5 adım, <em>sürpriz</em> yok.',
   h_lead: 'Her adımda durumu, tarihi ve mümkünse bir fotoğrafı görürsünüz. Her adımda, o andan itibaren neyin değiştirilemeyeceği de yazılıdır.',
   s: {
     order: ['Sipariş alındı', 'Siparişiniz kaydedildi. Sipariş numaralı onay belgesini alırsınız.'],
-    confirm: ['Tasarım ve ölçü onayı', 'Çizimi, ölçüleri, kumaş kodunu ve rengi kontrol edip dijital olarak onaylarsınız.'],
+    confirm: ['Tasarım ve ölçü onayı', 'Çizimi, ölçüleri ve kumaş kodunu kontrol edip dijital olarak onaylarsınız.'],
     material: ['Kumaş ve malzeme hazır', 'Onaylanan kumaş ve tüm malzemeler hazır. Kumaşın fotoğrafını görürsünüz.'],
     frame: ['İskelet', 'Ahşap iskelet ölçülerinize göre yapılır. İskeletin fotoğrafı.'],
     foam: ['Sünger ve yay', 'Sünger ve yaylar yerleştirilir – oturma konforunun temeli.'],
@@ -133,7 +133,7 @@ tr: {
     ['Siparişim ne zaman teslim edilir?', 'Portalda planlanan yükleme gününü ve tahmini teslim haftasını görürsünüz. Bir değişiklik olursa hemen görünür.'],
     ['Hâlâ değişiklik yapabilir miyim?', 'Evet, ilgili üretim adımı başlamadığı sürece. Portal her adımda neyin hâlâ mümkün olduğunu gösterir. Değişiklikleri WhatsApp’tan muhatabınızla konuşursunuz.'],
     ['Kalite nasıl?', 'Fabrikamızdan fotoğraflar alırsınız: kumaş, iskelet, ara aşama ve bitmiş ürün.'],
-    ['Özel istekler mümkün mü?', 'Örneğin ek ücretle daha uzun bir üçlü koltuk. Ek ücret, onaydan önce spesifikasyonunuzda yazar.'],
+    ['Özel istekler mümkün mü?', 'Evet, ek ücretle +80 cm veya +90 cm uzatma. Diğer ölçüler WhatsApp üzerinden görüşülür. Ek ücret, onaydan önce spesifikasyonunuzda yazar.'],
     ['Nakliye nasıl işliyor?', 'Yüklemeden sonra koli sayısını, hacmi, nakliye firmasını ve belgeleri görürsünüz.']
   ],
   c_title: 'Kendiniz görün.', c_text: 'Farklı aşamalarda üç örnek sipariş içeren demo hesabını açın.', c_demo: 'Demoyu aç', c_wa: "WhatsApp'tan sorun",
@@ -165,7 +165,7 @@ tr: {
 en: {
   ribbon: 'Prototype V2 – all orders are demo data',
   ph: {
-    order: ['Order & approval', 'Your order is in. You check dimensions, fabric and colour and approve them – only then does production start.'],
+    order: ['Order & approval', 'Your order is in. You check dimensions and fabric and approve them – only then does production start.'],
     production: ['Production', 'Frame, foam, upholstery and assembly in our factory in Kayseri – with photos from the workshop.'],
     qc: ['Quality check', 'We check the dimensions, seams, fabric and stability of every piece. You see a photo of the finished product.'],
     ready: ['Packed & ready', 'Packed for transport and ready to be loaded onto the truck.'],
@@ -182,13 +182,13 @@ en: {
   l_hint: 'You will receive a 6-digit code by email. No password needed.', l_err: 'Email or access code is incorrect.',
   l_demo: 'Just looking?', l_demoBtn: 'View with demo account',
   n_title: 'Not a customer yet?', n_text: 'This is how ZİMAS supports your first order:',
-  n_b: ['You approve dimensions, fabric and colour in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Discuss changes directly on WhatsApp with your fixed contact.'],
+  n_b: ['You approve dimensions and fabric in writing before production.', 'Photos from the factory at every key step.', 'Clear dates: planned loading and delivery week.', 'Discuss changes directly on WhatsApp with your fixed contact.'],
   n_btn: 'How it works',
   h_eyebrow: 'From design to truck', h_h2: '5 steps, <em>no</em> surprises.',
   h_lead: 'At every step you see the status, the date and, where possible, a photo. Each step also shows what can no longer be changed from then on.',
   s: {
     order: ['Order received', 'Your order is registered. You receive the order confirmation with your order number.'],
-    confirm: ['Approve design & dimensions', 'You check drawing, dimensions, fabric code and colour and approve them digitally.'],
+    confirm: ['Approve design & dimensions', 'You check drawing, dimensions and fabric code and approve them digitally.'],
     material: ['Fabric & materials ready', 'The approved fabric and all materials are ready. You see a photo of the fabric.'],
     frame: ['Frame', 'The wooden frame is built to your dimensions. Photo of the frame.'],
     foam: ['Foam & springs', 'Foam and springs are fitted – the basis of seating comfort.'],
