@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v2d';
+var KEY = 'zimasPortal.v3a';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -237,6 +237,116 @@ en: {
 
 ['de','tr','en'].forEach(function (l) { T[l].s = window.ZJ.TXT[l]; });
 
+/* ---------------- definitief ontwerp (na test 2 + expertinterview) ----------------
+   Eigen maat per element, prijs vóór de bestelling (fictief), stoffoto, vrijgave optioneel,
+   compact stappenoverzicht, vaste foto's na kwaliteitscontrole en van de verpakking, locatie op Google Maps. */
+var MAPS = 'https://www.google.com/maps?q=38.710464,35.339897';
+var FAB_IMG = { 'SKY 20': IMG + 'detail-arm.webp' };
+var NT = {
+  de: {
+    ribbon: 'Prototyp – definitives Design · alle Bestellungen sind Demo-Daten',
+    d_action: 'Prüfen (optional)', ap_title: 'Bestellung prüfen (optional)',
+    ap_inline: 'Maße, Stoff und Preis auf einen Blick. Ohne Rückmeldung startet die Produktion am {d}.',
+    ap_text: 'Maße, Stoff und Preis auf einen Blick. Ohne Rückmeldung startet die Produktion am {d}.',
+    ap_check: 'Ich habe Zeichnung, Maße, Stoff und Preis geprüft.', ap_btn: 'Bestätigen', ap_done: 'Bestätigt am',
+    ap_toast: 'Danke! Ihre Bestätigung ist bei ZİMAS eingegangen.', ap_reply: 'Danke für Ihre Bestätigung! Wir bestellen jetzt den Stoff und planen die Produktion ein.',
+    pr_title: 'Preis', pr_total: 'Gesamt ({n} Garnituren)', pr_test: 'Testpreise (fiktiv)',
+    sz_title: 'Maße anpassen', sz_hint: 'Kürzer oder länger pro Teil – Aufpreis und Lieferwoche passen sich sofort an.', sz_locked: 'Maße und Stoff sind ab der Produktion nicht mehr änderbar.',
+    fab_photo: 'Foto des Stoffmusters', fab_soon: 'Foto folgt – Muster per WhatsApp anfragen', ex_title: 'Extras',
+    jr_show: 'Fabrik-Ansicht anzeigen', ct_map: 'Standort', c_map: 'Standort auf Google Maps',
+    ph_order: 'Ihre Bestellung ist da. Sie sehen Maße, Stoff und Preis und können alles prüfen – ohne Rückmeldung starten wir wie geplant.',
+    ph_ready: 'Transportsicher verpackt und bereit zur Verladung. Sie sehen ein Foto der Verpackung.',
+    nb0: 'Maße, Stoff und Preis sehen Sie vor der Produktion – auch für Ihr eigenes Maß.',
+    faq1: 'Vor der Produktion sehen Sie Zeichnung, Maße, Stoff (mit Foto des Musters) und den Preis. Nach der Qualitätskontrolle und beim Verpacken bekommen Sie Fotos des fertigen Produkts.',
+    faq5: 'Ja. Sie geben pro Teil Ihr eigenes Maß an, kürzer oder länger. Aufpreis und Auswirkung auf die Lieferwoche sehen Sie sofort, vor der Bestellung. Extra Kissen oder andere Füße wählen Sie mit Preis dazu.'
+  },
+  tr: {
+    ribbon: 'Prototip – nihai tasarım · tüm siparişler demo verisidir',
+    d_action: 'Kontrol (isteğe bağlı)', ap_title: 'Siparişi kontrol edin (isteğe bağlı)',
+    ap_inline: 'Ölçü, kumaş ve fiyat bir bakışta. Geri dönüş olmazsa üretim {d} tarihinde başlar.',
+    ap_text: 'Ölçü, kumaş ve fiyat bir bakışta. Geri dönüş olmazsa üretim {d} tarihinde başlar.',
+    ap_check: 'Çizimi, ölçüleri, kumaşı ve fiyatı kontrol ettim.', ap_btn: 'Onayla', ap_done: 'Onay tarihi',
+    ap_toast: "Teşekkürler! Onayınız ZİMAS'a ulaştı.", ap_reply: 'Onayınız için teşekkürler! Kumaşı sipariş ediyor ve üretimi planlıyoruz.',
+    pr_title: 'Fiyat', pr_total: 'Toplam ({n} takım)', pr_test: 'Test fiyatları (hayali)',
+    sz_title: 'Ölçüleri ayarlayın', sz_hint: 'Her parça için kısa veya uzun – ek ücret ve teslim haftası hemen güncellenir.', sz_locked: 'Üretim başladıktan sonra ölçü ve kumaş değiştirilemez.',
+    fab_photo: 'Kumaş numunesi fotoğrafı', fab_soon: 'Fotoğraf yakında – numuneyi WhatsApp’tan isteyin', ex_title: 'Ekstralar',
+    jr_show: 'Fabrika görünümünü göster', ct_map: 'Konum', c_map: 'Google Haritalar’da konum',
+    ph_order: 'Siparişiniz geldi. Ölçü, kumaş ve fiyatı görür, her şeyi kontrol edebilirsiniz – geri dönüş olmazsa planlandığı gibi başlarız.',
+    ph_ready: 'Taşımaya uygun paketlendi ve yüklemeye hazır. Paketin fotoğrafını görürsünüz.',
+    nb0: 'Ölçü, kumaş ve fiyatı üretimden önce görürsünüz – kendi ölçünüz için de.',
+    faq1: 'Üretimden önce çizimi, ölçüleri, kumaşı (numune fotoğrafıyla) ve fiyatı görürsünüz. Kalite kontrolden sonra ve paketlemede bitmiş ürünün fotoğraflarını alırsınız.',
+    faq5: 'Evet. Her parça için kendi ölçünüzü girersiniz, daha kısa veya daha uzun. Ek ücreti ve teslim haftasına etkisini siparişten önce hemen görürsünüz. Ekstra yastık veya farklı ayakları fiyatıyla eklersiniz.'
+  },
+  en: {
+    ribbon: 'Prototype – final design · all orders are demo data',
+    d_action: 'Check (optional)', ap_title: 'Check your order (optional)',
+    ap_inline: 'Dimensions, fabric and price at a glance. Without a reply, production starts on {d}.',
+    ap_text: 'Dimensions, fabric and price at a glance. Without a reply, production starts on {d}.',
+    ap_check: 'I have checked the drawing, dimensions, fabric and price.', ap_btn: 'Confirm', ap_done: 'Confirmed on',
+    ap_toast: 'Thank you! Your confirmation has reached ZİMAS.', ap_reply: 'Thank you for confirming! We are ordering the fabric and scheduling production.',
+    pr_title: 'Price', pr_total: 'Total ({n} sets)', pr_test: 'Test prices (fictional)',
+    sz_title: 'Adjust dimensions', sz_hint: 'Shorter or longer per piece – surcharge and delivery week update instantly.', sz_locked: 'Dimensions and fabric can no longer be changed once production starts.',
+    fab_photo: 'Photo of the fabric sample', fab_soon: 'Photo to follow – request a sample on WhatsApp', ex_title: 'Extras',
+    jr_show: 'Show factory view', ct_map: 'Location', c_map: 'Location on Google Maps',
+    ph_order: 'Your order is in. You see dimensions, fabric and price and can check everything – without a reply we start as planned.',
+    ph_ready: 'Packed for transport and ready for loading. You see a photo of the packaging.',
+    nb0: 'You see dimensions, fabric and price before production – also for your own custom size.',
+    faq1: 'Before production you see the drawing, dimensions, fabric (with a photo of the sample) and the price. After quality control and at packing you get photos of the finished product.',
+    faq5: 'Yes. You enter your own size per piece, shorter or longer. You see the surcharge and the effect on the delivery week straight away, before ordering. Extra cushions or different legs can be added with their price.'
+  }
+};
+Object.keys(NT).forEach(function (l) {
+  var n = NT[l], o = T[l];
+  Object.keys(n).forEach(function (k) { if (!/^(ph_|nb0|faq)/.test(k)) o[k] = n[k]; });
+  o.ph.order[1] = n.ph_order; o.ph.ready[1] = n.ph_ready; o.n_b[0] = n.nb0; o.faq[1][1] = n.faq1; o.faq[5][1] = n.faq5;
+});
+
+function stdCat(o) { return { type: 'sofa', price: o.base, pieces: o.std.map(function (p) { return [p[0], p[2]]; }) }; }
+function priceOf(o) { return window.ZP.calc(stdCat(o), { color: o.fabric, size: o.size, extras: o.extras }); }
+function piecesOf(o) { return o.std.map(function (p) { var d = (o.size || {})[p[0]]; return [p[0], p[1], d ? window.ZP.newWidth(p[2], d) : p[2], d || 0]; }); }
+function extraOf(o) { return window.ZP.describe(stdCat(o), { color: o.fabric, size: o.size, extras: o.extras }, lang); }
+function eur(n) { return '€ ' + Number(n || 0).toLocaleString('de-DE'); }
+function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+/* afwijkende maat: ongeveer een week later laden (expertinterview: maatwerk vertraagt de productie) */
+function replan(o) { var late = priceOf(o).custom ? window.ZP.EXTRA_DAYS : 0; o.load = addDays(o.loadStd, late); o.deliver = addDays(o.deliverStd, late); }
+function fabTile(code, swatch) {
+  var src = FAB_IMG[code];
+  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '" data-cap="' + esc(code) + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<span class="c-fab-ph"' + (swatch ? ' style="background:' + swatch + '"' : '') + '>' + esc(String(code).split(' ')[0]) + '</span>') +
+    '<div><strong>' + esc(code) + '</strong><span>' + (src ? t('fab_photo') : t('fab_soon')) + '</span></div></div>';
+}
+function priceBox(o) {
+  var r = priceOf(o), Z = window.ZP.TXT[lang] || window.ZP.TXT.en;
+  return '<div class="pr-box"><h3 class="dl-h">' + t('pr_title') + '</h3><dl class="c-price"><dt>' + Z.base + '</dt><dd>' + eur(r.base) + '</dd>' +
+    (r.fabric ? '<dt>' + Z.fabric + ' ' + esc(o.fabric) + '</dt><dd>+ ' + eur(r.fabric) + '</dd>' : '') +
+    (r.size ? '<dt>' + Z.custom + '</dt><dd>+ ' + eur(r.size) + '</dd>' : '') +
+    (r.extras ? '<dt>' + Z.extras + '</dt><dd>+ ' + eur(r.extras) + '</dd>' : '') +
+    '<dt class="c-unit">' + Z.per.charAt(0).toUpperCase() + Z.per.slice(1) + '</dt><dd class="c-unit">' + eur(r.unit) + '</dd>' +
+    '<dt class="c-tot">' + t('pr_total').replace('{n}', o.sets) + '</dt><dd class="c-tot">' + eur(r.unit * o.sets) + '</dd></dl>' +
+    (r.custom ? '<p class="c-late">⏱ ' + Z.week + '</p>' : '') + '<p class="p-hint">' + t('pr_test') + '</p></div>';
+}
+function editBox(o) {
+  var Z = window.ZP, ZT = Z.TXT[lang] || Z.TXT.en, P = T[lang].pieces;
+  var sizes = piecesOf(o).map(function (p) {
+    var w = Z.width(p[2]) - p[3];
+    return '<label class="c-f"><span>' + P[p[0]] + '</span><select data-sz="' + p[0] + '">' + Z.STEPS.map(function (d) {
+      return '<option value="' + d + '"' + (d === p[3] ? ' selected' : '') + '>' + (w + d) + ' cm' + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ' · ' + ZT.std) + '</option>';
+    }).join('') + '</select></label>';
+  }).join('');
+  var ex = Object.keys(Z.EXTRAS).map(function (k) {
+    return '<label class="c-x"><input type="checkbox" data-ex="' + k + '"' + ((o.extras || []).indexOf(k) >= 0 ? ' checked' : '') + '> ' + ZT[k] + ' <em>+ ' + eur(Z.EXTRAS[k]) + '</em></label>';
+  }).join('');
+  return '<div class="ed-box"><h3 class="dl-h">' + t('sz_title') + '</h3><p class="p-hint">' + t('sz_hint') + '</p>' +
+    '<label class="c-f c-wide2"><span>' + t('sp_fabric') + '</span><select data-fab="1">' + window.kartelaOptions(o.fabric, '—') + '</select></label>' + fabTile(o.fabric, o.fabric === o.fabric0 ? o.swatch : null) +
+    '<div class="c-size"><span class="c-size-h">' + ZT.size + '</span><div class="c-size-f">' + sizes + '</div></div>' +
+    '<div class="c-extras"><span class="c-size-h">' + t('ex_title') + '</span>' + ex + '</div></div>';
+}
+function stepper(o, sel) {
+  return '<ol class="stp">' + PHK.map(function (k, p) {
+    var st = phState(o, p);
+    return '<li class="stp-i ' + st + (p === sel ? ' on' : '') + '"><button type="button" data-ph="' + p + '"><span class="stp-n">' + (st === 'done' ? '✓' : p + 1) + '</span><span class="stp-t">' + T[lang].ph[k][0] + '</span></button></li>';
+  }).join('') + '</ol>';
+}
+
 /* ---------------- demo-orders ---------------- */
 function tx(de, tr, en) { return { de: de, tr: tr, en: en }; }
 function seed() {
@@ -246,8 +356,9 @@ function seed() {
       {
         id: 'ZM-26-0157', model: 'Otto', img: 'k-otto.webp', drawing: 'c-otto.webp', sets: 6,
         fabric: 'İPEK 27', color: tx('Sand / Beige', 'Kum / Bej', 'Sand / beige'), swatch: '#c3b39c',
-        legs: tx('Holz, Nussbaum', 'Ahşap, ceviz', 'Wood, walnut'), extra: null,
-        pieces: [['triple', 6, '235 × 95 × 85'], ['double', 6, '175 × 95 × 85'], ['arm', 6, '100 × 95 × 85']],
+        legs: tx('Holz, Nussbaum', 'Ahşap, ceviz', 'Wood, walnut'),
+        base: 1550, std: [['triple', 6, '235 × 95 × 85'], ['double', 6, '175 × 95 × 85'], ['arm', 6, '100 × 95 × 85']],
+        size: { triple: -20 }, extras: ['pillows'], loadStd: '2027-01-08', deliverStd: '2027-01-14',
         cur: 0, needsApproval: true, approvedOn: null,
         dates: ['2026-12-09', '2026-12-15', '2026-12-21', '2026-12-29', '2027-01-05', '2027-01-08', '2027-01-12', '2027-01-14', '2027-01-21'],
         load: '2027-01-15', deliver: '2027-01-21', transit: 0, carrier: null, packages: null, volume: null,
@@ -259,18 +370,19 @@ function seed() {
         id: 'ZM-26-0142', model: 'Rolex', img: 'k-rolex.webp', drawing: 'c-rolex.webp', sets: 4,
         fabric: 'SKY 20', color: tx('Steingrau', 'Taş grisi', 'Stone grey'), swatch: '#8f8b85',
         legs: tx('Metall, Gold', 'Metal, altın', 'Metal, gold'),
-        extra: tx('Dreisitzer +80 cm (280 cm) – Aufpreis bestätigt', 'Üçlü koltuk +80 cm (280 cm) – ek ücret onaylandı', 'Three-seater +80 cm (280 cm) – surcharge approved'),
-        pieces: [['triple', 4, '280 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
+        base: 1890, std: [['triple', 4, '260 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
+        size: { triple: 20 }, extras: [], loadStd: '2026-12-11', deliverStd: '2026-12-16',
         cur: 3, needsApproval: false, approvedOn: '2026-11-18',
         dates: ['2026-11-18', '2026-11-22', '2026-11-29', '2026-12-09', '2026-12-12', '2026-12-14', '2026-12-16', '2026-12-17', '2026-12-23'],
         load: '2026-12-18', deliver: '2026-12-23', transit: 0, carrier: null, packages: null, volume: null,
         photos: {
           0: [{ src: 'c-rolex.webp', cap: tx('Zeichnung Rolex', 'Rolex çizimi', 'Rolex drawing') }],
           1: [{ src: '/assets/fabriek/cnc.webp', cap: tx('CNC-Zuschnitt der Gestellteile', 'İskelet parçalarının CNC kesimi', 'CNC cutting of frame parts') }],
-          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }]
+          3: [{ src: 'detail-arm.webp', cap: tx('Stoff SKY 20', 'Kumaş SKY 20', 'Fabric SKY 20') }],
+          5: [{ ph: 'qc' }], 7: [{ ph: 'pack' }]
         },
         notes: {
-          0: tx('Sonderwunsch +80 cm am Dreisitzer übernommen.', 'Üçlüde +80 cm özel istek eklendi.', 'Custom +80 cm on the three-seater added.'),
+          0: tx('Sondermaß übernommen: Dreisitzer 280 cm (+20).', 'Özel ölçü eklendi: üçlü 280 cm (+20).', 'Custom size added: 3-seater 280 cm (+20).'),
           3: tx('Bezug läuft, 2 von 4 Garnituren sind fertig bezogen.', 'Döşeme devam ediyor, 4 takımdan 2’si bitti.', 'Upholstery in progress, 2 of 4 sets done.')
         },
         msgs: [
@@ -281,8 +393,9 @@ function seed() {
       {
         id: 'ZM-26-0119', model: 'Nova', img: 'k-nova.webp', drawing: 'c-nova.webp', sets: 5,
         fabric: 'POİNT 807', color: tx('Creme / Taupe', 'Krem / vizon', 'Cream / taupe'), swatch: '#cbbfae',
-        legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'), extra: null,
-        pieces: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
+        legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'),
+        base: 1690, std: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
+        size: {}, extras: ['legs'], loadStd: '2026-12-02', deliverStd: '2026-12-09',
         cur: 8, needsApproval: false, approvedOn: '2026-10-21',
         dates: ['2026-10-21', '2026-10-27', '2026-11-03', '2026-11-12', '2026-11-19', '2026-11-24', '2026-11-27', '2026-12-01', '2026-12-09'],
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
@@ -306,7 +419,8 @@ function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 function ssSet(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
 
-var data = (function () { try { var s = JSON.parse(lsGet(KEY)); if (s && s.orders) return s; } catch (e) {} return seed(); })();
+function seeded() { var d = seed(); d.orders.forEach(function (o) { o.fabric0 = o.fabric; }); return d; }
+var data = (function () { try { var s = JSON.parse(lsGet(KEY)); if (s && s.orders) return s; } catch (e) {} return seeded(); })();
 var qLang = (location.search.match(/[?&]lang=(tr|en|de)/) || [])[1];
 var lang = qLang || lsGet('zimasPortal.lang') || 'de';
 if (qLang) lsSet('zimasPortal.lang', qLang);
@@ -351,6 +465,7 @@ var ICON = {
   phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/>',
   wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-1-2z"/>',
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pin: '<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
   check: '<path d="M5 12l5 5 9-10"/>', chat: '<path d="M4 5h16v11H8l-4 4z"/>', doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
 };
 function ico(n, cls) { return '<svg class="' + (cls || 'ico') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
@@ -374,19 +489,19 @@ function viewPublic() {
   '</div></section>' +
   '<section class="wrap p-how" id="nasil"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('h_eyebrow') + '</span><h2>' + t('h_h2') + '</h2><p class="lead">' + t('h_lead') + '</p></div><div class="jr-wrap"><div class="jr" id="jrPublic"></div></div><div class="jr-card" id="jrPublicCard"></div></div></section>' +
   '<section class="wrap p-faq" id="sss"><div class="inner"><div class="p-head"><span class="eyebrow">' + t('f_eyebrow') + '</span><h2>' + t('f_h2') + '</h2></div><div class="faq-grid">' + faq + '</div></div></section>' +
-  '<section class="cta wrap"><div class="inner"><div><h2>' + t('c_title') + '</h2><p>' + t('c_text') + '</p></div><div class="btns"><button type="button" class="btn light" data-act="demo">' + t('c_demo') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink('ZİMAS – ' + t('nav_portal')) + '">' + t('c_wa') + '</a></div></div></section>';
+  '<section class="cta wrap"><div class="inner"><div><h2>' + t('c_title') + '</h2><p>' + t('c_text') + '</p></div><div class="btns"><button type="button" class="btn light" data-act="demo">' + t('c_demo') + '</button><a class="btn wa" target="_blank" rel="noopener" href="' + waLink('ZİMAS – ' + t('nav_portal')) + '">' + t('c_wa') + '</a><a class="btn light" target="_blank" rel="noopener" href="' + MAPS + '">' + t('c_map') + '</a></div></div></section>';
 }
 
 function orderCard(o, i) {
   var pct = Math.round(Math.min(o.cur + (o.cur >= 8 ? 0.5 : 0), NSTEP) / NSTEP * 100);
-  var badge = o.needsApproval ? '<span class="badge warn">' + t('d_action') + '</span>' : o.cur >= 8 ? '<span class="badge ok">' + t('d_loaded') + '</span>' : '<span class="badge">' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</span>';
+  var badge = o.needsApproval ? '<span class="badge">' + t('d_action') + '</span>' : o.cur >= 8 ? '<span class="badge ok">' + t('d_loaded') + '</span>' : '<span class="badge">' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</span>';
   return '<button type="button" class="o-card' + (i === sel ? ' on' : '') + '" data-order="' + i + '"><img src="' + IMG + o.img + '" alt="" loading="lazy">' +
     '<span class="o-meta"><span class="o-id">' + o.id + '</span><strong>' + o.model + '</strong><span class="o-sub">' + o.sets + ' ' + t('d_sets') + '</span><span class="o-load">' + ico('cal') + t('d_load') + ': <b>' + fmt(o.load) + '</b></span>' +
     '<span class="o-bar"><i style="width:' + pct + '%"></i></span>' + badge + '</span></button>';
 }
 
 function photoHTML(p) {
-  if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'transit' ? 'truck' : 'frame') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
+  if (p.ph) return '<div class="ph-tile">' + ico(p.ph === 'transit' ? 'truck' : p.ph === 'qc' ? 'search' : p.ph === 'pack' ? 'qc' : 'frame') + '<strong>' + t('ph_t') + '</strong><span>' + t('ph_d') + '</span></div>';
   var u = /^(\/|https?:)/.test(p.src) ? p.src : IMG + p.src;
   return '<button type="button" class="ph-img' + (/^c-/.test(p.src) ? ' fit' : '') + '" data-photo="' + u + '" data-cap="' + esc(L(p.cap)) + '"><img src="' + u + '" alt="' + esc(L(p.cap)) + '" loading="lazy"><span>' + esc(L(p.cap)) + '</span></button>';
 }
@@ -396,7 +511,9 @@ function stepItem(o, i) {
 }
 function tabProgress(o) {
   var i = selStep == null ? phaseOf(o.cur) : selStep;
-  return '<div class="jr-wrap"><div class="jr" id="jrOrder"></div></div><div class="jr-detail">' + stepItem(o, i) + '</div>' +
+  /* definitief: compacte balk met 5 fases; de fabrieksillustratie is optioneel (nut stappenoverzicht test 2: 3,5) */
+  return stepper(o, i) + '<div class="jr-detail">' + stepItem(o, i) + '</div>' +
+    '<details class="jr-fab"><summary>' + t('jr_show') + '</summary><div class="jr-wrap"><div class="jr" id="jrOrder"></div></div></details>' +
     '<details class="jr-all"><summary>' + t('allSteps') + '</summary>' + tabList(o) + '</details>';
 }
 function tabList(o, only) {
@@ -418,18 +535,21 @@ function tabList(o, only) {
 }
 
 function tabSpec(o) {
-  var P = T[lang].pieces;
-  var rows = o.pieces.map(function (p) { return '<tr><td>' + P[p[0]] + '</td><td>' + p[1] + '</td><td>' + p[2] + '</td></tr>'; }).join('');
+  var P = T[lang].pieces, edit = o.cur === 0;
+  var rows = piecesOf(o).map(function (p) { return '<tr><td>' + P[p[0]] + '</td><td>' + p[1] + '</td><td>' + p[2] + (p[3] ? ' <em class="sz-d">(' + (p[3] > 0 ? '+' : '−') + Math.abs(p[3]) + ')</em>' : '') + '</td></tr>'; }).join('');
   var approve = o.needsApproval ?
-    '<form class="ap-box" id="approveForm"><h3>' + t('ap_title') + '</h3><p>' + t('ap_text') + '</p><label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></form>' :
-    '<p class="ap-ok">' + ico('check') + t('ap_done') + ' ' + fmt(o.approvedOn) + '</p>';
+    '<form class="ap-box" id="approveForm"><h3>' + t('ap_title') + '</h3><p>' + t('ap_text').replace('{d}', fmt(o.dates[1])) + '</p><label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></form>' :
+    (o.approvedOn ? '<p class="ap-ok">' + ico('check') + t('ap_done') + ' ' + fmt(o.approvedOn) + '</p>' : '');
+  var ex = extraOf(o);
   return (o.needsApproval ? approve.replace('class="ap-box"', 'class="ap-box ap-top"') : '') + '<div class="sp-grid"><div><dl class="sp-dl">' +
     '<dt>' + t('sp_model') + '</dt><dd>' + o.model + '</dd>' +
-    '<dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
+    '<dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + (o.fabric === o.fabric0 ? o.swatch : '#d9d2c7') + '"></i>' + esc(o.fabric) + '</dd>' +
     '<dt>' + t('sp_legs') + '</dt><dd>' + L(o.legs) + '</dd>' +
-    (o.extra ? '<dt>' + t('sp_extra') + '</dt><dd>' + L(o.extra) + '</dd>' : '') +
-    '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + (o.needsApproval ? '' : approve) + '</div>' +
-    '<figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure></div>';
+    (ex ? '<dt>' + t('sp_extra') + '</dt><dd>' + esc(ex) + '</dd>' : '') +
+    '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    (edit ? editBox(o) : fabTile(o.fabric, o.fabric === o.fabric0 ? o.swatch : null) + '<p class="p-hint">' + t('sz_locked') + '</p>') +
+    (o.needsApproval ? '' : approve) + '</div>' +
+    '<div><figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure>' + priceBox(o) + '</div></div>';
 }
 
 function tabDelivery(o) {
@@ -472,9 +592,10 @@ function apAlert(o) {
 }
 function apInline(o) {
   var P = T[lang].pieces;
-  return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline') + '</p>' +
+  return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline').replace('{d}', fmt(o.dates[1])) + '</p>' +
     '<dl class="ap-sum"><dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
-    '<dt>' + t('sp_size') + '</dt><dd>' + o.pieces.map(function (p) { return P[p[0]] + ' ' + p[2]; }).join('<br>') + '</dd></dl>' +
+    '<dt>' + t('sp_size') + '</dt><dd>' + piecesOf(o).map(function (p) { return P[p[0]] + ' ' + p[2] + (p[3] ? ' (' + (p[3] > 0 ? '+' : '−') + Math.abs(p[3]) + ')' : ''); }).join('<br>') + '</dd>' +
+    '<dt>' + t('pr_title') + '</dt><dd><b>' + eur(priceOf(o).unit * o.sets) + '</b> · ' + o.sets + ' × ' + eur(priceOf(o).unit) + '</dd></dl>' +
     '<label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></div>' +
     '<button type="button" class="ph-img fit ap-draw" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"><span>' + t('sp_drawing') + '</span></button></form>';
 }
@@ -494,15 +615,15 @@ function viewDashboard() {
     '<div class="d-acts"><button type="button" class="linkbtn" data-act="reset">' + t('d_reset') + '</button><button type="button" class="btn" data-act="logout">' + t('d_logout') + '</button></div></div></section>' +
   '<section class="wrap"><div class="inner d-grid">' +
     '<aside class="d-side"><span class="tracked">' + t('d_orders') + '</span>' + data.orders.map(orderCard).join('') + '</aside>' +
-    '<div class="d-main">' + apAlert(o) +
+    '<div class="d-main">' +
       '<div class="o-head"><img src="' + IMG + o.img + '" alt="' + o.model + '"><div><span class="o-id">' + o.id + '</span><h2>' + o.model + ' <em>· ' + o.sets + ' ' + t('d_sets') + '</em></h2>' +
-        '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
+        '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><p class="o-price">' + eur(priceOf(o).unit * o.sets) + ' <em>· ' + o.sets + ' × ' + eur(priceOf(o).unit) + ' · ' + t('pr_test') + '</em></p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
       '<div class="o-when"><div class="ow-box">' + ico('cal') + '<div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong><em>' + t('d_week') + ' ' + week(o.load) + '</em></div></div>' +
         '<div class="ow-box">' + ico('truck') + '<div><span>' + t('d_deliver') + '</span><strong>' + t('d_week') + ' ' + week(o.deliver) + '</strong><em>' + (loaded ? t('dl_onWay') : fmt(o.deliver)) + '</em></div></div></div>' +
       (o.needsApproval && tab !== 'spec' ? apInline(o) : '') +
       '<div class="ct-bar"><div class="ct-who"><span class="ct-av">M</span><div><span>' + t('ct_title') + '</span><strong>' + t('ct_name') + '</strong></div></div>' +
         '<p>' + (fields.length ? t('ct_open').replace('{f}', '<strong>' + fields.map(function (f) { return T[lang].fields[f]; }).join(', ') + '</strong>') : t('ch_none')) + '</p>' +
-        '<div class="ct-btns"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(t('ct_msg').replace('{id}', o.id).replace('{m}', o.model)) + '">' + ico('wa') + t('ct_wa') + '</a><a class="btn" href="tel:' + TEL + '">' + ico('phone') + t('ct_call') + '</a></div></div>' +
+        '<div class="ct-btns"><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(t('ct_msg').replace('{id}', o.id).replace('{m}', o.model)) + '">' + ico('wa') + t('ct_wa') + '</a><a class="btn" href="tel:' + TEL + '">' + ico('phone') + t('ct_call') + '</a><a class="btn" target="_blank" rel="noopener" href="' + MAPS + '">' + ico('pin') + t('ct_map') + '</a></div></div>' +
       '<div class="tabs" role="tablist">' + tabs + '</div><div class="tab-body">' + body + '</div>' +
     '</div></div></section>';
 }
@@ -568,16 +689,17 @@ function openPhoto(src, cap) {
 
 /* ---------------- events ---------------- */
 document.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-lang],[data-act],[data-order],[data-tab],[data-photo]');
+  var el = e.target.closest('[data-lang],[data-act],[data-order],[data-tab],[data-photo],[data-ph]');
   if (!el) { if (e.target.id === 'modal' || e.target.id === 'lightbox') closeOverlays(); return; }
   if (el.dataset.lang) { lang = el.dataset.lang; lsSet('zimasPortal.lang', lang); render(); return; }
   if (el.dataset.order) { sel = +el.dataset.order; tab = 'progress'; selStep = null; render(); document.querySelector('.d-main').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.dataset.tab) { tab = el.dataset.tab; selStep = null; render(); return; }
   if (el.dataset.photo) { openPhoto(el.dataset.photo, el.dataset.cap); return; }
+  if (el.dataset.ph) { selStep = +el.dataset.ph; render(); return; }
   var a = el.dataset.act;
   if (a === 'demo') { authed = true; ssSet('zimasPortal.auth', '1'); sel = firstWaiting(); tab = 'progress'; render(); scrollTo(0, 0); }
   else if (a === 'logout') { authed = false; ssSet('zimasPortal.auth', null); render(); scrollTo(0, 0); }
-  else if (a === 'reset') { lsDel(KEY); data = seed(); sel = 0; tab = 'progress'; render(); }
+  else if (a === 'reset') { lsDel(KEY); data = seeded(); sel = 0; tab = 'progress'; render(); }
   else if (a === 'change') openModal();
   else if (a === 'goapprove') { sel = +el.dataset.i; tab = 'progress'; selStep = null; render(); var f = document.getElementById('approveForm'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (a === 'close') closeOverlays();
@@ -585,6 +707,14 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeOverlays(); });
 document.addEventListener('change', function (e) {
+  /* definitief ontwerp: maat, extra's en stof aanpassen zolang de order nog niet in productie is */
+  var od = data.orders[sel], tg = e.target;
+  if (authed && od && od.cur === 0 && (tg.dataset.sz || tg.dataset.ex || tg.dataset.fab)) {
+    if (tg.dataset.sz) { od.size = od.size || {}; od.size[tg.dataset.sz] = +tg.value; if (!od.size[tg.dataset.sz]) delete od.size[tg.dataset.sz]; }
+    if (tg.dataset.ex) { od.extras = (od.extras || []).filter(function (k) { return k !== tg.dataset.ex; }); if (tg.checked) od.extras.push(tg.dataset.ex); }
+    if (tg.dataset.fab && tg.value) od.fabric = tg.value;
+    replan(od); save(); var y = scrollY; render(); scrollTo(0, y); return;
+  }
   if (e.target.closest('#approveForm')) { var f = e.target.closest('#approveForm'); f.querySelector('button').disabled = !f.querySelector('input').checked; }
 });
 document.addEventListener('submit', function (e) {

@@ -2,19 +2,27 @@ const crypto = require('crypto');
 const C = require('../lib/core');
 const M = require('../lib/mails');
 const { BY_ID } = require('../lib/catalog');
+const ZP = require('../assets/pricing.js');
 
 const PLAN = [0, 4, 9, 14, 18, 21, 23, 25, 27]; /* geplande einddatum per stap, in dagen na vandaag */
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const METHODS = ['card', 'sepa', 'paypal'];
 
 /* Items worden altijd op de server uit de catalogus opgebouwd (prijs en foto niet vanuit de browser). */
-function buildItems(raw) {
+function buildItems(raw, lang) {
   return (Array.isArray(raw) ? raw : []).slice(0, 20).map((i) => {
     const c = BY_ID[i && i.id];
     if (!c) return null;
     const qty = Math.max(1, Math.min(999, parseInt(i.qty, 10) || 1));
-    return { id: c.id, model: c.name, type: c.type, img: c.img, drawing: c.drawing, fabric: c.fabric, pieces: c.pieces, price: c.price, qty,
-      color: str(i.color, 60), extra: str(i.extra, 200), lineTotal: c.price * qty };
+    /* definitief ontwerp: eigen maat per element, extra's en stoftoeslag – prijs altijd op de server berekend */
+    const color = str(i.color, 60);
+    const opts = { color, size: i.size && typeof i.size === 'object' ? i.size : {}, extras: i.extras };
+    const r = ZP.calc(c, opts);
+    const pieces = c.pieces.map((p) => (r.sizes[p[0]] ? [p[0], ZP.newWidth(p[1], r.sizes[p[0]])] : p));
+    return { id: c.id, model: c.name, type: c.type, img: c.img, drawing: c.drawing, fabric: c.fabric, pieces, price: r.unit, qty,
+      color, size: r.sizes, extras: r.extraKeys, custom: r.custom,
+      priceParts: { base: r.base, fabric: r.fabric, size: r.size, extras: r.extras },
+      extra: ZP.describe(c, opts, lang), lineTotal: r.unit * qty };
   }).filter(Boolean);
 }
 
@@ -32,7 +40,8 @@ module.exports = C.guard(async (req, res) => {
   if (req.method !== 'POST') return C.send(res, 405, { error: 'method' });
 
   const b = req.body || {};
-  const items = buildItems(b.items);
+  const lang0 = ['de', 'tr', 'en'].includes(b.lang) ? b.lang : 'de';
+  const items = buildItems(b.items, lang0);
   if (!items.length) return C.send(res, 400, { error: 'items', message: 'Geen modellen in de bestelling.' });
   const total = items.reduce((n, i) => n + i.lineTotal, 0);
   const isCustomer = s.role !== 'zimas';
@@ -51,7 +60,9 @@ module.exports = C.guard(async (req, res) => {
 
   const n = await C.db().incr('orderseq');
   const t = C.today();
-  const dates = PLAN.map((d) => C.addDays(t, d));
+  /* afwijkende maat vertraagt de productie (expertinterview): ca. een week later laden */
+  const late = items.some((i) => i.custom) ? ZP.EXTRA_DAYS : 0;
+  const dates = PLAN.map((d, k) => C.addDays(t, d + (k > 0 ? late : 0)));
   const o = {
     id: 'ZT-' + String(1000 + n),
     customer: cust ? cust.email : C.KLANT(), own: !!cust,
@@ -63,7 +74,7 @@ module.exports = C.guard(async (req, res) => {
     img: items[0].img,
     sets: items.reduce((k, i) => k + i.qty, 0),
     fabric: [...new Set(items.map((i) => i.fabric))].join(', ').slice(0, 120),
-    total, currency: 'EUR',
+    total, currency: 'EUR', custom: late > 0,
     /* klant heeft bij het afrekenen al alles bevestigd; door Zimas aangemaakte orders wachten op vrijgave */
     cur: 0, needsApproval: !isCustomer, approvedOn: isCustomer ? t : null,
     dates, load: dates[7], deliver: C.addDays(dates[7], 6),
