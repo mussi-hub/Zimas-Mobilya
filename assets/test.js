@@ -8,7 +8,7 @@ var TYPE = { sofa: { tr: 'Koltuk takımı', en: 'Sofa set', de: 'Sofagarnitur' }
 function itemName(i) { return esc(i.model) + (i.type && i.type !== 'sofa' ? ' <span class="t-type">' + TYPE[i.type][lang] + '</span>' : ''); }
 function itemLabel(o, m) { var it = m.item != null && o.items ? o.items[m.item] : null; return it ? esc(it.model) + (it.type && it.type !== 'sofa' ? ' (' + TYPE[it.type][lang] + ')' : '') + ' ×' + it.qty : (m.itemName ? esc(m.itemName) : ''); }
 function catBy(id) { for (var i = 0; i < CAT.length; i++) if (CAT[i].id === id) return CAT[i]; return CAT[0]; }
-function eur(n) { return '€ ' + Number(n || 0).toLocaleString('de-DE'); }
+function eur(n) { return window.ZP ? window.ZP.eur(n) : '€ ' + Number(n || 0).toLocaleString('de-DE'); }
 function typeName(ty) { return TYPE[ty] ? TYPE[ty][lang] : ''; }
 function modelOptions(sel) {
   return ['sofa', 'corner', 'chair'].map(function (ty) {
@@ -177,11 +177,12 @@ function optsHTML(attr, l, c) {
       return '<option value="' + d + '"' + (d === cur ? ' selected' : '') + '>' + (w + d) + ' cm' + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ' · ' + T.std) + '</option>';
     }).join('') + '</select></label>';
   }).join('');
-  var ex = Object.keys(Z.EXTRAS).map(function (k) {
-    var on = (l.extras || []).indexOf(k) >= 0;
-    return '<label class="c-x"><input type="checkbox" ' + attr + ' data-k="x.' + k + '"' + (on ? ' checked' : '') + '> ' + T[k] + ' <em>+ ' + eur(Z.EXTRAS[k]) + '</em></label>';
-  }).join('');
-  return '<div class="c-size"><span class="c-size-h">' + T.size + '</span><div class="c-size-f">' + sizes + '</div></div><div class="c-extras">' + ex + '</div>';
+  var e = Z.cleanExtras(c, l.extras);
+  var ex = '<label class="c-f"><span>' + T.pillows + ' <em class="c-each">+ ' + eur(Z.PILLOW) + ' ' + T.each + '</em></span><input type="number" min="0" max="' + Z.PILLOW_MAX + '" ' + attr + ' data-k="x.pillows" value="' + (e.pillows || 0) + '"></label>' +
+    '<label class="c-f"><span>' + T.legs + '</span><select ' + attr + ' data-k="x.legs"><option value="">' + T.legsStd + '</option>' + Object.keys(Z.LEGS).map(function (k) {
+      return '<option value="' + k + '"' + (e.legs === k ? ' selected' : '') + '>' + T.legOpts[k] + ' (+ ' + eur(Z.LEGS[k]) + ')</option>';
+    }).join('') + '</select></label>';
+  return '<div class="c-size"><span class="c-size-h">' + T.size + '</span><div class="c-size-f">' + sizes + '</div></div><div class="c-size"><span class="c-size-h">' + T.extras + '</span><div class="c-size-f">' + ex + '</div></div>';
 }
 function priceHTML(l, c) {
   var Z = window.ZP, T = Z.TXT[lang] || Z.TXT.en, f = FT[lang] || FT.en, r = Z.calc(c, l);
@@ -554,7 +555,7 @@ document.addEventListener('click', function (e) {
   else if (x === 'shoptype') { S.shopType = el.dataset.ty; render(); }
   else if (x === 'addcart') { var ex = S.cart.filter(function (l) { return l.id === el.dataset.id; })[0]; if (ex) ex.qty += 1; else S.cart.push({ id: el.dataset.id, qty: 1, color: '', extra: '' }); render(); }
   else if (x === 'rmcart') { S.cart.splice(+el.dataset.i, 1); render(); }
-  else if (x === 'reorder') { var ro = S.orders.filter(function (y) { return y.id === S.sel; })[0]; S.cart = ((ro && ro.items) || []).map(function (i) { var m = i.id ? null : CAT.filter(function (c) { return c.name === i.model && c.type === (i.type || 'sofa'); })[0]; return { id: i.id || (m ? m.id : 'sofa-rolex'), qty: i.qty, color: i.color || '', size: i.size || {}, extras: i.extras || [] }; }); S.view = 'shop'; render(); scrollTo(0, 0); }
+  else if (x === 'reorder') { var ro = S.orders.filter(function (y) { return y.id === S.sel; })[0]; S.cart = ((ro && ro.items) || []).map(function (i) { var m = i.id ? null : CAT.filter(function (c) { return c.name === i.model && c.type === (i.type || 'sofa'); })[0]; return { id: i.id || (m ? m.id : 'sofa-rolex'), qty: i.qty, color: i.color || '', size: i.size || {}, extras: i.extras || {} }; }); S.view = 'shop'; render(); scrollTo(0, 0); }
   else if (x === 'vorder') { S.sel = el.dataset.id; S.view = 'orders'; S.cart = []; render(); scrollTo(0, 0); }
   else if (x === 'addline') { keepCust(); S.draft.push({ id: 'sofa-rolex', qty: 1, color: '', extra: '' }); render(); }
   else if (x === 'rmline') { keepCust(); S.draft.splice(+el.dataset.i, 1); render(); }
@@ -564,8 +565,8 @@ function keepCust() { var c = document.querySelector('#createForm [name=customer
 /* maat (size.*), extra's (x.*), stof, model en aantal herberekenen de prijs */
 function setLine(o, k, el) {
   if (k.indexOf('size.') === 0) { o.size = o.size || {}; o.size[k.slice(5)] = +el.value; return true; }
-  if (k.indexOf('x.') === 0) { var x = k.slice(2); o.extras = (o.extras || []).filter(function (v) { return v !== x; }); if (el.checked) o.extras.push(x); return true; }
-  if (k === 'id') { o.size = {}; o.extras = []; }
+  if (k.indexOf('x.') === 0) { o.extras = o.extras && !Array.isArray(o.extras) ? o.extras : {}; o.extras[k.slice(2)] = k === 'x.pillows' ? Math.max(0, Math.min(window.ZP.PILLOW_MAX, parseInt(el.value, 10) || 0)) : el.value; return true; }
+  if (k === 'id') { o.size = {}; o.extras = {}; }
   o[k] = k === 'qty' ? Math.max(1, +el.value || 1) : el.value;
   return k === 'color' || k === 'id' || k === 'qty';
 }
@@ -652,7 +653,7 @@ document.addEventListener('submit', function (e) {
   else if (f.classList.contains('t-answer')) act({ id: S.sel, action: 'answer', changeId: f.dataset.change, decision: (e.submitter && e.submitter.value) || 'ok', text: f.text.value, cost: f.cost.value });
   else if (f.id === 'createForm') {
     if (S.busy) return; S.busy = true;
-    api('/api/orders', { customerName: f.customerName.value, customer: f.customer ? f.customer.value : '', lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, size: d.size || {}, extras: d.extras || [] }; }) }).then(function (r) {
+    api('/api/orders', { customerName: f.customerName.value, customer: f.customer ? f.customer.value : '', lang: f.lang.value, items: S.draft.map(function (d) { return { id: d.id, qty: d.qty, color: d.color, size: d.size || {}, extras: d.extras || {} }; }) }).then(function (r) {
       S.busy = false; if (r.error) { toast(r.message || r.error); return; }
       S.sel = r.order.id; S.view = 'orders'; S.atab = 'steps'; S.draft = [{ id: 'sofa-rolex', qty: 4, color: '', extra: '' }]; mailToast(r); load().then(render);
     });

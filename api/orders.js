@@ -20,9 +20,9 @@ function buildItems(raw, lang) {
     const r = ZP.calc(c, opts);
     const pieces = c.pieces.map((p) => (r.sizes[p[0]] ? [p[0], ZP.newWidth(p[1], r.sizes[p[0]])] : p));
     return { id: c.id, model: c.name, type: c.type, img: c.img, drawing: c.drawing, fabric: c.fabric, pieces, price: r.unit, qty,
-      color, size: r.sizes, extras: r.extraKeys, custom: r.custom,
+      color, size: r.sizes, extras: r.extraSel, custom: r.custom,
       priceParts: { base: r.base, fabric: r.fabric, size: r.size, extras: r.extras },
-      extra: ZP.describe(c, opts, lang), lineTotal: r.unit * qty };
+      extra: ZP.describe(c, opts, lang), lineTotal: ZP.lineTotal(c, opts, qty) };
   }).filter(Boolean);
 }
 
@@ -43,7 +43,7 @@ module.exports = C.guard(async (req, res) => {
   const lang0 = ['de', 'tr', 'en'].includes(b.lang) ? b.lang : 'de';
   const items = buildItems(b.items, lang0);
   if (!items.length) return C.send(res, 400, { error: 'items', message: 'Geen modellen in de bestelling.' });
-  const total = items.reduce((n, i) => n + i.lineTotal, 0);
+  const total = Math.round(items.reduce((n, i) => n + i.lineTotal, 0) * 100) / 100;
   const isCustomer = s.role !== 'zimas';
   let customerName = str(b.customerName, 80);
   /* wie is de klant: zelf ingelogd, of door Zimas gekozen goedgekeurde klant */

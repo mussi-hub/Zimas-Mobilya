@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v3a';
+var KEY = 'zimasPortal.v3b';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -305,7 +305,7 @@ function stdCat(o) { return { type: 'sofa', price: o.base, pieces: o.std.map(fun
 function priceOf(o) { return window.ZP.calc(stdCat(o), { color: o.fabric, size: o.size, extras: o.extras }); }
 function piecesOf(o) { return o.std.map(function (p) { var d = (o.size || {})[p[0]]; return [p[0], p[1], d ? window.ZP.newWidth(p[2], d) : p[2], d || 0]; }); }
 function extraOf(o) { return window.ZP.describe(stdCat(o), { color: o.fabric, size: o.size, extras: o.extras }, lang); }
-function eur(n) { return '€ ' + Number(n || 0).toLocaleString('de-DE'); }
+function eur(n) { return window.ZP.eur(n); }
 function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
 /* afwijkende maat: ongeveer een week later laden (expertinterview: maatwerk vertraagt de productie) */
 function replan(o) { var late = priceOf(o).custom ? window.ZP.EXTRA_DAYS : 0; o.load = addDays(o.loadStd, late); o.deliver = addDays(o.deliverStd, late); }
@@ -332,13 +332,15 @@ function editBox(o) {
       return '<option value="' + d + '"' + (d === p[3] ? ' selected' : '') + '>' + (w + d) + ' cm' + (d ? ' (' + (d > 0 ? '+' : '−') + Math.abs(d) + ')' : ' · ' + ZT.std) + '</option>';
     }).join('') + '</select></label>';
   }).join('');
-  var ex = Object.keys(Z.EXTRAS).map(function (k) {
-    return '<label class="c-x"><input type="checkbox" data-ex="' + k + '"' + ((o.extras || []).indexOf(k) >= 0 ? ' checked' : '') + '> ' + ZT[k] + ' <em>+ ' + eur(Z.EXTRAS[k]) + '</em></label>';
-  }).join('');
+  var e = Z.cleanExtras(stdCat(o), o.extras);
+  var ex = '<label class="c-f"><span>' + ZT.pillows + ' <em class="c-each">+ ' + eur(Z.PILLOW) + ' ' + ZT.each + '</em></span><input type="number" min="0" max="' + Z.PILLOW_MAX + '" data-ex="pillows" value="' + (e.pillows || 0) + '"></label>' +
+    '<label class="c-f"><span>' + ZT.legs + '</span><select data-ex="legs"><option value="">' + ZT.legsStd + '</option>' + Object.keys(Z.LEGS).map(function (k) {
+      return '<option value="' + k + '"' + (e.legs === k ? ' selected' : '') + '>' + ZT.legOpts[k] + ' (+ ' + eur(Z.LEGS[k]) + ')</option>';
+    }).join('') + '</select></label>';
   return '<div class="ed-box"><h3 class="dl-h">' + t('sz_title') + '</h3><p class="p-hint">' + t('sz_hint') + '</p>' +
     '<label class="c-f c-wide2"><span>' + t('sp_fabric') + '</span><select data-fab="1">' + window.kartelaOptions(o.fabric, '—') + '</select></label>' + fabTile(o.fabric, o.fabric === o.fabric0 ? o.swatch : null) +
     '<div class="c-size"><span class="c-size-h">' + ZT.size + '</span><div class="c-size-f">' + sizes + '</div></div>' +
-    '<div class="c-extras"><span class="c-size-h">' + t('ex_title') + '</span>' + ex + '</div></div>';
+    '<div class="c-size"><span class="c-size-h">' + t('ex_title') + '</span><div class="c-size-f">' + ex + '</div></div></div>';
 }
 function stepper(o, sel) {
   return '<ol class="stp">' + PHK.map(function (k, p) {
@@ -358,7 +360,7 @@ function seed() {
         fabric: 'İPEK 27', color: tx('Sand / Beige', 'Kum / Bej', 'Sand / beige'), swatch: '#c3b39c',
         legs: tx('Holz, Nussbaum', 'Ahşap, ceviz', 'Wood, walnut'),
         base: 1550, std: [['triple', 6, '235 × 95 × 85'], ['double', 6, '175 × 95 × 85'], ['arm', 6, '100 × 95 × 85']],
-        size: { triple: -20 }, extras: ['pillows'], loadStd: '2027-01-08', deliverStd: '2027-01-14',
+        size: { triple: -20 }, extras: { pillows: 2 }, loadStd: '2027-01-08', deliverStd: '2027-01-14',
         cur: 0, needsApproval: true, approvedOn: null,
         dates: ['2026-12-09', '2026-12-15', '2026-12-21', '2026-12-29', '2027-01-05', '2027-01-08', '2027-01-12', '2027-01-14', '2027-01-21'],
         load: '2027-01-15', deliver: '2027-01-21', transit: 0, carrier: null, packages: null, volume: null,
@@ -371,7 +373,7 @@ function seed() {
         fabric: 'SKY 20', color: tx('Steingrau', 'Taş grisi', 'Stone grey'), swatch: '#8f8b85',
         legs: tx('Metall, Gold', 'Metal, altın', 'Metal, gold'),
         base: 1890, std: [['triple', 4, '260 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
-        size: { triple: 20 }, extras: [], loadStd: '2026-12-11', deliverStd: '2026-12-16',
+        size: { triple: 20 }, extras: {}, loadStd: '2026-12-11', deliverStd: '2026-12-16',
         cur: 3, needsApproval: false, approvedOn: '2026-11-18',
         dates: ['2026-11-18', '2026-11-22', '2026-11-29', '2026-12-09', '2026-12-12', '2026-12-14', '2026-12-16', '2026-12-17', '2026-12-23'],
         load: '2026-12-18', deliver: '2026-12-23', transit: 0, carrier: null, packages: null, volume: null,
@@ -395,7 +397,7 @@ function seed() {
         fabric: 'POİNT 807', color: tx('Creme / Taupe', 'Krem / vizon', 'Cream / taupe'), swatch: '#cbbfae',
         legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'),
         base: 1690, std: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
-        size: {}, extras: ['legs'], loadStd: '2026-12-02', deliverStd: '2026-12-09',
+        size: {}, extras: { legs: 'long' }, loadStd: '2026-12-02', deliverStd: '2026-12-09',
         cur: 8, needsApproval: false, approvedOn: '2026-10-21',
         dates: ['2026-10-21', '2026-10-27', '2026-11-03', '2026-11-12', '2026-11-19', '2026-11-24', '2026-11-27', '2026-12-01', '2026-12-09'],
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
@@ -711,7 +713,7 @@ document.addEventListener('change', function (e) {
   var od = data.orders[sel], tg = e.target;
   if (authed && od && od.cur === 0 && (tg.dataset.sz || tg.dataset.ex || tg.dataset.fab)) {
     if (tg.dataset.sz) { od.size = od.size || {}; od.size[tg.dataset.sz] = +tg.value; if (!od.size[tg.dataset.sz]) delete od.size[tg.dataset.sz]; }
-    if (tg.dataset.ex) { od.extras = (od.extras || []).filter(function (k) { return k !== tg.dataset.ex; }); if (tg.checked) od.extras.push(tg.dataset.ex); }
+    if (tg.dataset.ex) { od.extras = od.extras && !Array.isArray(od.extras) ? od.extras : {}; od.extras[tg.dataset.ex] = tg.dataset.ex === 'pillows' ? Math.max(0, Math.min(window.ZP.PILLOW_MAX, parseInt(tg.value, 10) || 0)) : tg.value; }
     if (tg.dataset.fab && tg.value) od.fabric = tg.value;
     replan(od); save(); var y = scrollY; render(); scrollTo(0, y); return;
   }

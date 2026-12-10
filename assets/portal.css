@@ -663,3 +663,5 @@ html{scroll-behavior:smooth}
 @media (max-width:760px){.ct-bar{grid-template-columns:1fr}}
 @media (max-width:1200px){.sp-grid{grid-template-columns:1fr}}
 .stp-t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.stp button{min-width:0}
+.c-each{font-style:normal;font-weight:500;color:var(--taupe);text-transform:none;letter-spacing:0}
+.c-size-f .c-f input[type=number]{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 13.5px var(--f-body);color:var(--walnut)}
