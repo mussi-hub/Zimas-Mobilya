@@ -661,3 +661,4 @@ html{scroll-behavior:smooth}
 .ct-bar{grid-template-columns:auto 1fr}
 .ct-btns{grid-column:1/-1}
 @media (max-width:760px){.ct-bar{grid-template-columns:1fr}}
+@media (max-width:1200px){.sp-grid{grid-template-columns:1fr}}
