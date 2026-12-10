@@ -449,14 +449,14 @@ function viewShop() {
       '<p class="o-sub">' + t('fabric') + ': ' + c.fabric + (c.pieces.length ? '<br>' + c.pieces.map(function (p) { return (t('pieces')[p[0]] || p[0]) + ' ' + p[1]; }).join(' · ') : '') + '</p>' +
       '<div class="s-foot"><b>' + eur(c.price) + '</b><button type="button" class="btn' + (inCart ? '' : ' fill') + '" data-act="addcart" data-id="' + c.id + '">' + (inCart ? '✓ ' + t('added') : '+ ' + t('add')) + '</button></div></div></div>';
   }).join('');
-  return head(t('shopT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p><p class="lead" style="margin:10px 0 18px">' + t('shopX') + '</p></div></section>' +
+  return head(t('shopT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="btn back-btn" data-act="vorders">' + t('back') + '</button></p><p class="lead" style="margin:10px 0 18px">' + t('shopX') + '</p></div></section>' +
     '<section class="wrap"><div class="inner s-grid"><div><div class="tabs" role="tablist">' + tabs + '</div><div class="s-cards">' + grid + '</div></div>' +
     '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + '<div class="kart-note"><strong>' + t('kartT') + '</strong><p>' + t('kartX') + '</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/905303075815?text=' + encodeURIComponent('Merhaba, ZİMAS kumaş kartelası talep etmek istiyorum. Teşekkür ederim.') + '">' + t('kartB') + '</a></div>' + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
 }
 function viewCheckout() {
   var prev = S.orders[0] ? S.orders[0].customerName : '';
   var m = ['card', 'sepa', 'paypal'].map(function (k) { return '<label class="pay-opt' + (S.pay === k ? ' on' : '') + '"><input type="radio" name="method" value="' + k + '"' + (S.pay === k ? ' checked' : '') + '> ' + t('methods')[k] + '</label>'; }).join('');
-  return head(t('payT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vshop">← ' + t('shop') + '</button></p></div></section>' +
+  return head(t('payT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="btn back-btn" data-act="vshop">← ' + t('shop') + '</button></p></div></section>' +
     '<section class="wrap"><div class="inner s-grid"><div class="p-card"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(true) + '</div>' +
     '<form class="p-card t-form s-cart" id="payForm"><h3>' + t('payT') + '</h3><label>' + t('company') + '<input name="company" value="' + esc(prev) + '" required></label>' +
     '<p class="t-lbl">' + t('method') + '</p><div class="pay-opts">' + m + '</div>' +
@@ -477,7 +477,7 @@ function viewPayOrder() {
   return head(t('payT')) + '<section class="wrap"><div class="inner s-grid"><div class="p-card"><h3 class="dl-h">' + o.id + '</h3>' + specHTML(o) + '<p class="c-total"><span>' + t('total') + '</span><b>' + eur(orderTotal(o)) + '</b></p></div>' +
     '<form class="p-card t-form s-cart" id="payOrderForm"><h3>' + t('payT') + '</h3><p class="t-lbl">' + t('method') + '</p><div class="pay-opts">' + m + '</div>' +
     '<button class="btn fill" type="submit" style="width:100%">' + eur(orderTotal(o)) + ' ' + t('payB') + '</button><p class="p-hint">' + t('payNote') + '</p>' +
-    '<p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p></form></div></section>';
+    '<p><button type="button" class="btn back-btn" data-act="vorders">' + t('back') + '</button></p></form></div></section>';
 }
 function orderTotal(o) {
   if (o.total) return o.total;
