@@ -15,12 +15,12 @@
   var PILLOW = 5, PILLOW_MAX = 10;
   var LEGS = { short: 5, medium: 7.5, long: 10 };
   var STEPS = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90];
-  var EXTRA_DAYS = 7;   /* afwijkende maat: ongeveer een week later laden (indicatief) */
+  var EXTRA_DAYS = 0;   /* geen vaste extra levertijd: de contactpersoon bevestigt de datum bij maatwerk */
 
   var TXT = {
-    de: { std: 'Standard', pillows: 'Extra Kissen', legs: 'Andere Füße', each: 'pro Stück', legOpts: { short: 'Kurz', medium: 'Mittel', long: 'Lang' }, legsStd: 'Standardfüße', size: 'Maß', fabric: 'Stoff', base: 'Grundpreis', custom: 'Sondermaß', extras: 'Extras', per: 'pro Garnitur', week: '+1 Woche Lieferzeit' },
-    tr: { std: 'Standart', pillows: 'Ekstra yastık', legs: 'Farklı ayak', each: 'adet başına', legOpts: { short: 'Kısa', medium: 'Orta', long: 'Uzun' }, legsStd: 'Standart ayak', size: 'Ölçü', fabric: 'Kumaş', base: 'Temel fiyat', custom: 'Özel ölçü', extras: 'Ekstralar', per: 'takım başına', week: '+1 hafta teslim süresi' },
-    en: { std: 'Standard', pillows: 'Extra cushions', legs: 'Different legs', each: 'each', legOpts: { short: 'Short', medium: 'Medium', long: 'Long' }, legsStd: 'Standard legs', size: 'Size', fabric: 'Fabric', base: 'Base price', custom: 'Custom size', extras: 'Extras', per: 'per set', week: '+1 week lead time' }
+    de: { std: 'Standard', pillows: 'Extra Kissen', legs: 'Andere Füße', each: 'pro Stück', legOpts: { short: 'Kurz', medium: 'Mittel', long: 'Lang' }, legsStd: 'Standardfüße', size: 'Maß', fabric: 'Stoff', base: 'Grundpreis', custom: 'Sondermaß', extras: 'Extras', per: 'pro Garnitur', week: 'Sondermaß: Ihr Ansprechpartner bestätigt den Liefertermin' },
+    tr: { std: 'Standart', pillows: 'Ekstra yastık', legs: 'Farklı ayak', each: 'adet başına', legOpts: { short: 'Kısa', medium: 'Orta', long: 'Uzun' }, legsStd: 'Standart ayak', size: 'Ölçü', fabric: 'Kumaş', base: 'Temel fiyat', custom: 'Özel ölçü', extras: 'Ekstralar', per: 'takım başına', week: 'Özel ölçü: teslim tarihini muhatabınız teyit eder' },
+    en: { std: 'Standard', pillows: 'Extra cushions', legs: 'Different legs', each: 'each', legOpts: { short: 'Short', medium: 'Medium', long: 'Long' }, legsStd: 'Standard legs', size: 'Size', fabric: 'Fabric', base: 'Base price', custom: 'Custom size', extras: 'Extras', per: 'per set', week: 'Custom size: your contact person confirms the delivery date' }
   };
   var PIECE = {
     de: { triple: 'Dreisitzer', double: 'Zweisitzer', arm: 'Sessel', corner: 'Ecksofa' },
