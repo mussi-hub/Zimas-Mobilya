@@ -241,7 +241,6 @@ en: {
    Eigen maat per element, prijs vóór de bestelling (fictief), stoffoto, vrijgave optioneel,
    compact stappenoverzicht, vaste foto's na kwaliteitscontrole en van de verpakking, locatie op Google Maps. */
 var MAPS = 'https://www.google.com/maps?q=38.710464,35.339897';
-var FAB_IMG = { 'SKY 20': IMG + 'detail-arm.webp' };
 var NT = {
   de: {
     ribbon: 'Prototyp – definitives Design · alle Bestellungen sind Demo-Daten',
@@ -252,12 +251,12 @@ var NT = {
     ap_toast: 'Danke! Ihre Bestätigung ist bei ZİMAS eingegangen.', ap_reply: 'Danke für Ihre Bestätigung! Wir bestellen jetzt den Stoff und planen die Produktion ein.',
     pr_title: 'Preis', pr_total: 'Gesamt ({n} Garnituren)', pr_test: 'Testpreise (fiktiv)',
     sz_title: 'Maße anpassen', sz_hint: 'Kürzer oder länger pro Teil – Aufpreis und Lieferwoche passen sich sofort an.', sz_locked: 'Maße und Stoff sind ab der Produktion nicht mehr änderbar.',
-    fab_photo: 'Foto des Stoffmusters', fab_soon: 'Unsere Kartela im Werk – Muster dieser Farbe per WhatsApp anfragen', ex_title: 'Extras',
+    fab_note: 'Stoff wirkt beim Anfassen ganz anders als auf dem Bildschirm. Deshalb schicken wir Ihnen unsere Kartela mit allen Stoffmustern – so fühlen Sie den Stoff, bevor Sie bestellen.', fab_btn: 'Kartela anfordern', fab_wa: 'Hallo ZİMAS, bitte schicken Sie mir die Kartela (Stoff {c}).', ex_title: 'Extras',
     jr_show: 'Fabrik-Ansicht anzeigen', ct_map: 'Standort', c_map: 'Standort auf Google Maps',
     ph_order: 'Ihre Bestellung ist da. Sie sehen Maße, Stoff und Preis und können alles prüfen – ohne Rückmeldung starten wir wie geplant.',
     ph_ready: 'Transportsicher verpackt und bereit zur Verladung. Sie sehen ein Foto der Verpackung.',
     nb0: 'Maße, Stoff und Preis sehen Sie vor der Produktion – auch für Ihr eigenes Maß.',
-    faq1: 'Vor der Produktion sehen Sie Zeichnung, Maße, Stoff (mit Foto des Musters) und den Preis. Nach der Qualitätskontrolle und beim Verpacken bekommen Sie Fotos des fertigen Produkts.',
+    faq1: 'Vor der Produktion sehen Sie Zeichnung, Maße, Stoff und Preis. Den Stoff fühlen Sie vorab mit unserer Kartela. Nach der Qualitätskontrolle und beim Verpacken bekommen Sie Fotos des fertigen Produkts.',
     faq5: 'Ja. Sie geben pro Teil Ihr eigenes Maß an, kürzer oder länger. Aufpreis und Auswirkung auf die Lieferwoche sehen Sie sofort, vor der Bestellung. Extra Kissen oder andere Füße wählen Sie mit Preis dazu.'
   },
   tr: {
@@ -269,12 +268,12 @@ var NT = {
     ap_toast: "Teşekkürler! Onayınız ZİMAS'a ulaştı.", ap_reply: 'Onayınız için teşekkürler! Kumaşı sipariş ediyor ve üretimi planlıyoruz.',
     pr_title: 'Fiyat', pr_total: 'Toplam ({n} takım)', pr_test: 'Test fiyatları (hayali)',
     sz_title: 'Ölçüleri ayarlayın', sz_hint: 'Her parça için kısa veya uzun – ek ücret ve teslim haftası hemen güncellenir.', sz_locked: 'Üretim başladıktan sonra ölçü ve kumaş değiştirilemez.',
-    fab_photo: 'Kumaş numunesi fotoğrafı', fab_soon: 'Fabrikadaki kartelamız – bu rengin numunesini WhatsApp’tan isteyin', ex_title: 'Ekstralar',
+    fab_note: 'Kumaş elle tutulunca ekranda göründüğünden çok farklıdır. Bu yüzden tüm numunelerin olduğu kartelamızı size gönderiyoruz – sipariş vermeden önce kumaşı hissedin.', fab_btn: 'Kartela isteyin', fab_wa: 'Merhaba ZİMAS, kartelayı gönderebilir misiniz? (Kumaş {c})', ex_title: 'Ekstralar',
     jr_show: 'Fabrika görünümünü göster', ct_map: 'Konum', c_map: 'Google Haritalar’da konum',
     ph_order: 'Siparişiniz geldi. Ölçü, kumaş ve fiyatı görür, her şeyi kontrol edebilirsiniz – geri dönüş olmazsa planlandığı gibi başlarız.',
     ph_ready: 'Taşımaya uygun paketlendi ve yüklemeye hazır. Paketin fotoğrafını görürsünüz.',
     nb0: 'Ölçü, kumaş ve fiyatı üretimden önce görürsünüz – kendi ölçünüz için de.',
-    faq1: 'Üretimden önce çizimi, ölçüleri, kumaşı (numune fotoğrafıyla) ve fiyatı görürsünüz. Kalite kontrolden sonra ve paketlemede bitmiş ürünün fotoğraflarını alırsınız.',
+    faq1: 'Üretimden önce çizimi, ölçüleri, kumaşı ve fiyatı görürsünüz. Kumaşı önceden kartelamızla hissedersiniz. Kalite kontrolden sonra ve paketlemede bitmiş ürünün fotoğraflarını alırsınız.',
     faq5: 'Evet. Her parça için kendi ölçünüzü girersiniz, daha kısa veya daha uzun. Ek ücreti ve teslim haftasına etkisini siparişten önce hemen görürsünüz. Ekstra yastık veya farklı ayakları fiyatıyla eklersiniz.'
   },
   en: {
@@ -286,12 +285,12 @@ var NT = {
     ap_toast: 'Thank you! Your confirmation has reached ZİMAS.', ap_reply: 'Thank you for confirming! We are ordering the fabric and scheduling production.',
     pr_title: 'Price', pr_total: 'Total ({n} sets)', pr_test: 'Test prices (fictional)',
     sz_title: 'Adjust dimensions', sz_hint: 'Shorter or longer per piece – surcharge and delivery week update instantly.', sz_locked: 'Dimensions and fabric can no longer be changed once production starts.',
-    fab_photo: 'Photo of the fabric sample', fab_soon: 'Our swatch rack at the factory – request a sample of this colour on WhatsApp', ex_title: 'Extras',
+    fab_note: 'Fabric feels very different in your hands than it looks on a screen. That is why we send you our swatch card (kartela) with all samples – so you can feel the fabric before you order.', fab_btn: 'Request the swatch card', fab_wa: 'Hello ZİMAS, please send me the swatch card (fabric {c}).', ex_title: 'Extras',
     jr_show: 'Show factory view', ct_map: 'Location', c_map: 'Location on Google Maps',
     ph_order: 'Your order is in. You see dimensions, fabric and price and can check everything – without a reply we start as planned.',
     ph_ready: 'Packed for transport and ready for loading. You see a photo of the packaging.',
     nb0: 'You see dimensions, fabric and price before production – also for your own custom size.',
-    faq1: 'Before production you see the drawing, dimensions, fabric (with a photo of the sample) and the price. After quality control and at packing you get photos of the finished product.',
+    faq1: 'Before production you see the drawing, dimensions, fabric and price. You feel the fabric beforehand with our swatch card. After quality control and at packing you get photos of the finished product.',
     faq5: 'Yes. You enter your own size per piece, shorter or longer. You see the surcharge and the effect on the delivery week straight away, before ordering. Extra cushions or different legs can be added with their price.'
   }
 };
@@ -309,10 +308,11 @@ function eur(n) { return window.ZP.eur(n); }
 function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
 /* afwijkende maat: ongeveer een week later laden (expertinterview: maatwerk vertraagt de productie) */
 function replan(o) { var late = priceOf(o).custom ? window.ZP.EXTRA_DAYS : 0; o.load = addDays(o.loadStd, late); o.deliver = addDays(o.deliverStd, late); }
-function fabTile(code, swatch) {
-  var src = FAB_IMG[code];
-  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '" data-cap="' + esc(code) + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<button type="button" class="c-fab-img" data-photo="/assets/fabriek/kartela.webp" data-cap="Kartela"><img src="/assets/fabriek/kartela.webp" alt="Kartela"></button>') +
-    '<div><strong>' + esc(code) + '</strong><span>' + (src ? t('fab_photo') : t('fab_soon')) + '</span></div></div>';
+/* Stoffoto's per code zijn bewust weggelaten: een stof ziet er op een scherm anders uit dan in het echt.
+   Klanten willen de stof voelen, dus het portaal verwijst naar de kartela (stalen per WhatsApp opvragen).
+   Later kan hier een systeem met foto's per stofcode komen, als de leveranciers digitale stalen aanleveren. */
+function fabTile(code) {
+  return '<div class="c-fab-note"><p>' + t('fab_note') + '</p><a class="btn wa" target="_blank" rel="noopener" href="' + waLink(t('fab_wa').replace('{c}', code || '')) + '">' + ico('wa') + t('fab_btn') + '</a></div>';
 }
 function priceBox(o) {
   var r = priceOf(o), Z = window.ZP.TXT[lang] || window.ZP.TXT.en;
@@ -338,7 +338,7 @@ function editBox(o) {
       return '<option value="' + k + '"' + (e.legs === k ? ' selected' : '') + '>' + ZT.legOpts[k] + ' (+ ' + eur(Z.LEGS[k]) + ')</option>';
     }).join('') + '</select></label>';
   return '<div class="ed-box"><h3 class="dl-h">' + t('sz_title') + '</h3><p class="p-hint">' + t('sz_hint') + '</p>' +
-    '<label class="c-f c-wide2"><span>' + t('sp_fabric') + '</span><select data-fab="1">' + window.kartelaOptions(o.fabric, '—') + '</select></label>' + fabTile(o.fabric, o.fabric === o.fabric0 ? o.swatch : null) +
+    '<label class="c-f c-wide2"><span>' + t('sp_fabric') + '</span><select data-fab="1">' + window.kartelaOptions(o.fabric, '—') + '</select></label>' + fabTile(o.fabric) +
     '<div class="c-size"><span class="c-size-h">' + ZT.size + '</span><div class="c-size-f">' + sizes + '</div></div>' +
     '<div class="c-size"><span class="c-size-h">' + t('ex_title') + '</span><div class="c-size-f">' + ex + '</div></div></div>';
 }
@@ -549,7 +549,7 @@ function tabSpec(o) {
     '<dt>' + t('sp_legs') + '</dt><dd>' + L(o.legs) + '</dd>' +
     (ex ? '<dt>' + t('sp_extra') + '</dt><dd>' + esc(ex) + '</dd>' : '') +
     '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    (edit ? editBox(o) : fabTile(o.fabric, o.fabric === o.fabric0 ? o.swatch : null) + '<p class="p-hint">' + t('sz_locked') + '</p>') +
+    (edit ? editBox(o) : '<p class="p-hint">' + t('sz_locked') + '</p>') +
     (o.needsApproval ? '' : approve) + '</div>' +
     '<div><figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure>' + priceBox(o) + '</div></div>';
 }
