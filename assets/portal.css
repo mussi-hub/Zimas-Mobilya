@@ -665,3 +665,5 @@ html{scroll-behavior:smooth}
 .stp-t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.stp button{min-width:0}
 .c-each{font-style:normal;font-weight:500;color:var(--taupe);text-transform:none;letter-spacing:0}
 .c-size-f .c-f input[type=number]{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 13.5px var(--f-body);color:var(--walnut)}
+.kart-img{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;margin-bottom:10px;cursor:zoom-in;background:none}
+.kart-img img{display:block;width:100%;height:150px;object-fit:cover}

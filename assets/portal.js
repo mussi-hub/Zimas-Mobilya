@@ -252,7 +252,7 @@ var NT = {
     ap_toast: 'Danke! Ihre Bestätigung ist bei ZİMAS eingegangen.', ap_reply: 'Danke für Ihre Bestätigung! Wir bestellen jetzt den Stoff und planen die Produktion ein.',
     pr_title: 'Preis', pr_total: 'Gesamt ({n} Garnituren)', pr_test: 'Testpreise (fiktiv)',
     sz_title: 'Maße anpassen', sz_hint: 'Kürzer oder länger pro Teil – Aufpreis und Lieferwoche passen sich sofort an.', sz_locked: 'Maße und Stoff sind ab der Produktion nicht mehr änderbar.',
-    fab_photo: 'Foto des Stoffmusters', fab_soon: 'Foto folgt – Muster per WhatsApp anfragen', ex_title: 'Extras',
+    fab_photo: 'Foto des Stoffmusters', fab_soon: 'Unsere Kartela im Werk – Muster dieser Farbe per WhatsApp anfragen', ex_title: 'Extras',
     jr_show: 'Fabrik-Ansicht anzeigen', ct_map: 'Standort', c_map: 'Standort auf Google Maps',
     ph_order: 'Ihre Bestellung ist da. Sie sehen Maße, Stoff und Preis und können alles prüfen – ohne Rückmeldung starten wir wie geplant.',
     ph_ready: 'Transportsicher verpackt und bereit zur Verladung. Sie sehen ein Foto der Verpackung.',
@@ -269,7 +269,7 @@ var NT = {
     ap_toast: "Teşekkürler! Onayınız ZİMAS'a ulaştı.", ap_reply: 'Onayınız için teşekkürler! Kumaşı sipariş ediyor ve üretimi planlıyoruz.',
     pr_title: 'Fiyat', pr_total: 'Toplam ({n} takım)', pr_test: 'Test fiyatları (hayali)',
     sz_title: 'Ölçüleri ayarlayın', sz_hint: 'Her parça için kısa veya uzun – ek ücret ve teslim haftası hemen güncellenir.', sz_locked: 'Üretim başladıktan sonra ölçü ve kumaş değiştirilemez.',
-    fab_photo: 'Kumaş numunesi fotoğrafı', fab_soon: 'Fotoğraf yakında – numuneyi WhatsApp’tan isteyin', ex_title: 'Ekstralar',
+    fab_photo: 'Kumaş numunesi fotoğrafı', fab_soon: 'Fabrikadaki kartelamız – bu rengin numunesini WhatsApp’tan isteyin', ex_title: 'Ekstralar',
     jr_show: 'Fabrika görünümünü göster', ct_map: 'Konum', c_map: 'Google Haritalar’da konum',
     ph_order: 'Siparişiniz geldi. Ölçü, kumaş ve fiyatı görür, her şeyi kontrol edebilirsiniz – geri dönüş olmazsa planlandığı gibi başlarız.',
     ph_ready: 'Taşımaya uygun paketlendi ve yüklemeye hazır. Paketin fotoğrafını görürsünüz.',
@@ -286,7 +286,7 @@ var NT = {
     ap_toast: 'Thank you! Your confirmation has reached ZİMAS.', ap_reply: 'Thank you for confirming! We are ordering the fabric and scheduling production.',
     pr_title: 'Price', pr_total: 'Total ({n} sets)', pr_test: 'Test prices (fictional)',
     sz_title: 'Adjust dimensions', sz_hint: 'Shorter or longer per piece – surcharge and delivery week update instantly.', sz_locked: 'Dimensions and fabric can no longer be changed once production starts.',
-    fab_photo: 'Photo of the fabric sample', fab_soon: 'Photo to follow – request a sample on WhatsApp', ex_title: 'Extras',
+    fab_photo: 'Photo of the fabric sample', fab_soon: 'Our swatch rack at the factory – request a sample of this colour on WhatsApp', ex_title: 'Extras',
     jr_show: 'Show factory view', ct_map: 'Location', c_map: 'Location on Google Maps',
     ph_order: 'Your order is in. You see dimensions, fabric and price and can check everything – without a reply we start as planned.',
     ph_ready: 'Packed for transport and ready for loading. You see a photo of the packaging.',
@@ -311,7 +311,7 @@ function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getD
 function replan(o) { var late = priceOf(o).custom ? window.ZP.EXTRA_DAYS : 0; o.load = addDays(o.loadStd, late); o.deliver = addDays(o.deliverStd, late); }
 function fabTile(code, swatch) {
   var src = FAB_IMG[code];
-  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '" data-cap="' + esc(code) + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<span class="c-fab-ph"' + (swatch ? ' style="background:' + swatch + '"' : '') + '>' + esc(String(code).split(' ')[0]) + '</span>') +
+  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '" data-cap="' + esc(code) + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<button type="button" class="c-fab-img" data-photo="/assets/fabriek/kartela.webp" data-cap="Kartela"><img src="/assets/fabriek/kartela.webp" alt="Kartela"></button>') +
     '<div><strong>' + esc(code) + '</strong><span>' + (src ? t('fab_photo') : t('fab_soon')) + '</span></div></div>';
 }
 function priceBox(o) {

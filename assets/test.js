@@ -158,14 +158,14 @@ function applyStatic() {
    extra's met prijs, stoffoto en de prijs vóór de bestelling. Bedragen zijn fictief (testprijzen). */
 var FAB_IMG = { 'SKY 20': IMG + 'detail-arm.webp' };
 var FT = {
-  de: { photo: 'Stoffmuster', soon: 'Foto folgt – Muster per WhatsApp anfragen', unit: 'Preis pro Einheit' },
-  tr: { photo: 'Kumaş numunesi', soon: 'Fotoğraf yakında – numuneyi WhatsApp’tan isteyin', unit: 'Birim fiyat' },
-  en: { photo: 'Fabric sample', soon: 'Photo to follow – request a sample on WhatsApp', unit: 'Price per unit' }
+  de: { photo: 'Stoffmuster', soon: 'Unsere Kartela im Werk – Muster dieser Farbe per WhatsApp anfragen', unit: 'Preis pro Einheit' },
+  tr: { photo: 'Kumaş numunesi', soon: 'Fabrikadaki kartelamız – bu rengin numunesini WhatsApp’tan isteyin', unit: 'Birim fiyat' },
+  en: { photo: 'Fabric sample', soon: 'Our swatch rack at the factory – request a sample of this colour on WhatsApp', unit: 'Price per unit' }
 };
 function fabTile(code) {
   if (!code) return '';
   var f = FT[lang] || FT.en, src = FAB_IMG[code];
-  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<span class="c-fab-ph">' + esc(code.split(' ')[0]) + '</span>') +
+  return '<div class="c-fab">' + (src ? '<button type="button" class="c-fab-img" data-photo="' + src + '"><img src="' + src + '" alt="' + esc(code) + '"></button>' : '<button type="button" class="c-fab-img" data-photo="/assets/fabriek/kartela.webp"><img src="/assets/fabriek/kartela.webp" alt="Kartela"></button>') +
     '<div><strong>' + esc(code) + '</strong><span>' + (src ? f.photo : f.soon) + '</span></div></div>';
 }
 function optsHTML(attr, l, c) {
@@ -455,7 +455,7 @@ function viewShop() {
   }).join('');
   return head(t('shopT')) + '<section class="wrap"><div class="inner"><p><button type="button" class="linkbtn" data-act="vorders">' + t('back') + '</button></p><p class="lead" style="margin:10px 0 18px">' + t('shopX') + '</p></div></section>' +
     '<section class="wrap"><div class="inner s-grid"><div><div class="tabs" role="tablist">' + tabs + '</div><div class="s-cards">' + grid + '</div></div>' +
-    '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + '<div class="kart-note"><strong>' + t('kartT') + '</strong><p>' + t('kartX') + '</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/905303075815?text=' + encodeURIComponent('Merhaba, ZİMAS kumaş kartelası talep etmek istiyorum. Teşekkür ederim.') + '">' + t('kartB') + '</a></div>' + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
+    '<aside class="p-card s-cart"><h3 class="dl-h">' + t('cart') + '</h3>' + cartHTML(false) + '<div class="kart-note"><button type="button" class="kart-img" data-photo="/assets/fabriek/kartela.webp"><img src="/assets/fabriek/kartela.webp" alt="Kartela"></button><strong>' + t('kartT') + '</strong><p>' + t('kartX') + '</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/905303075815?text=' + encodeURIComponent('Merhaba, ZİMAS kumaş kartelası talep etmek istiyorum. Teşekkür ederim.') + '">' + t('kartB') + '</a></div>' + (S.cart.length ? '<button type="button" class="btn fill" style="width:100%;margin-top:14px" data-act="checkout">' + t('toPay') + ' →</button>' : '') + '</aside></div></section>';
 }
 function viewCheckout() {
   var prev = S.orders[0] ? S.orders[0].customerName : '';
