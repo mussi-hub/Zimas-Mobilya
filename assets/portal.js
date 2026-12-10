@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v3b';
+var KEY = 'zimasPortal.v3c';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -322,7 +322,7 @@ function priceBox(o) {
     (r.extras ? '<dt>' + Z.extras + '</dt><dd>+ ' + eur(r.extras) + '</dd>' : '') +
     '<dt class="c-unit">' + Z.per.charAt(0).toUpperCase() + Z.per.slice(1) + '</dt><dd class="c-unit">' + eur(r.unit) + '</dd>' +
     '<dt class="c-tot">' + t('pr_total').replace('{n}', o.sets) + '</dt><dd class="c-tot">' + eur(r.unit * o.sets) + '</dd></dl>' +
-    (r.custom ? '<p class="c-late">⏱ ' + Z.week + '</p>' : '') + '<p class="p-hint">' + t('pr_test') + '</p></div>';
+    (r.custom ? '<p class="c-late">ℹ ' + Z.week + '</p>' : '') + '<p class="p-hint">' + t('pr_test') + '</p></div>';
 }
 function editBox(o) {
   var Z = window.ZP, ZT = Z.TXT[lang] || Z.TXT.en, P = T[lang].pieces;
@@ -421,7 +421,7 @@ function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
 function ssSet(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {} }
 
-function seeded() { var d = seed(); d.orders.forEach(function (o) { o.fabric0 = o.fabric; }); return d; }
+function seeded() { var d = seed(); d.orders.forEach(function (o) { o.fabric0 = o.fabric; if (o.cur === 0) replan(o); }); return d; }
 var data = (function () { try { var s = JSON.parse(lsGet(KEY)); if (s && s.orders) return s; } catch (e) {} return seeded(); })();
 var qLang = (location.search.match(/[?&]lang=(tr|en|de)/) || [])[1];
 var lang = qLang || lsGet('zimasPortal.lang') || 'de';

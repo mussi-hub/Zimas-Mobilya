@@ -187,7 +187,7 @@ function priceHTML(l, c) {
     (r.size ? '<dt>' + T.custom + '</dt><dd>+ ' + eur(r.size) + '</dd>' : '') +
     (r.extras ? '<dt>' + T.extras + '</dt><dd>+ ' + eur(r.extras) + '</dd>' : '') +
     '<dt class="c-unit">' + f.unit + '</dt><dd class="c-unit">' + eur(r.unit) + '</dd></dl>' +
-    (r.custom ? '<p class="c-late">⏱ ' + T.week + '</p>' : '');
+    (r.custom ? '<p class="c-late">ℹ ' + T.week + '</p>' : '');
 }
 function lineOf(l) { return window.ZP.lineTotal(catBy(l.id), l, l.qty); }
 function lineDesc(l) { return window.ZP.describe(catBy(l.id), l, lang); }
