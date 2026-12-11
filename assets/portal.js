@@ -6,7 +6,7 @@
 var IMG = 'https://www.zimasmobilya.com/img/';
 var WA = '905303075815';
 var DEMO = { email: 'demo@zimas.com', code: '2026' };
-var KEY = 'zimasPortal.v3c';
+var KEY = 'zimasPortal.v3d';
 var STEPS = window.ZJ.KEYS; /* order, cutting, frame, upholstery, assembly, finished, qc, ready, transit */
 /* Een veld kan gewijzigd worden zolang de order nog vóór deze stap zit (index in STEPS). */
 var FIELDS = { qty: 1, dims: 1, fabric: 3, legs: 4, delivery: 8, other: 8 };
@@ -324,6 +324,47 @@ function priceBox(o) {
     '<dt class="c-tot">' + t('pr_total').replace('{n}', o.sets) + '</dt><dd class="c-tot">' + eur(r.unit * o.sets) + '</dd></dl>' +
     (r.custom ? '<p class="c-late">ℹ ' + Z.week + '</p>' : '') + '<p class="p-hint">' + t('pr_test') + '</p></div>';
 }
+
+/* ---------------- betalen in termijnen (na expertinterview Alper) ----------------
+   Voorbeeld: drie gelijke termijnen, gekoppeld aan momenten die de klant in het portaal ziet.
+   Termijn 2 valt na de kwaliteitscontrole: de klant betaalt verder als hij het eindresultaat op foto heeft gezien.
+   De echte voorwaarden (aantal termijnen, percentages) bepaalt ZİMAS; de bedragen zijn fictief. */
+var PAY_AT = [0, 6, 7]; /* stapindex waarop de termijn verschuldigd is: bestelling, kwaliteitscontrole, verpakt/vóór laden */
+var PT = {
+  de: { pay_title: 'Zahlung', pay_full: 'Auf einmal', pay_inst: 'In 3 Raten', pay_lock: 'Die Zahlungsart wählen Sie vor der Produktion.',
+    pay_m: ['Bei Bestellung', 'Nach der Qualitätskontrolle', 'Vor der Verladung'], pay_m1: 'Bei Bestellung',
+    pay_paid: 'Bezahlt', pay_open: 'Offen', pay_later: 'Später', pay_note: 'Beispiel: Die Bedingungen bestätigt Ihr Ansprechpartner. Die 2. Rate zahlen Sie erst, wenn Sie Ihr fertiges Produkt auf dem Foto gesehen haben.',
+    pay_short: '3 Raten', faq: ['Kann ich in Raten zahlen?', 'Ja. Sie zahlen auf einmal oder in 3 Raten: bei der Bestellung, nach der Qualitätskontrolle und vor der Verladung. Die 2. Rate zahlen Sie also erst, wenn Sie Fotos des fertigen Produkts gesehen haben. Die Bedingungen bestätigt Ihr Ansprechpartner.'] },
+  tr: { pay_title: 'Ödeme', pay_full: 'Tek seferde', pay_inst: '3 taksitte', pay_lock: 'Ödeme şeklini üretimden önce seçersiniz.',
+    pay_m: ['Siparişte', 'Kalite kontrolden sonra', 'Yüklemeden önce'], pay_m1: 'Siparişte',
+    pay_paid: 'Ödendi', pay_open: 'Açık', pay_later: 'Sonra', pay_note: 'Örnektir: koşulları muhatabınız teyit eder. 2. taksiti bitmiş ürününüzün fotoğrafını gördükten sonra ödersiniz.',
+    pay_short: '3 taksit', faq: ['Taksitle ödeyebilir miyim?', 'Evet. Tek seferde veya 3 taksitte ödersiniz: siparişte, kalite kontrolden sonra ve yüklemeden önce. Yani 2. taksiti bitmiş ürünün fotoğraflarını gördükten sonra ödersiniz. Koşulları muhatabınız teyit eder.'] },
+  en: { pay_title: 'Payment', pay_full: 'In one go', pay_inst: 'In 3 instalments', pay_lock: 'You choose how to pay before production starts.',
+    pay_m: ['On ordering', 'After quality control', 'Before loading'], pay_m1: 'On ordering',
+    pay_paid: 'Paid', pay_open: 'Due', pay_later: 'Later', pay_note: 'Example: your contact person confirms the terms. You pay the 2nd instalment only after you have seen your finished product in the photos.',
+    pay_short: '3 instalments', faq: ['Can I pay in instalments?', 'Yes. You pay in one go or in 3 instalments: on ordering, after quality control and before loading. So you pay the 2nd instalment only after you have seen photos of the finished product. Your contact person confirms the terms.'] }
+};
+Object.keys(PT).forEach(function (l) { Object.keys(PT[l]).forEach(function (k) { if (k !== 'faq') T[l][k] = PT[l][k]; }); T[l].faq.splice(3, 0, PT[l].faq); });
+function payPlan(o) {
+  var tot = Math.round(priceOf(o).unit * o.sets), at = o.pay === 'inst' ? PAY_AT : [0];
+  var part = Math.round(tot / at.length);
+  return at.map(function (s, i) {
+    var paid = o.cur > s, amt = i === at.length - 1 ? tot - part * (at.length - 1) : part;
+    /* open = nu te betalen (moment bereikt), later = moment nog niet bereikt */
+    return { label: o.pay === 'inst' ? t('pay_m')[i] : t('pay_m1'), amt: amt, st: paid ? 'paid' : o.cur >= s ? 'open' : 'later' };
+  });
+}
+function payBox(o) {
+  var edit = o.cur === 0;
+  var pick = edit ? '<div class="pay-pick" role="radiogroup">' + ['full', 'inst'].map(function (k) {
+    return '<label class="pay-opt' + (o.pay === k ? ' on' : '') + '"><input type="radio" name="pay" data-pay="' + k + '"' + (o.pay === k ? ' checked' : '') + '> ' + t('pay_' + k) + '</label>';
+  }).join('') + '</div>' : '<p class="p-hint pay-mode">' + (o.pay === 'inst' ? t('pay_inst') : t('pay_full')) + '</p>';
+  var rows = payPlan(o).map(function (r, i) {
+    return '<li class="pay-row ' + r.st + '"><span class="pay-n">' + (i + 1) + '</span><span class="pay-l">' + r.label + '</span><b>' + eur(r.amt) + '</b><em class="pay-st ' + r.st + '">' + t('pay_' + r.st) + '</em></li>';
+  }).join('');
+  return '<div class="pr-box pay-box"><h3 class="dl-h">' + t('pay_title') + '</h3>' + pick + '<ol class="pay-list">' + rows + '</ol>' +
+    (o.pay === 'inst' || edit ? '<p class="p-hint">' + t('pay_note') + '</p>' : '') + '</div>';
+}
 function editBox(o) {
   var Z = window.ZP, ZT = Z.TXT[lang] || Z.TXT.en, P = T[lang].pieces;
   var sizes = piecesOf(o).map(function (p) {
@@ -360,7 +401,7 @@ function seed() {
         fabric: 'İPEK 27', color: tx('Sand / Beige', 'Kum / Bej', 'Sand / beige'), swatch: '#c3b39c',
         legs: tx('Holz, Nussbaum', 'Ahşap, ceviz', 'Wood, walnut'),
         base: 1550, std: [['triple', 6, '235 × 95 × 85'], ['double', 6, '175 × 95 × 85'], ['arm', 6, '100 × 95 × 85']],
-        size: { triple: -20 }, extras: { pillows: 2 }, loadStd: '2027-01-08', deliverStd: '2027-01-14',
+        size: { triple: -20 }, extras: { pillows: 2 }, pay: 'full', loadStd: '2027-01-08', deliverStd: '2027-01-14',
         cur: 0, needsApproval: true, approvedOn: null,
         dates: ['2026-12-09', '2026-12-15', '2026-12-21', '2026-12-29', '2027-01-05', '2027-01-08', '2027-01-12', '2027-01-14', '2027-01-21'],
         load: '2027-01-15', deliver: '2027-01-21', transit: 0, carrier: null, packages: null, volume: null,
@@ -373,7 +414,7 @@ function seed() {
         fabric: 'SKY 20', color: tx('Steingrau', 'Taş grisi', 'Stone grey'), swatch: '#8f8b85',
         legs: tx('Metall, Gold', 'Metal, altın', 'Metal, gold'),
         base: 1890, std: [['triple', 4, '260 × 95 × 90'], ['double', 4, '200 × 95 × 90'], ['arm', 4, '80 × 90 × 85']],
-        size: { triple: 20 }, extras: {}, loadStd: '2026-12-11', deliverStd: '2026-12-16',
+        size: { triple: 20 }, extras: {}, pay: 'inst', loadStd: '2026-12-11', deliverStd: '2026-12-16',
         cur: 3, needsApproval: false, approvedOn: '2026-11-18',
         dates: ['2026-11-18', '2026-11-22', '2026-11-29', '2026-12-09', '2026-12-12', '2026-12-14', '2026-12-16', '2026-12-17', '2026-12-23'],
         load: '2026-12-18', deliver: '2026-12-23', transit: 0, carrier: null, packages: null, volume: null,
@@ -397,7 +438,7 @@ function seed() {
         fabric: 'POİNT 807', color: tx('Creme / Taupe', 'Krem / vizon', 'Cream / taupe'), swatch: '#cbbfae',
         legs: tx('Holz, Natur', 'Ahşap, doğal', 'Wood, natural'),
         base: 1690, std: [['triple', 5, '245 × 95 × 75'], ['double', 5, '185 × 95 × 75'], ['arm', 5, '85 × 85 × 85']],
-        size: {}, extras: { legs: 'long' }, loadStd: '2026-12-02', deliverStd: '2026-12-09',
+        size: {}, extras: { legs: 'long' }, pay: 'full', loadStd: '2026-12-02', deliverStd: '2026-12-09',
         cur: 8, needsApproval: false, approvedOn: '2026-10-21',
         dates: ['2026-10-21', '2026-10-27', '2026-11-03', '2026-11-12', '2026-11-19', '2026-11-24', '2026-11-27', '2026-12-01', '2026-12-09'],
         load: '2026-12-02', deliver: '2026-12-09', transit: 0.68,
@@ -423,6 +464,7 @@ function ssSet(k, v) { try { if (v === null) sessionStorage.removeItem(k); else 
 
 function seeded() { var d = seed(); d.orders.forEach(function (o) { o.fabric0 = o.fabric; if (o.cur === 0) replan(o); }); return d; }
 var data = (function () { try { var s = JSON.parse(lsGet(KEY)); if (s && s.orders) return s; } catch (e) {} return seeded(); })();
+data.orders.forEach(function (o) { if (!o.pay) o.pay = 'full'; });
 var qLang = (location.search.match(/[?&]lang=(tr|en|de)/) || [])[1];
 var lang = qLang || lsGet('zimasPortal.lang') || 'de';
 if (qLang) lsSet('zimasPortal.lang', qLang);
@@ -551,7 +593,7 @@ function tabSpec(o) {
     '</dl><table class="sp-table"><thead><tr><th>' + t('sp_piece') + '</th><th>' + t('sp_qty') + '</th><th>' + t('sp_size') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     (edit ? editBox(o) : '<p class="p-hint">' + t('sz_locked') + '</p>') +
     (o.needsApproval ? '' : approve) + '</div>' +
-    '<div><figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure>' + priceBox(o) + '</div></div>';
+    '<div><figure class="sp-fig"><button type="button" class="ph-img" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"></button><figcaption>' + t('sp_drawing') + ' · ' + t('ex_photo') + '</figcaption></figure>' + priceBox(o) + payBox(o) + '</div></div>';
 }
 
 function tabDelivery(o) {
@@ -597,7 +639,8 @@ function apInline(o) {
   return '<form class="ap-inline" id="approveForm"><div class="ap-txt"><strong>' + t('ap_title') + '</strong><p>' + t('ap_inline').replace('{d}', fmt(o.dates[1])) + '</p>' +
     '<dl class="ap-sum"><dt>' + t('sp_fabric') + '</dt><dd><i class="sw" style="background:' + o.swatch + '"></i>' + o.fabric + '</dd>' +
     '<dt>' + t('sp_size') + '</dt><dd>' + piecesOf(o).map(function (p) { return P[p[0]] + ' ' + p[2] + (p[3] ? ' (' + (p[3] > 0 ? '+' : '−') + Math.abs(p[3]) + ')' : ''); }).join('<br>') + '</dd>' +
-    '<dt>' + t('pr_title') + '</dt><dd><b>' + eur(priceOf(o).unit * o.sets) + '</b> · ' + o.sets + ' × ' + eur(priceOf(o).unit) + '</dd></dl>' +
+    '<dt>' + t('pr_title') + '</dt><dd><b>' + eur(priceOf(o).unit * o.sets) + '</b> · ' + o.sets + ' × ' + eur(priceOf(o).unit) + '</dd>' +
+    '<dt>' + t('pay_title') + '</dt><dd>' + (o.pay === 'inst' ? t('pay_inst') + ': ' + payPlan(o).map(function (r) { return eur(r.amt); }).join(' + ') : t('pay_full')) + '</dd></dl>' +
     '<label class="ap-check"><input type="checkbox" required> <span>' + t('ap_check') + '</span></label><button class="btn fill" type="submit" disabled>' + t('ap_btn') + '</button></div>' +
     '<button type="button" class="ph-img fit ap-draw" data-photo="' + IMG + o.drawing + '" data-cap="' + t('sp_drawing') + '"><img src="' + IMG + o.drawing + '" alt="' + t('sp_drawing') + '"><span>' + t('sp_drawing') + '</span></button></form>';
 }
@@ -619,7 +662,7 @@ function viewDashboard() {
     '<aside class="d-side"><span class="tracked">' + t('d_orders') + '</span>' + data.orders.map(orderCard).join('') + '</aside>' +
     '<div class="d-main">' +
       '<div class="o-head"><img src="' + IMG + o.img + '" alt="' + o.model + '"><div><span class="o-id">' + o.id + '</span><h2>' + o.model + ' <em>· ' + o.sets + ' ' + t('d_sets') + '</em></h2>' +
-        '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><p class="o-price">' + eur(priceOf(o).unit * o.sets) + ' <em>· ' + o.sets + ' × ' + eur(priceOf(o).unit) + ' · ' + t('pr_test') + '</em></p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
+        '<p class="o-sub">' + t('d_phase').replace('{a}', phaseOf(o.cur) + 1).replace('{b}', NPH) + ' · ' + T[lang].ph[PHK[phaseOf(o.cur)]][0] + '</p><p class="o-price">' + eur(priceOf(o).unit * o.sets) + ' <em>· ' + o.sets + ' × ' + eur(priceOf(o).unit) + (o.pay === 'inst' ? ' · ' + t('pay_short') : '') + ' · ' + t('pr_test') + '</em></p><span class="o-bar big"><i style="width:' + pct + '%"></i></span></div></div>' +
       '<div class="o-when"><div class="ow-box">' + ico('cal') + '<div><span>' + t('d_load') + '</span><strong>' + fmt(o.load) + '</strong><em>' + t('d_week') + ' ' + week(o.load) + '</em></div></div>' +
         '<div class="ow-box">' + ico('truck') + '<div><span>' + t('d_deliver') + '</span><strong>' + t('d_week') + ' ' + week(o.deliver) + '</strong><em>' + (loaded ? t('dl_onWay') : fmt(o.deliver)) + '</em></div></div></div>' +
       (o.needsApproval && tab !== 'spec' ? apInline(o) : '') +
@@ -711,6 +754,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
 document.addEventListener('change', function (e) {
   /* definitief ontwerp: maat, extra's en stof aanpassen zolang de order nog niet in productie is */
   var od = data.orders[sel], tg = e.target;
+  if (authed && od && od.cur === 0 && tg.dataset.pay) { od.pay = tg.dataset.pay; save(); var py = scrollY; render(); scrollTo(0, py); return; }
   if (authed && od && od.cur === 0 && (tg.dataset.sz || tg.dataset.ex || tg.dataset.fab)) {
     if (tg.dataset.sz) { od.size = od.size || {}; od.size[tg.dataset.sz] = +tg.value; if (!od.size[tg.dataset.sz]) delete od.size[tg.dataset.sz]; }
     if (tg.dataset.ex) { od.extras = od.extras && !Array.isArray(od.extras) ? od.extras : {}; od.extras[tg.dataset.ex] = tg.dataset.ex === 'pillows' ? Math.max(0, Math.min(window.ZP.PILLOW_MAX, parseInt(tg.value, 10) || 0)) : tg.value; }

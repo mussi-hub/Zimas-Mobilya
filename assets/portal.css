@@ -675,3 +675,16 @@ html{scroll-behavior:smooth}
 /* terugknop duidelijk zichtbaar */
 .back-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px!important;font-size:15px!important;font-weight:600;color:var(--navy)!important;background:#fff;border:2px solid var(--navy)!important;border-radius:999px;cursor:pointer;text-decoration:none}
 .back-btn:hover{background:var(--navy);color:#fff!important}
+
+/* betalen in termijnen */
+.pay-pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pay-opt{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--walnut);cursor:pointer}
+.pay-opt.on{border-color:var(--navy);color:var(--navy);font-weight:600}
+.pay-mode{margin:6px 0 0}
+.pay-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.pay-row{display:grid;grid-template-columns:22px 1fr auto auto;gap:10px;align-items:center;font-size:13.5px;color:var(--walnut)}
+.pay-n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:11.5px;font-weight:600}
+.pay-row b{color:var(--navy);font-weight:600}
+.pay-st{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--taupe);min-width:56px;text-align:center}
+.pay-st.paid{background:#e6efe6;color:#2f6b3a}.pay-st.open{background:#f6e7dc;color:#8a4b2a}
+.pay-row.paid .pay-n{background:#e6efe6;border-color:#cfe0cf;color:#2f6b3a}
