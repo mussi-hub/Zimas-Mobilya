@@ -254,6 +254,15 @@ function stepBlock(o, p) {
     '<p>' + esc(ph[1]) + '</p>' + notes + (photos ? '<div class="tl-photos">' + photos + '</div>' : '') +
     (locks.length && st !== 'done' ? '<p class="hw-lock">' + t('lockFrom') + ' <strong>' + locks.join(', ') + '</strong></p>' : '') + '</div></li></ol>';
 }
+/* 5 fasen duidelijk naast elkaar (zelfde stepper als het klantportaal) */
+function stepperT(o, sel) {
+  var P = phaseOf(o.cur), h = '';
+  for (var p = 0; p < NP; p++) {
+    var st = p < P ? 'done' : p === P ? 'current' : 'next';
+    h += '<li class="stp-i ' + st + (p === sel ? ' on' : '') + '"><button type="button" data-act="phsel" data-p="' + p + '"><span class="stp-n">' + (st === 'done' ? '✓' : p + 1) + '</span><span class="stp-t">' + esc(phTitles()[p]) + '</span></button></li>';
+  }
+  return '<ol class="stp">' + h + '</ol>';
+}
 function specHTML(o) {
   var items = o.items && o.items.length ? o.items : [{ model: o.model, qty: o.sets, fabric: o.fabric, color: o.color, extra: o.extra, img: o.img, pieces: (o.pieces || []).map(function (p) { return [p[0], p[2]]; }) }];
   return '<div class="t-items">' + items.map(function (i) {
@@ -328,7 +337,7 @@ function viewCustomer() {
     (!o.payment ? '<div class="b-pay due"><div><strong>' + t('due') + ': ' + eur(orderTotal(o)) + '</strong><span>' + (o.payReq ? t('dueX') : t('dueOpen')) + '</span></div><button type="button" class="btn fill" data-act="paynow" data-id="' + o.id + '">' + t('payNow') + '</button></div>' : '') +
     delivBox(o) +
     '<p style="margin-top:12px"><button type="button" class="btn" data-act="reorder">↻ ' + t('reorder') + '</button></p>' +
-    '<div class="jr-wrap" style="margin-top:20px"><div class="jr" id="jrLive"></div></div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
+    '<div style="margin-top:20px">' + stepperT(o, i) + '</div><div class="jr-detail">' + stepBlock(o, i) + '</div>' + (o.needsApproval ? '' : approve) +
     '</div></div></section>';
 }
 
@@ -389,7 +398,7 @@ function zOrder(o) {
   if (S.atab === 'det') body = payLine(o) + specHTML(o) + '<p style="margin-top:26px"><button type="button" class="linkbtn" data-act="delete">' + a('del') + '</button></p>';
   else if (S.atab === 'msg') body = '<form class="t-form" id="msgForm"><textarea name="text" rows="3" placeholder="' + t('msgPh') + '" required></textarea><button class="btn fill" type="submit">' + t('send') + '</button></form>' + msgsHTML(o);
   else if (S.atab === 'plan') body = '<form class="t-form" id="planForm"><div class="t-row"><label>' + t('load') + '<input type="date" name="load" value="' + o.load + '"></label><label>' + t('deliver') + '<input type="date" name="deliver" value="' + o.deliver + '"></label></div><button class="btn fill" type="submit">' + a('planB') + '</button></form>';
-  else body = '<div class="jr-wrap"><div class="jr" id="jrLive"></div></div>';
+  else { var si = S.selStep == null ? Math.min(phaseOf(o.cur), NP - 1) : S.selStep; body = stepperT(o, si) + '<div class="jr-detail">' + stepBlock(o, si) + '</div>'; }
   return (todo ? '<div class="z-todos">' + todo + '</div>' : '') + card + '<div class="tabs" role="tablist" style="margin-top:26px">' + tabs + '</div><div class="tab-body">' + body + '</div>';
 }
 function zNew() {
@@ -545,6 +554,7 @@ document.addEventListener('click', function (e) {
   else if (x === 'apply') { S.stage = 'apply'; S.note = ''; S.applied = null; render(); }
   else if (x === 'rmcust') { if (confirm(el.dataset.email)) api('/api/customers', { action: 'remove', email: el.dataset.email }).then(function () { load().then(render); }); }
   else if (x === 'atab') { S.atab = el.dataset.t; render(); }
+  else if (x === 'phsel') { S.selStep = +el.dataset.p; render(); }
   else if (x === 'vshop') { S.view = 'shop'; render(); scrollTo(0, 0); }
   else if (x === 'vorders') { S.view = 'orders'; render(); scrollTo(0, 0); }
   else if (x === 'checkout') { S.view = 'checkout'; render(); scrollTo(0, 0); }
